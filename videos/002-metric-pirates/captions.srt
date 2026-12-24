@@ -1,0 +1,415 @@
+1
+00:00:00,000 --> 00:00:02,876
+Almost every country on Earth measures in meters
+
+2
+00:00:02,876 --> 00:00:03,716
+and kilograms.
+
+3
+00:00:03,936 --> 00:00:06,246
+The usual list of holdouts is very short.
+
+4
+00:00:06,466 --> 00:00:07,152
+Myanmar.
+
+5
+00:00:07,373 --> 00:00:08,166
+Liberia.
+
+6
+00:00:08,385 --> 00:00:09,537
+And the United States.
+
+7
+00:00:09,987 --> 00:00:11,699
+There's a famous story about why.
+
+8
+00:00:11,919 --> 00:00:15,435
+In 1794, pirates stole America's kilogram.
+
+9
+00:00:15,884 --> 00:00:18,352
+It's a real story, with a storm, a prisoner,
+
+10
+00:00:18,352 --> 00:00:20,652
+and a copper weight that may still exist.
+
+11
+00:00:20,871 --> 00:00:22,205
+But it's not the whole truth.
+
+12
+00:00:22,425 --> 00:00:25,319
+The real reason America kept its feet and pounds
+
+13
+00:00:25,319 --> 00:00:26,042
+is stranger.
+
+14
+00:00:26,263 --> 00:00:27,237
+And there's a twist.
+
+15
+00:00:27,457 --> 00:00:29,606
+In a way, America already is metric.
+
+16
+00:00:30,056 --> 00:00:31,818
+Rewind to the 1780s.
+
+17
+00:00:32,037 --> 00:00:34,600
+The young United States is a mess of measurements.
+
+18
+00:00:34,820 --> 00:00:37,385
+Feet, pounds, gallons and bushels, inherited
+
+19
+00:00:37,385 --> 00:00:38,143
+from Britain.
+
+20
+00:00:38,362 --> 00:00:40,962
+And from state to state, they didn't always agree.
+
+21
+00:00:41,411 --> 00:00:43,859
+The new Constitution gave Congress the power
+
+22
+00:00:43,859 --> 00:00:46,307
+to fix the standard of weights and measures.
+
+23
+00:00:46,527 --> 00:00:49,515
+So in 1790, Congress asked the Secretary of
+
+24
+00:00:49,515 --> 00:00:52,018
+State, Thomas Jefferson, for a plan.
+
+25
+00:00:52,468 --> 00:00:55,573
+Jefferson's boldest option was a decimal system.
+
+26
+00:00:55,792 --> 00:00:59,103
+Measures that go up by tens, just like America's new money.
+
+27
+00:00:59,323 --> 00:01:01,850
+Ten cents to a dime, ten dimes to a dollar.
+
+28
+00:01:02,070 --> 00:01:03,752
+So why not ten inches to a foot?
+
+29
+00:01:04,201 --> 00:01:06,829
+Meanwhile, revolutionary France was building
+
+30
+00:01:06,829 --> 00:01:08,620
+something even more ambitious.
+
+31
+00:01:08,840 --> 00:01:11,307
+A new unit of length, the meter, defined as
+
+32
+00:01:11,307 --> 00:01:13,716
+one ten-millionth of the distance from the
+
+33
+00:01:13,716 --> 00:01:15,207
+North Pole to the equator.
+
+34
+00:01:15,427 --> 00:01:17,867
+And a unit of mass, at first called the grave,
+
+35
+00:01:17,867 --> 00:01:19,512
+that would become the kilogram.
+
+36
+00:01:19,962 --> 00:01:22,623
+If you like the hidden stories behind ordinary
+
+37
+00:01:22,623 --> 00:01:23,665
+things, subscribe.
+
+38
+00:01:23,885 --> 00:01:25,222
+Now, about those pirates.
+
+39
+00:01:25,673 --> 00:01:29,329
+In January 1794, a French scientist named Joseph
+
+40
+00:01:29,329 --> 00:01:33,290
+Dombey sailed from Le Havre, bound for Philadelphia.
+
+41
+00:01:33,510 --> 00:01:35,849
+In his luggage were two precious objects.
+
+42
+00:01:36,069 --> 00:01:37,774
+A copper rod, one meter long.
+
+43
+00:01:37,993 --> 00:01:40,275
+And a copper cylinder, a standard of mass.
+
+44
+00:01:40,495 --> 00:01:42,680
+France hoped they would win America over to
+
+45
+00:01:42,680 --> 00:01:43,442
+the new system.
+
+46
+00:01:43,893 --> 00:01:46,260
+But a storm drove the ship far south, into
+
+47
+00:01:46,260 --> 00:01:47,049
+the Caribbean.
+
+48
+00:01:47,269 --> 00:01:50,097
+There, it was captured by privateers, sea raiders
+
+49
+00:01:50,097 --> 00:01:52,867
+backed by Britain, which was at war with France.
+
+50
+00:01:53,087 --> 00:01:54,405
+Pirates, in all but name.
+
+51
+00:01:54,855 --> 00:01:57,126
+Dombey tried to pass himself off as Spanish.
+
+52
+00:01:57,346 --> 00:01:58,197
+It didn't work.
+
+53
+00:01:58,418 --> 00:02:00,561
+He was held prisoner on the British island
+
+54
+00:02:00,561 --> 00:02:02,245
+of Montserrat, and he died there.
+
+55
+00:02:02,465 --> 00:02:03,929
+He never reached Philadelphia.
+
+56
+00:02:04,379 --> 00:02:06,769
+The raiders didn't care about the copper objects.
+
+57
+00:02:06,989 --> 00:02:09,034
+They were sold off with the rest of the cargo.
+
+58
+00:02:09,254 --> 00:02:11,978
+Today, America's measurement lab, NIST, keeps
+
+59
+00:02:11,978 --> 00:02:15,064
+a copper mass standard from that era in its museum.
+
+60
+00:02:15,284 --> 00:02:17,638
+Whether it's the very cylinder Dombey carried
+
+61
+00:02:17,638 --> 00:02:18,632
+is still a mystery.
+
+62
+00:02:19,081 --> 00:02:21,734
+So, did pirates stop America from going metric?
+
+63
+00:02:21,954 --> 00:02:22,887
+Probably not.
+
+64
+00:02:23,106 --> 00:02:25,715
+By the time Dombey sailed, Jefferson had already
+
+65
+00:02:25,715 --> 00:02:26,639
+left the cabinet.
+
+66
+00:02:26,859 --> 00:02:29,703
+And Congress had been stalling on his plan for years.
+
+67
+00:02:29,923 --> 00:02:32,538
+Most historians doubt a copper rod and a cylinder
+
+68
+00:02:32,538 --> 00:02:33,819
+would have changed that.
+
+69
+00:02:34,270 --> 00:02:36,147
+The real reason is less dramatic.
+
+70
+00:02:36,367 --> 00:02:39,563
+Through the 1800s, America built its factories,
+
+71
+00:02:39,563 --> 00:02:43,167
+railroads and land surveys in inches, feet and miles.
+
+72
+00:02:43,387 --> 00:02:45,984
+Every machine, every tool and every property
+
+73
+00:02:45,984 --> 00:02:48,050
+line made switching more expensive.
+
+74
+00:02:48,270 --> 00:02:49,908
+Economists call this lock-in.
+
+75
+00:02:50,359 --> 00:02:51,480
+But here's the twist.
+
+76
+00:02:51,700 --> 00:02:54,624
+In 1893, the Mendenhall Order made the meter
+
+77
+00:02:54,624 --> 00:02:57,481
+and the kilogram the official reference for
+
+78
+00:02:57,481 --> 00:02:58,478
+American units.
+
+79
+00:02:58,698 --> 00:03:01,206
+Since then, the yard and the pound have been
+
+80
+00:03:01,206 --> 00:03:02,802
+defined by metric standards.
+
+81
+00:03:03,022 --> 00:03:06,772
+And since 1950-nine, an inch has been exactly
+
+82
+00:03:06,772 --> 00:03:08,188
+2.54 centimeters.
+
+83
+00:03:08,639 --> 00:03:10,161
+America did try to switch.
+
+84
+00:03:10,381 --> 00:03:13,711
+The Metric Conversion Act of 1975 set up a
+
+85
+00:03:13,711 --> 00:03:14,821
+national plan.
+
+86
+00:03:15,040 --> 00:03:16,657
+But conversion was voluntary.
+
+87
+00:03:16,877 --> 00:03:19,808
+Most people shrugged, and the national metric
+
+88
+00:03:19,808 --> 00:03:21,633
+board was shut down in 1982.
+
+89
+00:03:22,082 --> 00:03:24,251
+Mixing the two systems can be expensive.
+
+90
+00:03:24,471 --> 00:03:27,980
+In 1999, NASA lost the Mars Climate Orbiter.
+
+91
+00:03:28,200 --> 00:03:30,721
+One team's software reported thruster data
+
+92
+00:03:30,721 --> 00:03:32,102
+in pound-force seconds.
+
+93
+00:03:32,322 --> 00:03:35,104
+The navigation team expected newton-seconds.
+
+94
+00:03:35,324 --> 00:03:37,665
+The spacecraft came in far too low, and was
+
+95
+00:03:37,665 --> 00:03:38,918
+never heard from again.
+
+96
+00:03:39,367 --> 00:03:41,478
+So America never fully converted.
+
+97
+00:03:41,698 --> 00:03:42,584
+But look around.
+
+98
+00:03:42,804 --> 00:03:44,856
+Your soda comes in 2-liter bottles.
+
+99
+00:03:45,076 --> 00:03:47,341
+Your medicine is measured in milligrams.
+
+100
+00:03:47,561 --> 00:03:49,611
+Science and medicine run on metric.
+
+101
+00:03:49,831 --> 00:03:51,473
+The pirates took a copper cylinder.
+
+102
+00:03:51,693 --> 00:03:52,969
+They never took the meter.
+
+103
+00:03:53,419 --> 00:03:55,622
+Which ordinary thing should we decode next?
+
+104
+00:03:55,842 --> 00:03:57,000
+Tell us in the comments.

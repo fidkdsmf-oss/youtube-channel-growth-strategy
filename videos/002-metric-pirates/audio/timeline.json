@@ -1,0 +1,508 @@
+{
+ "duration": 237.45,
+ "segments": [
+  {
+   "scene": "hook_map",
+   "start": 0.0,
+   "end": 9.987,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.716,
+     "text": "Almost every country on Earth measures in meters and kilograms."
+    },
+    {
+     "start": 3.936,
+     "end": 6.247,
+     "text": "The usual list of holdouts is very short."
+    },
+    {
+     "start": 6.467,
+     "end": 7.153,
+     "text": "Myanmar."
+    },
+    {
+     "start": 7.373,
+     "end": 8.166,
+     "text": "Liberia."
+    },
+    {
+     "start": 8.386,
+     "end": 9.537,
+     "text": "And the United States."
+    }
+   ]
+  },
+  {
+   "scene": "hook_pirates",
+   "start": 9.987,
+   "end": 15.885,
+   "sentences": [
+    {
+     "start": 9.987,
+     "end": 11.7,
+     "text": "There's a famous story about why."
+    },
+    {
+     "start": 11.92,
+     "end": 15.435,
+     "text": "In 1794, pirates stole America's kilogram."
+    }
+   ]
+  },
+  {
+   "scene": "hook_promise",
+   "start": 15.885,
+   "end": 30.056,
+   "sentences": [
+    {
+     "start": 15.885,
+     "end": 20.652,
+     "text": "It's a real story, with a storm, a prisoner, and a copper weight that may still exist."
+    },
+    {
+     "start": 20.872,
+     "end": 22.206,
+     "text": "But it's not the whole truth."
+    },
+    {
+     "start": 22.426,
+     "end": 26.043,
+     "text": "The real reason America kept its feet and pounds is stranger."
+    },
+    {
+     "start": 26.263,
+     "end": 27.238,
+     "text": "And there's a twist."
+    },
+    {
+     "start": 27.458,
+     "end": 29.606,
+     "text": "In a way, America already is metric."
+    }
+   ]
+  },
+  {
+   "scene": "chaos",
+   "start": 30.056,
+   "end": 41.412,
+   "sentences": [
+    {
+     "start": 30.056,
+     "end": 31.818,
+     "text": "Rewind to the 1780s."
+    },
+    {
+     "start": 32.038,
+     "end": 34.6,
+     "text": "The young United States is a mess of measurements."
+    },
+    {
+     "start": 34.82,
+     "end": 38.143,
+     "text": "Feet, pounds, gallons and bushels, inherited from Britain."
+    },
+    {
+     "start": 38.363,
+     "end": 40.962,
+     "text": "And from state to state, they didn't always agree."
+    }
+   ]
+  },
+  {
+   "scene": "constitution",
+   "start": 41.412,
+   "end": 52.468,
+   "sentences": [
+    {
+     "start": 41.412,
+     "end": 46.307,
+     "text": "The new Constitution gave Congress the power to fix the standard of weights and measures."
+    },
+    {
+     "start": 46.527,
+     "end": 52.018,
+     "text": "So in 1790, Congress asked the Secretary of State, Thomas Jefferson, for a plan."
+    }
+   ]
+  },
+  {
+   "scene": "jefferson",
+   "start": 52.468,
+   "end": 64.202,
+   "sentences": [
+    {
+     "start": 52.468,
+     "end": 55.573,
+     "text": "Jefferson's boldest option was a decimal system."
+    },
+    {
+     "start": 55.793,
+     "end": 59.104,
+     "text": "Measures that go up by tens, just like America's new money."
+    },
+    {
+     "start": 59.324,
+     "end": 61.85,
+     "text": "Ten cents to a dime, ten dimes to a dollar."
+    },
+    {
+     "start": 62.07,
+     "end": 63.752,
+     "text": "So why not ten inches to a foot?"
+    }
+   ]
+  },
+  {
+   "scene": "france",
+   "start": 64.202,
+   "end": 79.962,
+   "sentences": [
+    {
+     "start": 64.202,
+     "end": 68.621,
+     "text": "Meanwhile, revolutionary France was building something even more ambitious."
+    },
+    {
+     "start": 68.841,
+     "end": 75.208,
+     "text": "A new unit of length, the meter, defined as one ten-millionth of the distance from the North Pole to the equator."
+    },
+    {
+     "start": 75.428,
+     "end": 79.512,
+     "text": "And a unit of mass, at first called the grave, that would become the kilogram."
+    }
+   ]
+  },
+  {
+   "scene": "cta",
+   "start": 79.962,
+   "end": 85.673,
+   "sentences": [
+    {
+     "start": 79.962,
+     "end": 83.665,
+     "text": "If you like the hidden stories behind ordinary things, subscribe."
+    },
+    {
+     "start": 83.885,
+     "end": 85.223,
+     "text": "Now, about those pirates."
+    }
+   ]
+  },
+  {
+   "scene": "voyage",
+   "start": 85.673,
+   "end": 103.893,
+   "sentences": [
+    {
+     "start": 85.673,
+     "end": 93.29,
+     "text": "In January 1794, a French scientist named Joseph Dombey sailed from Le Havre, bound for Philadelphia."
+    },
+    {
+     "start": 93.51,
+     "end": 95.849,
+     "text": "In his luggage were two precious objects."
+    },
+    {
+     "start": 96.069,
+     "end": 97.774,
+     "text": "A copper rod, one meter long."
+    },
+    {
+     "start": 97.994,
+     "end": 100.276,
+     "text": "And a copper cylinder, a standard of mass."
+    },
+    {
+     "start": 100.496,
+     "end": 103.443,
+     "text": "France hoped they would win America over to the new system."
+    }
+   ]
+  },
+  {
+   "scene": "storm",
+   "start": 103.893,
+   "end": 114.855,
+   "sentences": [
+    {
+     "start": 103.893,
+     "end": 107.05,
+     "text": "But a storm drove the ship far south, into the Caribbean."
+    },
+    {
+     "start": 107.27,
+     "end": 112.868,
+     "text": "There, it was captured by privateers, sea raiders backed by Britain, which was at war with France."
+    },
+    {
+     "start": 113.088,
+     "end": 114.405,
+     "text": "Pirates, in all but name."
+    }
+   ]
+  },
+  {
+   "scene": "montserrat",
+   "start": 114.855,
+   "end": 124.379,
+   "sentences": [
+    {
+     "start": 114.855,
+     "end": 117.126,
+     "text": "Dombey tried to pass himself off as Spanish."
+    },
+    {
+     "start": 117.346,
+     "end": 118.198,
+     "text": "It didn't work."
+    },
+    {
+     "start": 118.418,
+     "end": 122.245,
+     "text": "He was held prisoner on the British island of Montserrat, and he died there."
+    },
+    {
+     "start": 122.465,
+     "end": 123.929,
+     "text": "He never reached Philadelphia."
+    }
+   ]
+  },
+  {
+   "scene": "auction",
+   "start": 124.379,
+   "end": 139.082,
+   "sentences": [
+    {
+     "start": 124.379,
+     "end": 126.769,
+     "text": "The raiders didn't care about the copper objects."
+    },
+    {
+     "start": 126.989,
+     "end": 129.035,
+     "text": "They were sold off with the rest of the cargo."
+    },
+    {
+     "start": 129.255,
+     "end": 135.065,
+     "text": "Today, America's measurement lab, NIST, keeps a copper mass standard from that era in its museum."
+    },
+    {
+     "start": 135.285,
+     "end": 138.632,
+     "text": "Whether it's the very cylinder Dombey carried is still a mystery."
+    }
+   ]
+  },
+  {
+   "scene": "myth",
+   "start": 139.082,
+   "end": 154.27,
+   "sentences": [
+    {
+     "start": 139.082,
+     "end": 141.734,
+     "text": "So, did pirates stop America from going metric?"
+    },
+    {
+     "start": 141.954,
+     "end": 142.887,
+     "text": "Probably not."
+    },
+    {
+     "start": 143.107,
+     "end": 146.639,
+     "text": "By the time Dombey sailed, Jefferson had already left the cabinet."
+    },
+    {
+     "start": 146.859,
+     "end": 149.703,
+     "text": "And Congress had been stalling on his plan for years."
+    },
+    {
+     "start": 149.923,
+     "end": 153.82,
+     "text": "Most historians doubt a copper rod and a cylinder would have changed that."
+    }
+   ]
+  },
+  {
+   "scene": "lockin",
+   "start": 154.27,
+   "end": 170.359,
+   "sentences": [
+    {
+     "start": 154.27,
+     "end": 156.148,
+     "text": "The real reason is less dramatic."
+    },
+    {
+     "start": 156.368,
+     "end": 163.167,
+     "text": "Through the 1800s, America built its factories, railroads and land surveys in inches, feet and miles."
+    },
+    {
+     "start": 163.387,
+     "end": 168.05,
+     "text": "Every machine, every tool and every property line made switching more expensive."
+    },
+    {
+     "start": 168.27,
+     "end": 169.909,
+     "text": "Economists call this lock-in."
+    }
+   ]
+  },
+  {
+   "scene": "twist",
+   "start": 170.359,
+   "end": 188.639,
+   "sentences": [
+    {
+     "start": 170.359,
+     "end": 171.481,
+     "text": "But here's the twist."
+    },
+    {
+     "start": 171.701,
+     "end": 178.478,
+     "text": "In 1893, the Mendenhall Order made the meter and the kilogram the official reference for American units."
+    },
+    {
+     "start": 178.698,
+     "end": 182.803,
+     "text": "Since then, the yard and the pound have been defined by metric standards."
+    },
+    {
+     "start": 183.023,
+     "end": 188.189,
+     "text": "And since 1950-nine, an inch has been exactly 2.54 centimeters."
+    }
+   ]
+  },
+  {
+   "scene": "act1975",
+   "start": 188.639,
+   "end": 202.083,
+   "sentences": [
+    {
+     "start": 188.639,
+     "end": 190.161,
+     "text": "America did try to switch."
+    },
+    {
+     "start": 190.381,
+     "end": 194.821,
+     "text": "The Metric Conversion Act of 1975 set up a national plan."
+    },
+    {
+     "start": 195.041,
+     "end": 196.657,
+     "text": "But conversion was voluntary."
+    },
+    {
+     "start": 196.877,
+     "end": 201.633,
+     "text": "Most people shrugged, and the national metric board was shut down in 1982."
+    }
+   ]
+  },
+  {
+   "scene": "mars",
+   "start": 202.083,
+   "end": 219.368,
+   "sentences": [
+    {
+     "start": 202.083,
+     "end": 204.251,
+     "text": "Mixing the two systems can be expensive."
+    },
+    {
+     "start": 204.471,
+     "end": 207.981,
+     "text": "In 1999, NASA lost the Mars Climate Orbiter."
+    },
+    {
+     "start": 208.201,
+     "end": 212.102,
+     "text": "One team's software reported thruster data in pound-force seconds."
+    },
+    {
+     "start": 212.322,
+     "end": 215.104,
+     "text": "The navigation team expected newton-seconds."
+    },
+    {
+     "start": 215.324,
+     "end": 218.918,
+     "text": "The spacecraft came in far too low, and was never heard from again."
+    }
+   ]
+  },
+  {
+   "scene": "ending",
+   "start": 219.368,
+   "end": 233.42,
+   "sentences": [
+    {
+     "start": 219.368,
+     "end": 221.478,
+     "text": "So America never fully converted."
+    },
+    {
+     "start": 221.698,
+     "end": 222.584,
+     "text": "But look around."
+    },
+    {
+     "start": 222.804,
+     "end": 224.857,
+     "text": "Your soda comes in 2-liter bottles."
+    },
+    {
+     "start": 225.077,
+     "end": 227.341,
+     "text": "Your medicine is measured in milligrams."
+    },
+    {
+     "start": 227.561,
+     "end": 229.612,
+     "text": "Science and medicine run on metric."
+    },
+    {
+     "start": 229.832,
+     "end": 231.474,
+     "text": "The pirates took a copper cylinder."
+    },
+    {
+     "start": 231.694,
+     "end": 232.97,
+     "text": "They never took the meter."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 233.42,
+   "end": 237.45,
+   "sentences": [
+    {
+     "start": 233.42,
+     "end": 235.622,
+     "text": "Which ordinary thing should we decode next?"
+    },
+    {
+     "start": 235.842,
+     "end": 237.0,
+     "text": "Tell us in the comments."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Channel launch plan</title>
+<meta name="claude:search" content="A YouTube channel launch plan for a faceless storytelling channel about the hidden stories behind everyday things. It ranks niches with measured outlier data, lists 30 ranked video ideas, sets out the channel concept and identity, and gives five scene-by-scene production plans plus the publishing status of the first video. Styled like road signs on warm paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Overpass:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2eada,#14181f);--ink:light-dark(#1e263a,#ece6d8);--mut:light-dark(#5b6274,#a5a99f);--card:light-dark(#fffaf0,#1d2230);--line:light-dark(#d9cdb4,#2d3445);--red:#c1202b;--yel:#f5c21b;--band:light-dark(#1e263a,#0c0f15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;margin-top:1.2em}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+p,li{max-width:72ch}
+a{color:var(--red)}
+.hero{background:var(--band);color:#f2eada}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero img{width:100%;border-radius:10px;display:block;box-shadow:0 10px 30px #0006}
+.hero p{color:#d8d0bf}
+.do{background:var(--yel);color:#1e263a;border-radius:10px;padding:14px 18px;margin-top:18px}
+.do b{display:block;font-family:Overpass,Inter,sans-serif;font-size:18px}
+.do ol{margin:.3em 0 0;padding-left:1.2em}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--yel);color:#1e263a;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font:900 30px/1 Overpass,Inter,sans-serif}
+.stat span{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:800;background:light-dark(#e9dfca,#232a3a)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:light-dark(#e9dfca,#2a3244)}
+.m{color:var(--red);font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--red)}
+.barrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.idea h3{margin:.2em 0 .4em;font-size:19px}
+.idea .q{font-weight:600}
+.idea dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;font-size:14px;margin:10px 0 0}
+.idea dt{color:var(--mut)}
+.idea dd{margin:0}
+.rank{font:900 15px Overpass,Inter,sans-serif;background:var(--red);color:#fff;border-radius:6px;padding:2px 8px}
+.score{float:right;font:900 20px Overpass,Inter,sans-serif}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font:800 19px Overpass,Inter,sans-serif;min-height:44px}
+.alt{background:light-dark(#e9dfca,#191d27)}
+.note{font-size:14px;color:var(--mut)}
+.pal{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:13px;background:var(--card)}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:6px 8px}
+.warn{border-left:6px solid var(--red);background:var(--card);padding:14px 18px;border-radius:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Hidden stories behind everyday things: the strongest opening for this channel</h1>
+<p>Out of roughly 170 videos sampled, the clearest breakouts on small channels come from one question about a familiar object or brand, told as a story with a twist. Video 1, "Stop Signs Used to Be Yellow," is produced: a 5:22 animated explainer with original visuals, music and captions. It is not yet uploaded, because the publishing tool needs a public link to the file.</p>
+<div class="do"><b>What you need to do</b>
+<ol>
+<li>Give the video a public link. Either upload <code>final.mp4</code> to Google Drive or Dropbox and share it with "anyone with the link", or upload it in YouTube Studio yourself. All the files are ready.</li>
+<li>Rename the channel. "U.Avideos.everyDAY" doesn't fit this niche; the suggested name is "The Obvious Question". The tools can't rename it.</li>
+<li>Decide on the existing Costco video: keep it, or set it to unlisted so the channel reads as one clear series.</li>
+</ol></div>
+</div>
+<img src="thumb_A.jpg" alt="Thumbnail: a yellow 1920s stop sign with an arrow to today's red stop sign">
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#market">Market</a><a href="#niches">Niches</a><a href="#videos">100+ videos</a><a href="#story">Storytelling</a><a href="#ideas">30 ideas</a><a href="#concept">Channel concept</a><a href="#identity">Identity</a><a href="#plans">5 production plans</a><a href="#video1">Video 1</a><a href="#publish">Publishing</a><a href="#analytics">Analytics</a>
+</nav>
+
+<section class="band" id="market"><div class="wrap">
+<h2>The market rewards one sharp question, not a topic</h2>
+<p>All figures below were measured on 2026-12-20 through Nexlev's public YouTube data (views, subscribers, outlier score = views relative to the channel's typical video). RPM and revenue figures are <span class="m">estimates</span>, labelled as such. Nexlev's free plan blocked the paid niche-finder and my-channel analytics tools, so niche-level revenue data wasn't available.</p>
+<div class="stats">
+<div class="stat"><b>~170</b><span>videos sampled across 11 niches (measured)</span></div>
+<div class="stat"><b>945×</b><span>top outlier: "Why Is Costco Selling $300 Jackets for $40?", 1.98M views, 3.1K-sub channel</span></div>
+<div class="stat"><b>211×</b><span>"Why Every Apple Ad Shows 9:41", 211K views on a 2.8K-sub channel</span></div>
+<div class="stat"><b>&lt;100</b><span>typical views for generic AI "objects explained" uploads: the low end is saturated</span></div>
+</div>
+<h3>What separates the winners</h3>
+<ul>
+<li><b>A specific, checkable oddity</b> (9:41, a $40 jacket, yellow stop signs) beats a broad topic ("history of road signs").</li>
+<li><b>Brands and objects people touch every day</b> bring huge browse demand with low competition for each specific question.</li>
+<li><b>Story structure over listicle:</b> a detail, then a second industry, then a dated dramatic moment, then a twist, then a callback ending.</li>
+<li><b>Accuracy is a moat.</b> Much of the "mystery" and "hidden history" space is pseudo-history. A channel that cites sources builds trust and avoids misinformation strikes.</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="niches"><div class="wrap">
+<h2>Ranked niches: everyday-object stories first, business rise-and-fall second</h2>
+<p class="note">Score is a judgment out of 10 across five factors: small-channel breakout evidence, demand, competition gap, RPM and fit with the accuracy rules. Example views and outlier scores are measured; RPM ranges are estimates from typical category ranges.</p>
+<div id="nicheBars"></div>
+<div class="scroll"><table class="stack" id="nicheTable"><thead><tr><th>#</th><th>Niche</th><th>Measured evidence</th><th>Why it works</th><th>Risk</th><th>RPM (est.)</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+<h2>Successful videos studied</h2>
+<p>A selection of the ~170 videos reviewed: the breakouts that shaped the strategy. Every number is as Nexlev reported it on 2026-12-20; "—" means not recorded during the research pass.</p>
+<div class="scroll"><table class="stack" id="vidTable"><thead><tr><th>Video</th><th>Niche</th><th>Views</th><th>Channel subs</th><th>Outlier</th><th>Lesson</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+<h2>How top creators tell these stories</h2>
+<p>From transcript analysis (for example "Why Every Apple Ad Shows 9:41") and structure review of the outliers above:</p>
+<div class="stats" id="beats"></div>
+<ul>
+<li><b>Hook in 5–15 seconds:</b> state the oddity, then a sharper contradiction ("It wasn't red at all. It was yellow."), then a promise ("Once you know the code, you'll see it everywhere").</li>
+<li><b>Open loops:</b> raise a question before each act ("So why were stop signs yellow?") and pay it off 30–60 seconds later.</li>
+<li><b>Dated, concrete moments</b> (Jan 9, 2007; fall 1922) make a story feel real rather than like trivia.</li>
+<li><b>Visual rhythm:</b> a new visual idea every 4–8 seconds, kinetic labels on keywords, and maps for place.</li>
+<li><b>One short CTA</b> after the first payoff (about 60–70 s in), never at the start.</li>
+<li><b>Callback ending</b> that turns the viewer's own world into the payoff ("look at the next yellow diamond you pass").</li>
+</ul>
+</div></section>
+
+<section class="band" id="ideas"><div class="wrap">
+<h2>30 ranked video ideas</h2>
+<p class="note">Score out of 100, weighted: curiosity gap 30, search and browse demand 20, visual potential 20, competition gap 15, accuracy safety 15. Each "viral assessment" is a judgment, not a prediction. Sources are starting points; each idea gets its own sources log before scripting, as video 1 did.</p>
+<div class="ideas" id="ideaGrid"></div>
+</div></section>
+
+<section class="band alt" id="concept"><div class="wrap">
+<h2>Channel concept: "The Obvious Question"</h2>
+<p><b>Positioning:</b> every ordinary thing was once somebody's decision. We find the decision, the person and the twist, in animated, sourced stories of 5–12 minutes.</p>
+<div class="stats">
+<div class="stat"><b>Audience</b><span>US and English-speaking adults 18–44, curious generalists who watch on TV and mobile and like "TIL" moments; secondary: teachers and students</span></div>
+<div class="stat"><b>Core format</b><span>"Decoded": one everyday object or brand, one question, 5–10 min</span></div>
+<div class="stat"><b>Second format</b><span>"Rise &amp; Fall": brand and business arcs, 9–13 min (mid-roll eligible)</span></div>
+<div class="stat"><b>Shorts</b><span>3–4 vertical cut-downs per long video, each a single standalone twist, 35–55 s</span></div>
+</div>
+<h3>Name ideas (check availability before switching)</h3>
+<ol>
+<li><b>The Obvious Question</b> (recommended): says what the channel does, works as a hook phrase, and is easy to say aloud.</li>
+<li><b>Behind the Obvious</b>: same promise, softer.</li>
+<li><b>The Small Print</b>: suits the brand and business stories; slightly less clear.</li>
+<li><b>Second Look</b>: short and memorable, but probably already taken.</li>
+</ol>
+<h3>Upload strategy</h3>
+<p>Your default of 3 long-form videos per week and 1–2 Shorts per day is the target. Quality comes first: no video ships without its sources log, an ASR check of the narration, and a frame review. A realistic ramp is 1 long video plus 1 Short a day in weeks 1–2, then 2 long videos, then 3 once the pipeline is templated (video 1's tools are reusable). Post long videos at 2–4 pm US Eastern on Tue, Thu and Sat; that is 11 pm–1 am in Dubai, your Metricool time zone.</p>
+<h3>Monetization path</h3>
+<ul>
+<li>YouTube Partner Program at 1,000 subscribers plus 4,000 public watch hours in 12 months, or 10M Shorts views in 90 days. Check the current thresholds in YouTube Studio.</li>
+<li>From video 3 on, make most long videos 8+ minutes so mid-rolls are available. Video 1 is 5:22 on purpose, to protect retention.</li>
+<li>Later: sponsorships that fit the niche (learning apps, history and design books), a merch line built on the road-sign visual language, and licensing the animations to educators.</li>
+<li>The education angle sits in a mid-to-high RPM range, an <span class="m">estimated</span> $5–12 for US-heavy audiences.</li>
+</ul>
+</div></section>
+
+<section class="band" id="identity"><div class="wrap">
+<h2>Identity: road-sign clarity on warm paper</h2>
+<p>A flat, editorial vector look borrowed from the visual language of signage: bold shapes, high contrast and one idea per frame. Everything is drawn in code, so every asset is original and reusable.</p>
+<div class="pal">
+<div class="sw"><i style="background:#f2eada"></i><span>Paper #F2EADA</span></div>
+<div class="sw"><i style="background:#1e263a"></i><span>Ink #1E263A</span></div>
+<div class="sw"><i style="background:#c1202b"></i><span>Signal red #C1202B</span></div>
+<div class="sw"><i style="background:#f5c21b"></i><span>Caution yellow #F5C21B</span></div>
+</div>
+<ul>
+<li><b>Type:</b> Inter Black for titles, Inter Display Bold for sign legends, Inter for captions. All are SIL OFL licensed.</li>
+<li><b>Logo concept:</b> a yellow warning diamond with a bold "?" in ink. It reads at 48 px and doubles as the watermark.</li>
+<li><b>On-screen system:</b> chapter tag at the top left, captions bottom center on an ink box with keywords in yellow, stamps for dates, map pins for places, and swipe-band transitions.</li>
+<li><b>Thumbnails:</b> one hero object, at most 3 words, a split-color before/after, and no fake faces or misleading claims.</li>
+<li><b>Voice:</b> warm, curious and precise, in American English. Uncertain points are named as uncertain ("most accounts say", "historians debate").</li>
+<li><b>Narration:</b> Kokoro TTS (open weights, Apache-2.0) at no cost. Disclosed as synthetic in descriptions.</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Five production plans</h2>
+<p>Plan 1 is produced. Plans 2–5 are ready to script: every scene has narration intent, visuals, animation, text, sound and timing. All four share the same toolkit as video 1, with no characters requiring likeness rights.</p>
+<div id="plansBox"></div>
+</div></section>
+
+<section class="band" id="video1"><div class="wrap">
+<h2>Video 1 is finished and passed QA</h2>
+<div class="stats">
+<div class="stat"><b>5:22</b><span>runtime: 5:14 narration plus an 8 s end-screen card</span></div>
+<div class="stat"><b>1080p30</b><span>H.264 with AAC audio, loudness-normalized to about −14 LUFS</span></div>
+<div class="stat"><b>28</b><span>animated scenes, 10 chapters, 148 caption cues</span></div>
+<div class="stat"><b>16</b><span>claims logged against sources, 4 hedged as disputed</span></div>
+</div>
+<h3>Title options</h3>
+<ol><li><b>Stop Signs Used to Be Yellow. Here's Why They Changed</b> (chosen)</li><li>Why Is the Stop Sign an Octagon? The Hidden Code of Road Signs</li><li>The Secret Shape Code Hiding on Every American Road</li></ol>
+<h3>Thumbnail concepts</h3>
+<p>A: yellow 1920s sign → red sign today (primary, shown at the top). B: one giant yellow STOP with "IT WAS YELLOW ?!". C: circle, octagon and diamond ranked #1–#3.</p>
+<h3>Files (in <code>/home/user/channel/videos/001-stop-sign/</code>)</h3>
+<ul>
+<li><code>final.mp4</code>: the video.</li>
+<li><code>thumbs/</code>: three 1280×720 thumbnails.</li>
+<li><code>captions.srt</code> and <code>chapters.txt</code>.</li>
+<li><code>seo.md</code>: description, tags, hashtags, playlist, pinned comment and settings.</li>
+<li><code>sources.md</code>: the claim-by-claim sources log.</li>
+<li><code>script.json</code> and <code>scenes.py</code>: the script and animation source.</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="publish"><div class="wrap">
+<h2>Publishing is blocked on one missing piece: a public file link</h2>
+<div class="warn">
+<p><b>Status: not uploaded.</b> The connected scheduler (Metricool, linked to channel UCO1hHScjpYn-fWIuDADXcvQ) can publish to YouTube, but it only accepts a video by public URL. It also accepts Google Drive and Dropbox share links. This workspace has no way to host a file publicly: its GitHub token is invalid, artifact pages are private, and no cloud-storage connector is attached.</p>
+</div>
+<h3>Ways to unblock it</h3>
+<ol>
+<li><b>Fastest:</b> upload <code>final.mp4</code> to your Google Drive or Dropbox, set sharing to "anyone with the link", and paste the link into the chat. I'll schedule it in Metricool with the full SEO package.</li>
+<li><b>Or</b> upload it yourself in YouTube Studio using <code>seo.md</code>, <code>captions.srt</code> and <code>thumbs/thumb_A_yellow_vs_red.jpg</code>.</li>
+<li><b>For future videos:</b> connect a Google Drive connector to Claude, so each finished video can be uploaded and scheduled without your help.</li>
+</ol>
+<h3>Other limits</h3>
+<ul>
+<li><b>Custom thumbnails:</b> Metricool can only set them on verified channels. Verify the channel by phone in YouTube Studio.</li>
+<li><b>Channel rename and banner:</b> neither can be changed through the available tools. Do them in YouTube Studio → Customization.</li>
+<li><b>Paid options I did not buy</b> (spending needs your approval):
+<ul>
+<li>Nexlev paid plan: unlocks my-channel analytics and niche finder.</li>
+<li>ElevenLabs upgrade: 27 of 10,000 free characters were left.</li>
+<li>Higgsfield credits.</li>
+</ul></li>
+</ul>
+</div></section>
+
+<section class="band" id="analytics"><div class="wrap">
+<h2>Analytics: baseline only, weekly reviews start after the first upload</h2>
+<p>The channel today, measured from public data on 2026-12-20: <b>26 subscribers, 10,720 total views</b>, joined 2022, with one recent upload ("HOW COSTCO MAKE BILLIONS…"). Private analytics (CTR, retention, traffic sources) need the Nexlev paid plan or a YouTube Analytics connection; I won't estimate them.</p>
+<h3>The weekly review will track</h3>
+<ul>
+<li>Public views and like/comment counts at 24 h, 7 d and 28 d for each upload.</li>
+<li>If analytics access is granted: impressions CTR (target 5–8%), average percentage viewed (target 45%+ for 5–8 min videos), and returning viewers.</li>
+<li>Thumbnail A/B tests, using YouTube's "Test &amp; Compare" where available: A vs. B for video 1.</li>
+<li>Topic winners feed the idea queue: double down on whatever wins on CTR and retention together.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const niches=[
+["Hidden stories behind everyday things & brands",9.2,"Costco jackets 1.98M on 3.1K subs (945×); Apple 9:41 211K on 2.8K subs (211×); Noxzema 612K (72×)","Huge familiarity, endless specific questions, evergreen search, strong thumbnails from the object itself","Generic AI 'objects explained' is saturated; must be story-led","$5–12"],
+["Business & brand rise and fall",8.4,"'Collapse of Bullsh*t Companies' 3.63M (17.7×); Oracle 407K (40×); BYD 376K (74×); indie collapse 588K (72×)","Drama, villains, numbers, high-RPM audience, long-form friendly","Big incumbents (MagnatesMedia, Company Man); needs careful financial accuracy","$8–15"],
+["True survival stories",7.9,"Atlas One 'Left on an Island 15 Years' 3.49M (78×); Arctic story 524K on 1.25K subs","Primal stakes, high retention, global appeal","Sensational retellings are common; must source carefully and respect victims","$4–8"],
+["Factual hidden history",7.4,"Clotilda 1.04M (416×); Impossible Atlas 452K","Revelation plus a sense of justice; strong search","Pseudo-history dominates; misinformation risk","$4–9"],
+["Engineering & megaprojects",7.0,"Burj Khalifa 224K (136×)","Visual spectacle, 'how did they do it'","Needs 3D-style visuals for best results","$5–10"],
+["Brand psychology & marketing tricks",6.8,"Edward Bernays 502K (50×)","Feels useful as well as fun; overlaps with niche #1","Can drift into conspiracy framing","$7–12"],
+["Animated science explainers",6.2,"Glore 755K; EverythingProfessor 880K; most small channels &lt;1K","Evergreen, education-friendly","Kurzgesagt-level competition; saturated low end","$4–8"],
+["Psychology & self-improvement",5.8,"PsychToons 'Discipline' 6.0M (287×); Deep Primate 2.97M (560×); 'clean house' 1.55M (1549×)","Massive demand and outliers","Flooded by AI self-help; hard to stand out honestly; health-claim risk","$6–12"],
+["Mysteries & unexplained",5.0,"Mixed; many top performers are pseudo-history ('Old World', 'Antarctica didn't freeze naturally')","High curiosity","Conflicts with accuracy rules","$3–7"],
+["Weird borders & geography",4.6,"Dozens of AI channels under 100 views","Map visuals are cheap to make","Saturated, low differentiation","$3–6"],
+["Forgotten inventors / Tesla myths",4.2,"Low small-channel performance in sample","Underdog narrative","Overdone and myth-heavy","$4–7"]];
+document.getElementById('nicheBars').innerHTML=niches.map(n=>`<div class="barrow"><span>${esc(n[0])}</span><div class="bar" style="width:${n[1]*10}%"></div><b>${n[1]}</b></div>`).join('');
+document.querySelector('#nicheTable tbody').innerHTML=niches.map((n,i)=>`<tr><td><b>${i+1}</b></td><td><b>${esc(n[0])}</b></td><td>${n[2]}</td><td>${esc(n[3])}</td><td>${esc(n[4])}</td><td>${esc(n[5])}</td></tr>`).join('');
+
+const vids=[
+["Why Is Costco Selling $300 Jackets for $40?","Brand story","1.98M","3.1K","945×","Price paradox + a famous brand = irresistible click"],
+["Why Every Apple Ad Shows 9:41","Everyday detail","211K","2.8K","211×","A tiny detail everyone has seen but never questioned"],
+["The Quiet American Tool Brand Milwaukee Doesn't Want You to Find","Brand story","405K","—","150×","Insider-secret framing around buying decisions"],
+["7 Power Tools Made in the Same Chinese Factory…","Brand story","177K","—","177×","Hidden connection between rival brands"],
+["Whatever Happened to Noxzema?","Brand rise/fall","612K","—","72×","Nostalgia for a product everyone remembers"],
+["Edward Bernays (propaganda & PR)","Marketing psychology","502K","—","50×","A single person behind an everyday behavior"],
+["(Overdue) Collapse of Bullsh*t Companies","Business collapse","3.63M","62K","17.7×","Compilation of villain stories, strong voice"],
+["Oracle","Business story","407K","—","40×","Corporate power story told like a thriller"],
+["BYD","Business rise","376K","—","74×","Underdog rise with current relevance"],
+["Burj Khalifa","Engineering","224K","—","136×","Superlatives plus a hidden problem"],
+["Left on an Island 15 Years","Survival","3.49M","—","78×","Extreme duration plus isolation"],
+["Clotilda: the last slave ship","Hidden history","1.04M","—","416×","Revelation with moral weight"],
+["PsychToons: Discipline","Psychology","6.0M","—","287×","Universal self-improvement desire"],
+["Arctic survival story","Survival","524K","1.25K","—","Tiny channel, huge story"],
+["boAt (Indian brand story)","Business rise","1.54M","—","—","Regional brand stories travel too"]];
+document.querySelector('#vidTable tbody').innerHTML=vids.map(v=>`<tr>${v.map((x,i)=>`<td>${i==0?'<b>'+esc(x)+'</b>':esc(x)}</td>`).join('')}</tr>`).join('');
+document.getElementById('beats').innerHTML=[["1","Everyday detail","Something the viewer has seen 1,000 times"],["2","Contradiction","A fact that breaks their assumption"],["3","Dated moment","A real person, place and year"],["4","Twist","The reason was not what you'd guess"],["5","Callback","Send them back into their world, changed"]].map(b=>`<div class="stat"><b>${b[0]}</b><span><strong>${esc(b[1])}</strong>: ${esc(b[2])}</span></div>`).join('');
+
+// title, question, description, audience, duration, visual, thumbnail, viral, sources, score
+const ideas=[
+["Stop Signs Used to Be Yellow. Here's Why They Changed","Why is the stop sign a red octagon, and why was it ever yellow?","A 1922 road trip, a ranking of shapes, and red paint that kept fading.","US drivers 18–54, design and history fans","5–6 min","Very high: maps, signs, color flips","Yellow STOP → red STOP, '1920s → TODAY'","High: universal object plus a surprising color fact","FHWA MUTCD history; 99% Invisible; Mental Floss; UN treaty status",93,"Produced"],
+["Pirates Are Why America Doesn't Use the Metric System","How did one captured ship help keep the US on feet and pounds?","1794: a French scientist carrying the kilogram to Jefferson is blown off course and captured by privateers.","US general audience; international viewers who joke about US units","8–9 min","High: ships, maps, rulers, scales","Pirate flag over a ruler, 'WHY NOT METRIC?'","Very high: everyone has an opinion, comment magnet","NIST history; Smithsonian; Jefferson papers; Mendenhall Order 1893; Metric Conversion Act 1975",92,"Plan 2"],
+["Nobody Wanted the Shopping Cart. So He Hired Fake Shoppers","How did the shopping cart go from embarrassing to everywhere?","Sylvan Goldman, Oklahoma City, 1937: shoppers refused carts until he paid models to push them.","Business and marketing fans, shoppers","8 min","High: store aisles, folding chairs, crowd scenes","Empty cart with 'NOBODY USED IT'","High: counterintuitive, applies to marketing","Smithsonian; Oklahoma Historical Society; Goldman patents",90,"Plan 3"],
+["Why Airplane Windows Are Round","What did the first jet airliner teach engineers the hard way?","The de Havilland Comet, 1954 crashes, a giant water-tank test, and a myth worth correcting.","Travelers, aviation and engineering fans","9 min","Very high: jets, stress lines, tank test","Square window cracking vs. round window","High: everyone has sat at one; strong search","UK Court of Inquiry 1955 (Cohen Committee); RAE Farnborough reports; aviation-history sources",89,"Plan 4"],
+["Monopoly Was Invented to Show Why Monopolies Are Bad","How did an anti-landlord teaching game become the ultimate capitalist game?","Lizzie Magie's 1904 Landlord's Game, Charles Darrow, and a $500 patent sale.","Board-game players, families, econ-curious viewers","9–10 min","High: board, money, patents","Monopoly-style board with 'IT WAS A WARNING'","Very high: ironic twist, nostalgia","Magie patent US 748,626 (1904); Mary Pilon 'The Monopolists'; Hasbro history",91,"Plan 5"],
+["Why Pencils Are Yellow","Why did one color win the world's most common writing tool?","Chinese graphite prestige, the Koh-i-Noor pencil and an 1890s marketing move.","Students, teachers, design fans","6 min","Medium-high","Pile of pencils, one red: 'WHY YELLOW?'","Medium-high: pairs with the stop-sign color series","Henry Petroski 'The Pencil'; Koh-i-Noor Hardtmuth history",82,""],
+["School Buses Are a Color Invented in 1939","Who picked 'National School Bus Glossy Yellow', and why?","Frank Cyr's 1939 conference set national standards in a single week.","US parents, nostalgia viewers","6–7 min","High","Yellow bus plus paint swatch","High: perfect sequel to video 1","Columbia Teachers College; NASDPTS; Frank Cyr obituaries",86,""],
+["Why Traffic Lights Are Red, Yellow and Green","Where did the colors and order of traffic lights come from?","Railroad signals, London's 1868 gas lamp, Detroit's 1920 three-color light, and the myth of a single inventor.","Drivers, history fans","7 min","High","Traffic light with a question mark in the amber lamp","High: series companion to video 1","FHWA; IEEE history; Library of Congress",87,""],
+["The Barcode Was Drawn in Beach Sand","How did Morse code on a Miami beach become the barcode?","Joe Woodland, 1949: four fingers dragged through sand, then 25 years until a pack of gum was scanned.","Tech and business fans","7–8 min","High","Morse dots stretching into barcode lines","High: twist plus first-ever scan (1974, gum)","Smithsonian; GS1 history; Woodland patent US 2,612,994",88,""],
+["Why Fire Trucks Are Red (and the Lime-Green Experiment)","Are red fire trucks actually the safest color?","Tradition, a 1970s lime-yellow push, and the data on visibility.","Families, safety-minded viewers","7 min","High","Red truck vs. lime truck","Medium-high: 'wait, they tried lime?'","Solomon & King studies (J. Am. Optometric Assoc.); NFPA",80,""],
+["Why Exit Signs Are Red in the US but Green Almost Everywhere Else","Why does the US use 'danger red' for the way out?","Competing standards, building codes and an ISO pictogram.","Travelers, design fans","6 min","Medium-high","Red EXIT vs. green running man","High: global comparison, comment bait","NFPA 101; ISO 7010; local code history",84,""],
+["Barber Poles Are a Leftover From Bloodletting","Why does a barbershop advertise with red and white stripes?","Barber-surgeons, bandages on poles and centuries-old medicine.","General audience","5–6 min","High","Barber pole dripping red","High: gross-out twist","Worshipful Company of Barbers; medical-history journals",83,""],
+["Why Clocks in Ads Show 10:10","Why do watch ads freeze at the same time?","Symmetry, brand logos and a myth about Lincoln.","Shoppers, design fans","5 min","Medium","Clocks all at 10:10","Medium-high: similar to the 9:41 breakout, so it needs a fresh angle","Watchmaker statements; design studies; myth debunks",78,""],
+["Why Grocery Stores Hide the Milk at the Back","Is it a trap, or logistics?","Cold chain, delivery docks and impulse-buy psychology. Both answers are true.","Shoppers, marketing fans","7 min","High: store floor plan","Store map with milk in a far corner","High: practical, debate-friendly","Food Marketing Institute; retail design studies",85,""],
+["Why Gas Prices End in 9/10 of a Cent","Where did the 9/10 cent come from, and why won't it die?","1930s gas taxes, price wars and the psychology of charm pricing.","US drivers","6 min","Medium","Price sign with a magnifier on 9/10","High: everyday annoyance","Federal gas tax history (1932); marketing research",86,""],
+["Why the Watch Pocket in Jeans Exists","What is the tiny pocket for, and why do the rivets matter?","Levi Strauss, Jacob Davis and the 1873 rivet patent.","Fashion and history fans","6 min","Medium-high","Jeans close-up on the tiny pocket","Medium-high","Levi Strauss & Co. archives; US patent 139,121",81,""],
+["Hawaiian Pizza Is Canadian","How did a Greek immigrant in Ontario invent 'Hawaiian' pizza?","Sam Panopoulos, 1962, canned pineapple and a culture war.","Food lovers","5–6 min","Medium-high","Pineapple pizza with maple leaf","High: polarizing topic","Panopoulos interviews (BBC, CBC); obituary 2017",82,""],
+["Why QWERTY? The Keyboard You Can't Escape","Was QWERTY really designed to slow typists down?","Sholes, typebar jams, telegraph operators and lock-in economics.","Tech users","8 min","Medium-high","Keyboard with scrambled letters","Medium: well-known, so it needs the myth-busting angle","Smithsonian; Yasuoka & Yasuoka (2011) research; Paul David (1985)",76,""],
+["Why US License Plates Are Made in Prisons","Who makes license plates, and why?","Prison-industry programs since the 1920s and what they pay.","US general audience","7 min","Medium","Plate stamping press","Medium-high: sensitive and needs careful framing","State correctional-industry reports; news investigations",70,""],
+["The Mailbox Flag: America's First Notification","How did a red metal flag become a nationwide signal?","Rural Free Delivery, 1896, and the 1915 standard mailbox design by Roy Joroleman.","Rural and nostalgia audiences","6 min","Medium","Mailbox flag popping up like a phone notification","Medium","USPS Postal History; Smithsonian National Postal Museum",74,""],
+["The Save Icon Is a Floppy Disk Nobody Uses","Why do icons outlive the objects they show?","Skeuomorphism, the floppy disk, the phone handset and the envelope.","Under-30 viewers","6 min","High","Floppy disk with 'WHAT IS THIS?'","High: generational comment war","Design-history sources; Microsoft/Apple HIG history",80,""],
+["The Day Pepsi Owned Soviet Warships","Did Pepsi really end up with a navy?","1989: vodka, syrup and decommissioned Soviet vessels sold for scrap. Myth and reality.","Business and Cold War fans","9–10 min","High","Pepsi-blue submarine","Very high: absurd plus verifiable","NYT 1989/1990 coverage; Kendall interviews",87,""],
+["How Sears Was Amazon a Century Before Amazon","How did the company that invented mail-order lose to the company that copied it?","Catalogs, kit houses, malls and missed e-commerce.","Business fans","11–12 min","High","Sears catalog vs. Amazon box","High: proven format, mid-roll length","Sears archives; Chicago History Museum; financial press",83,""],
+["Why McDonald's Fries Changed in 1990","What happened to the original beef-tallow fries?","Phil Sokolof's newspaper ads, a cholesterol panic and a taste people still miss.","Food fans","8 min","Medium-high","Two fry boxes, 'BEFORE / AFTER'","High: nostalgia plus a crusader","NYT 1990; Sokolof obituary; McDonald's statements",84,""],
+["She Fell Two Miles and Walked Out of the Jungle","How did a 17-year-old survive a mid-air breakup and 11 days alone?","Juliane Koepcke, LANSA Flight 508, Peru, 1971.","Survival-story audience","10–12 min","High: jungle, river, map","Lone figure in a jungle river","Very high: proven niche, a respectful and accurate retelling","Koepcke memoir 'When I Fell From the Sky'; Herzog documentary",86,""],
+["133 Days Alone on a Raft","How did Poon Lim survive the longest solo raft drift of WWII?","A torpedoed ship in 1942, improvised fishing and a world record.","Survival fans","10 min","High","Tiny raft on a vast ocean, '133 DAYS'","High","US Navy interviews; Guinness record; contemporary press",85,""],
+["Ada Blackjack: The Last Survivor of Wrangel Island","How did one woman outlast an Arctic expedition gone wrong?","1921–23, four men and one seamstress, and a story her rescuers misjudged.","Survival and history fans","11 min","High","Lone figure in Arctic snow","High: under-told, sympathetic","Jennifer Niven 'Ada Blackjack'; Stefansson archives",84,""],
+["Why Coca-Cola's Formula Lives in a Vault","Is the secret recipe a secret, or a marketing masterpiece?","1919 bank collateral, a 2011 museum vault and the power of mystery.","Brand fans","8 min","High","Vault door with a Coke-red glow","High: brand plus secret","Coca-Cola corporate history; Mark Pendergrast 'For God, Country & Coca-Cola'",79,""],
+["The Bubble Wrap Was Supposed to Be Wallpaper","How did a failed textured wallpaper become packaging's favorite product?","1957, two engineers, a greenhouse-insulation pivot and IBM.","Business and product fans","6–7 min","High","Wallpaper roll turning into bubble wrap","High: delightful pivot","Sealed Air history; Smithsonian",86,""],
+["The Remote Control Was Called 'Lazy Bones'","How did a 1950 cable become the device you lose every day?","Zenith's Lazy Bones, Flash-Matic and Space Command.","Nostalgia and tech fans","6 min","Medium-high","Old remote with a cable to the TV","Medium-high","Zenith history; IEEE; Eugene Polley obituaries",77,""]];
+const ord=ideas.map((x,i)=>[x,i]).sort((a,b)=>b[0][9]-a[0][9]);
+document.getElementById('ideaGrid').innerHTML=ord.map(([d],r)=>`<article class="idea"><span class="rank">#${r+1}</span>${d[10]?` <span class="tag">${esc(d[10])}</span>`:''}<span class="score">${d[9]}</span><h3>${esc(d[0])}</h3><p class="q">${esc(d[1])}</p><p>${esc(d[2])}</p><dl><dt>Audience</dt><dd>${esc(d[3])}</dd><dt>Duration</dt><dd>${esc(d[4])}</dd><dt>Visuals</dt><dd>${esc(d[5])}</dd><dt>Thumbnail</dt><dd>${esc(d[6])}</dd><dt>Viral potential</dt><dd>${esc(d[7])}</dd><dt>Sources</dt><dd>${esc(d[8])}</dd></dl></article>`).join('');
+addEventListener("claude:export",e=>e.detail.setRows("#ideaGrid",ord.map(([d],r)=>({Rank:r+1,Score:d[9],Title:d[0],Question:d[1],Description:d[2],Audience:d[3],Duration:d[4],Visuals:d[5],Thumbnail:d[6],Viral:d[7],Sources:d[8],Status:d[10]}))));
+
+// scene: [name, narration, on-screen/animation, text overlay, sfx & music, duration, transition]
+const plans=[
+{t:"Plan 1: Stop Signs Used to Be Yellow (produced, 5:22)",meta:"Titles: as above · Thumbnail A/B/C · Music: original warm pad + pluck, 92 BPM, ducked −22 dB under voice",s:[
+["Hook: the sign","You've stopped at thousands of them. Red. White. Eight sides.","Stop sign pops in; numbered badges count the sides","RED / WHITE / 8","Pop on each word; music swell","0:00–0:05","Swipe band"],
+["Hook: yellow twist","For about thirty years, it was yellow.","Sign flips like a card from red to yellow","'~30 YEARS'","Flip whoosh","0:05–0:10","Swipe"],
+["Hook: the code","A ranking of danger from a 1922 road trip","Shape icons line up into a ladder","'A CODE'","Soft riser","0:10–0:24","Swipe"],
+["1910s chaos","Horses, trolleys and cars share intersections with no rules","Top-down intersection with crossing traffic","'1910s' stamp, 'NO RULES'","Street ambience bed, horn-like synth blip","0:24–0:39","Swipe"],
+["Detroit c. 1915","First known stop sign: a black-on-white square","US map zooms to Michigan; pin drops; square sign","'DETROIT, c. 1915'","Pin pop","0:39–0:54","Swipe"],
+["Patchwork + CTA","Every town improvised; subscribe line","Grid of mismatched signs; dark CTA card","'SUBSCRIBE' pill","Gentle chime","0:54–1:11","Swipe"],
+["Road trip 1922","Three engineers from MN, WI and IN","Old car drives an illustrative route on the map","'ROUTE ILLUSTRATIVE'","Engine putter synth","1:11–1:24","Swipe"],
+["Shape ladder","More sides = more danger: circle, octagon, diamond, rectangle","Danger meter fills beside the shape list","'MORE SIDES = MORE DANGER'","Rising tones per rung","1:24–2:15","Swipe"],
+["Night","Non-reflective signs; the shape still reads","Night scene, headlight cone reveals an octagon silhouette","'NOT REFLECTIVE'","Low drone","2:15–2:30","Swipe"],
+["From behind","The back of the octagon still says stop","Top-down: a driver sees the sign's back","'(DEBATED)' label","Soft click","2:30–2:46","Swipe"],
+["Why yellow?","Red pigments faded to pink","Red sign fades to pink in a time-lapse","'FADED'","Tension pad","2:46–3:24","Swipe"],
+["1935 / California","First national manual says yellow; California's enamel red","Manual cover stamps; CA map","'1935', 'PORCELAIN ENAMEL'","Stamp thuds","3:15–3:35","Swipe"],
+["1954","Manual revised: red with white letters","Sign flips to red; typewriter quote card","Verbatim 1954 quote","Typewriter clicks","3:35–3:53","Swipe"],
+["Yield sign","Clinton Riggs, Tulsa, 1950, keystone shape","Map pin on Tulsa; keystone sign morphs into a triangle","'TULSA, 1950'","Pop","4:01–4:24","Swipe"],
+["Global","Vienna Convention 1968; ALTO, PARE, ARRÊT","World map lights up; three signs","'SAME EIGHT SIDES'","Three pops","4:24–4:44","Swipe"],
+["Irony + ending","US never ratified; recap; callback","'NEVER RATIFIED' stamp; recap icons; yellow diamond","Recap banner","Music resolves","4:44–5:14","Fade to end card"],
+["End card","—","Subscribe and next-video placeholders","—","Music tail","5:14–5:22","—"]]},
+{t:"Plan 2: Pirates Are Why America Doesn't Use the Metric System (target 8:30)",meta:"Alt titles: 'The Kidnapped Kilogram' · 'Why the US Is Stuck With Feet and Pounds' · Thumbnails: pirate flag over a ruler / kilogram in a treasure chest / US map in inches · Music: nautical-tinged minor pad, 84 BPM",s:[
+["Hook","Only three countries don't officially use metric. One reason involves pirates.","World map, almost all green; US, Liberia and Myanmar highlighted","'3 COUNTRIES'","Map ping; dramatic hit","0:00–0:12","Hard cut"],
+["Promise","A scientist, a copper cylinder, a storm and a missed chance","Montage silhouettes: ship, storm, kilogram","'1794'","Wind riser","0:12–0:25","Swipe"],
+["Measurement chaos","Early US states use clashing units; Congress may set standards (Constitution, Art. I §8)","Bushels, feet and pounds flying; Constitution parchment","'ART. I, §8'","Paper rustle","0:25–1:10","Swipe"],
+["Jefferson's plan","Jefferson proposes a decimal system in 1790","Jefferson silhouette (no likeness), decimal ruler","'1790 REPORT'","Quill scratch","1:10–1:50","Swipe"],
+["France's new metric","Revolutionary France defines the meter and the 'grave' (the early kilogram)","Meridian line over France; copper standard","'METER = 1/10,000,000 OF POLE→EQUATOR'","Chime","1:50–2:30","Swipe"],
+["CTA","Subscribe line","CTA card","—","Chime","2:30–2:38","Swipe"],
+["Dombey's voyage","Joseph Dombey sails with a copper standard in 1794","Ship departs Le Havre on the map","'JOSEPH DOMBEY'","Waves bed","2:38–3:20","Swipe"],
+["Storm + privateers","Storm pushes the ship south; British privateers capture it","Storm animation; flag swap on the ship","'CAPTURED'","Thunder; impact","3:20–4:10","Flash"],
+["Montserrat","Dombey dies in captivity; the standards never reach Congress","Island map; prison silhouette","'MONTSERRAT, 1794'","Low drone","4:10–4:50","Fade"],
+["The cost of 'maybe'","Congress never adopts metric; the industrial revolution locks in inches","Factory gears stamping inches","'LOCK-IN'","Machine clank","4:50–5:50","Swipe"],
+["Secret twist","Since 1893 (the Mendenhall Order) US units have been defined by metric","Ruler shows an inch defined as 2.54 cm","'1 INCH = 2.54 CM (EXACTLY, SINCE 1959)'","Reveal sting","5:50–6:40","Swipe"],
+["Metric Conversion Act 1975","Conversion made voluntary; the public shrugs","Road sign in km, then removed","'VOLUNTARY'","Deflating whistle synth","6:40–7:20","Swipe"],
+["Mars Climate Orbiter","1999: a unit mismatch costs a spacecraft","Orbiter burning up in Mars' atmosphere","'LBF·S vs N·S'","Whoosh; silence","7:20–8:00","Swipe"],
+["Ending callback","Your soda bottle is already metric","2-liter bottle on a kitchen table","'2 L'","Music resolves","8:00–8:30","End card"]]},
+{t:"Plan 3: Nobody Wanted the Shopping Cart (target 8:00)",meta:"Alt titles: 'The Shopping Cart Flopped, So He Faked a Crowd' · 'The Invention Shoppers Were Too Proud to Use' · Thumbnails: empty cart with 'NOBODY USED IT' / folding chair on wheels / crowd of fake shoppers · Music: 1930s swing-inspired original, 110 BPM",s:[
+["Hook","When the shopping cart launched, almost nobody would touch it.","Lonely cart in an empty aisle","'1937'","Squeaky wheel; record-scratch synth","0:00–0:10","Cut"],
+["Promise","So its inventor did something sneaky","Silhouette hiring actors","'THE TRICK'","Riser","0:10–0:20","Swipe"],
+["Baskets era","Hand baskets limit how much shoppers buy","Shopper's arm sagging under a basket","'BASKET LIMIT'","Strain sound","0:20–1:10","Swipe"],
+["Sylvan Goldman","Oklahoma City grocer (Humpty Dumpty stores) watches baskets fill up","Map of Oklahoma City; store front","'HUMPTY DUMPTY SUPERMARKETS'","Bell","1:10–1:50","Swipe"],
+["Folding-chair idea","Two baskets on a folding chair with wheels","Chair morphs into a cart (exploded diagram)","'FOLDING CARRIER'","Mechanical clicks","1:50–2:40","Swipe"],
+["CTA","Subscribe line","CTA card","—","Chime","2:40–2:48","Swipe"],
+["The flop","Men find it unmanly; women say they pushed enough baby carriages","Shoppers walk past carts with thought bubbles","Hedged quote labels","Comic stings","2:48–3:40","Swipe"],
+["Fake shoppers","Goldman hires people to push carts around the store","Actors push carts; real shoppers start copying","'SOCIAL PROOF'","Crowd murmur","3:40–4:40","Swipe"],
+["Explosion","Carts spread nationwide; stores grow bigger","US map lights up store by store","'1940s'","Rising music","4:40–5:30","Swipe"],
+["Nesting cart","Orla Watson's telescoping cart solves storage","Carts nest together in an animation","'NESTING PATENT'","Satisfying click chain","5:30–6:20","Swipe"],
+["How carts changed shopping","Bigger carts, bigger purchases: the modern supermarket","Cart sizes grow over the decades","'BIGGER CART = BIGGER BASKET?'","Cash-register ding","6:20–7:30","Swipe"],
+["Callback","Next time you grab one, you're part of the crowd he faked","First-person cart handle","—","Music resolves","7:30–8:00","End card"]]},
+{t:"Plan 4: Why Airplane Windows Are Round (target 9:00)",meta:"Alt titles: 'The Square Windows That Changed Aviation' · 'The First Jet Airliner's Fatal Flaw' · Thumbnails: square window cracking vs. round window / jet with red stress lines / '1954' over a cracked fuselage · Music: tense ambient original, 70 BPM. Sensitivity: depict crashes abstractly; no victims shown.",s:[
+["Hook","Look out a plane window: rounded corners. That shape was paid for with hard lessons.","Window close-up; corners highlighted","'WHY ROUND?'","Cabin hum","0:00–0:12","Cut"],
+["Promise","The first jet airliner and a mystery engineers had to solve","Silhouette of the de Havilland Comet","'1952'","Jet whoosh","0:12–0:25","Swipe"],
+["The Comet","Fast, high, pressurized; a British triumph","Comet flies above clouds; altitude meter","'FIRST JET AIRLINER'","Triumphant motif","0:25–1:20","Swipe"],
+["Pressurization","Every flight inflates the fuselage like a balloon","Fuselage expands and contracts per cycle","'1 FLIGHT = 1 CYCLE'","Breathing whoosh","1:20–2:10","Swipe"],
+["CTA","Subscribe line","CTA card","—","Chime","2:10–2:18","Swipe"],
+["1954 accidents","Two Comets break up in flight within months","Abstract map markers (Elba, Naples); no wreckage imagery","'JAN 1954 · APR 1954'","Low hit; silence","2:18–3:10","Fade"],
+["Water-tank test","At Farnborough, a whole Comet is pressurized again and again in a water tank","Fuselage in a tank; cycle counter climbs","'TANK TEST'","Water + counter ticks","3:10–4:20","Swipe"],
+["The crack","Fatigue cracks grow from a corner of a cutout near the roof antenna window","Stress lines concentrate at a sharp corner, crack spreads","'STRESS CONCENTRATION'","Crack sound","4:20–5:20","Swipe"],
+["Myth check","It wasn't simply 'square passenger windows'; the lesson was about corners and rivet holes everywhere","Myth stamp vs. fact card","'MYTH vs FACT'","Stamp","5:20–6:10","Swipe"],
+["Stress physics","Sharp corners concentrate stress; curves spread it","Animated stress map: square vs. oval","'SPREAD THE STRESS'","Tonal sweep","6:10–7:10","Swipe"],
+["Legacy","Fatigue testing and rounded cutouts become standard; Comet 4 returns","Modern jet with oval windows","'FAIL-SAFE DESIGN'","Uplifting turn","7:10–8:30","Swipe"],
+["Callback","Next flight, trace the corner with your finger","Hand on a window","—","Music resolves","8:30–9:00","End card"]]},
+{t:"Plan 5: Monopoly Was Invented to Show Why Monopolies Are Bad (target 9:30)",meta:"Alt titles: 'The Woman Who Really Invented Monopoly' · 'Monopoly's Hidden Anti-Capitalist Origin' · Thumbnails: generic property board with 'IT WAS A WARNING' (no Hasbro trade dress) / $500 check / two rulebooks · Music: playful ragtime-style original, 100 BPM. Legal note: no Monopoly logos or official artwork; generic board drawings only.",s:[
+["Hook","The world's most famous game about getting rich was designed as a warning.","Generic board spins in","'A WARNING'","Dice roll","0:00–0:12","Cut"],
+["Promise","A forgotten inventor, two rulebooks, and a $500 deal","Two rulebooks open","'$500'","Coin clink","0:12–0:25","Swipe"],
+["Lizzie Magie","Washington, D.C.; stenographer, writer, inventor","Silhouette portrait (no likeness), typewriter","'ELIZABETH MAGIE'","Typewriter","0:25–1:20","Swipe"],
+["Henry George","Single-tax idea: landlords profit from land they didn't improve","Rent arrows flow to a landlord icon","'THE SINGLE TAX'","Cash flow sound","1:20–2:10","Swipe"],
+["The Landlord's Game","1904 patent: a board, properties, and 'Go to Jail'","Patent drawing redrawn as vector","'US PATENT 748,626'","Stamp","2:10–3:00","Swipe"],
+["CTA","Subscribe line","CTA card","—","Chime","3:00–3:08","Swipe"],
+["Two rule sets","One where everyone prospers, one where monopoly crushes all","Split screen: balanced vs. one tower","'PROSPERITY vs MONOPOLY'","Dual motif","3:08–4:10","Swipe"],
+["Folk game","Players hand-make boards; Atlantic City street names appear","Handmade boards spreading on the map","'HOMEMADE COPIES'","Pencil scratches","4:10–5:10","Swipe"],
+["Charles Darrow","Darrow sells a version to Parker Brothers in 1935 as his own invention","Boardroom silhouette","'1935'","Contract stamp","5:10–6:10","Swipe"],
+["The $500","Parker Brothers buys Magie's patent for $500","Check animation","'$500'","Coin drop","6:10–6:50","Swipe"],
+["The rediscovery","1970s 'Anti-Monopoly' lawsuit uncovers the history","Court gavel; archive files","'ANTI-MONOPOLY CASE'","Gavel","6:50–8:20","Swipe"],
+["Irony + callback","Today's game teaches the opposite of her lesson, or the same one","Board ending with one player owning everything","'GAME OVER?'","Music resolves","8:20–9:30","End card"]]}];
+document.getElementById('plansBox').innerHTML=plans.map((p,i)=>`<details${i==0?'':' open'}><summary>${esc(p.t)}</summary><p class="note">${esc(p.meta)}</p><div class="scroll"><table class="stack"><thead><tr><th>Scene</th><th>Narration</th><th>Visuals &amp; animation</th><th>Text overlay</th><th>SFX &amp; music</th><th>Time</th><th>Transition</th></tr></thead><tbody>${p.s.map(r=>`<tr>${r.map((x,j)=>`<td>${j==0?'<b>'+esc(x)+'</b>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`).join('');
+}
+</script>
+</body>
+</html>

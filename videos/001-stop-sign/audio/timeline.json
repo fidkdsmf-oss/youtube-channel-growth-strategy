@@ -1,0 +1,656 @@
+{
+ "duration": 313.919,
+ "segments": [
+  {
+   "scene": "hook_sign",
+   "start": 0.0,
+   "end": 4.541,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.623,
+     "text": "You have stopped at thousands of them."
+    },
+    {
+     "start": 1.843,
+     "end": 2.329,
+     "text": "Red."
+    },
+    {
+     "start": 2.549,
+     "end": 3.084,
+     "text": "White."
+    },
+    {
+     "start": 3.304,
+     "end": 4.091,
+     "text": "Eight sides."
+    }
+   ]
+  },
+  {
+   "scene": "hook_yellow",
+   "start": 4.541,
+   "end": 9.797,
+   "sentences": [
+    {
+     "start": 4.541,
+     "end": 8.377,
+     "text": "But for about thirty years, the American stop sign wasn't red at all."
+    },
+    {
+     "start": 8.597,
+     "end": 9.347,
+     "text": "It was yellow."
+    }
+   ]
+  },
+  {
+   "scene": "hook_code",
+   "start": 9.797,
+   "end": 20.071,
+   "sentences": [
+    {
+     "start": 9.797,
+     "end": 11.527,
+     "text": "And that strange eight-sided shape?"
+    },
+    {
+     "start": 11.747,
+     "end": 12.658,
+     "text": "It isn't random."
+    },
+    {
+     "start": 12.878,
+     "end": 13.987,
+     "text": "It's part of a code."
+    },
+    {
+     "start": 14.207,
+     "end": 19.621,
+     "text": "A ranking of danger, worked out by a few highway engineers on a road trip, a hundred years ago."
+    }
+   ]
+  },
+  {
+   "scene": "hook_promise",
+   "start": 20.071,
+   "end": 24.051,
+   "sentences": [
+    {
+     "start": 20.071,
+     "end": 23.601,
+     "text": "Once you know the code, you'll start seeing it on every road you drive."
+    }
+   ]
+  },
+  {
+   "scene": "chaos",
+   "start": 24.051,
+   "end": 39.033,
+   "sentences": [
+    {
+     "start": 24.051,
+     "end": 27.66,
+     "text": "To understand it, picture American roads in the 1910s."
+    },
+    {
+     "start": 27.88,
+     "end": 29.536,
+     "text": "Cars are multiplying fast."
+    },
+    {
+     "start": 29.756,
+     "end": 35.83,
+     "text": "Horses, trolleys, bicycles and brand-new automobiles are all fighting for the same intersections."
+    },
+    {
+     "start": 36.05,
+     "end": 38.583,
+     "text": "And there are almost no rules about who goes first."
+    }
+   ]
+  },
+  {
+   "scene": "detroit",
+   "start": 39.033,
+   "end": 54.449,
+   "sentences": [
+    {
+     "start": 39.033,
+     "end": 43.694,
+     "text": "One of the earliest known stop signs went up in Detroit, around 1915."
+    },
+    {
+     "start": 43.914,
+     "end": 46.743,
+     "text": "It was a plain metal square, about two feet across."
+    },
+    {
+     "start": 46.963,
+     "end": 50.304,
+     "text": "Most accounts say it had black letters on a white background."
+    },
+    {
+     "start": 50.524,
+     "end": 51.645,
+     "text": "No special shape."
+    },
+    {
+     "start": 51.865,
+     "end": 52.97,
+     "text": "No special color."
+    },
+    {
+     "start": 53.19,
+     "end": 53.999,
+     "text": "Just a word."
+    }
+   ]
+  },
+  {
+   "scene": "patchwork",
+   "start": 54.449,
+   "end": 65.311,
+   "sentences": [
+    {
+     "start": 54.449,
+     "end": 56.258,
+     "text": "And every town was improvising."
+    },
+    {
+     "start": 56.478,
+     "end": 59.91,
+     "text": "Signs came in different shapes, different colors, different sizes."
+    },
+    {
+     "start": 60.13,
+     "end": 64.861,
+     "text": "A driver crossing a state line could be reading a completely different language of signs."
+    }
+   ]
+  },
+  {
+   "scene": "cta",
+   "start": 65.311,
+   "end": 71.688,
+   "sentences": [
+    {
+     "start": 65.311,
+     "end": 68.964,
+     "text": "If you love the hidden stories behind ordinary things, subscribe."
+    },
+    {
+     "start": 69.184,
+     "end": 71.238,
+     "text": "Because this is where the story gets clever."
+    }
+   ]
+  },
+  {
+   "scene": "roadtrip",
+   "start": 71.688,
+   "end": 84.857,
+   "sentences": [
+    {
+     "start": 71.688,
+     "end": 80.445,
+     "text": "In the fall of 1922, three state highway engineers, from Minnesota, Wisconsin and Indiana, set out on a trip through several states."
+    },
+    {
+     "start": 80.665,
+     "end": 84.407,
+     "text": "Their goal was to bring some order to the way highways were marked and signed."
+    }
+   ]
+  },
+  {
+   "scene": "shapes_idea",
+   "start": 84.857,
+   "end": 94.148,
+   "sentences": [
+    {
+     "start": 84.857,
+     "end": 86.175,
+     "text": "Their big idea was simple."
+    },
+    {
+     "start": 86.395,
+     "end": 89.605,
+     "text": "Before a driver can read a single word, they can see a shape."
+    },
+    {
+     "start": 89.825,
+     "end": 93.698,
+     "text": "So what if the shape itself told you how dangerous the road ahead was?"
+    }
+   ]
+  },
+  {
+   "scene": "shapes_ladder",
+   "start": 94.148,
+   "end": 101.239,
+   "sentences": [
+    {
+     "start": 94.148,
+     "end": 97.476,
+     "text": "The rule that came out of their work is often summed up like this."
+    },
+    {
+     "start": 97.696,
+     "end": 100.789,
+     "text": "The more sides a sign has, the more danger it signals."
+    }
+   ]
+  },
+  {
+   "scene": "circle_rr",
+   "start": 101.239,
+   "end": 114.396,
+   "sentences": [
+    {
+     "start": 101.239,
+     "end": 104.972,
+     "text": "At the top was the circle, a shape with, in a sense, infinite sides."
+    },
+    {
+     "start": 105.192,
+     "end": 109.591,
+     "text": "It was reserved for the deadliest thing a driver could meet: a railroad crossing."
+    },
+    {
+     "start": 109.811,
+     "end": 113.946,
+     "text": "That's why the railroad warning sign in the United States is still round today."
+    }
+   ]
+  },
+  {
+   "scene": "octagon_rank",
+   "start": 114.396,
+   "end": 122.439,
+   "sentences": [
+    {
+     "start": 114.396,
+     "end": 115.671,
+     "text": "Next came the octagon."
+    },
+    {
+     "start": 115.891,
+     "end": 116.678,
+     "text": "Eight sides."
+    },
+    {
+     "start": 116.898,
+     "end": 121.989,
+     "text": "The second-highest level of danger: an intersection where you must come to a complete stop."
+    }
+   ]
+  },
+  {
+   "scene": "diamond_rect",
+   "start": 122.439,
+   "end": 135.823,
+   "sentences": [
+    {
+     "start": 122.439,
+     "end": 125.678,
+     "text": "Below that, the diamond, for warnings, like curves or hills."
+    },
+    {
+     "start": 125.898,
+     "end": 129.721,
+     "text": "And the plain square and rectangle, for information you just need to read."
+    },
+    {
+     "start": 129.941,
+     "end": 135.373,
+     "text": "In 1923, a group of Midwestern state highway departments adopted this system."
+    }
+   ]
+  },
+  {
+   "scene": "night",
+   "start": 135.823,
+   "end": 150.037,
+   "sentences": [
+    {
+     "start": 135.823,
+     "end": 138.713,
+     "text": "The shape also solved a very practical problem."
+    },
+    {
+     "start": 138.933,
+     "end": 140.562,
+     "text": "Early signs weren't reflective."
+    },
+    {
+     "start": 140.782,
+     "end": 144.484,
+     "text": "At night, a driver's headlights might catch only the outline of a sign."
+    },
+    {
+     "start": 144.704,
+     "end": 147.042,
+     "text": "Dirt, snow or fog could cover the letters."
+    },
+    {
+     "start": 147.262,
+     "end": 149.587,
+     "text": "But an octagon still looks like an octagon."
+    }
+   ]
+  },
+  {
+   "scene": "behind",
+   "start": 150.037,
+   "end": 166.379,
+   "sentences": [
+    {
+     "start": 150.037,
+     "end": 151.13,
+     "text": "There's a bonus, too."
+    },
+    {
+     "start": 151.35,
+     "end": 154.531,
+     "text": "Stand behind a stop sign and you can still recognize it."
+    },
+    {
+     "start": 154.751,
+     "end": 161.034,
+     "text": "A driver on the cross street can glance at the back of that eight-sided blank and know the other traffic has to stop."
+    },
+    {
+     "start": 161.254,
+     "end": 165.929,
+     "text": "Historians debate whether that was planned, but it's one reason the shape has lasted."
+    }
+   ]
+  },
+  {
+   "scene": "red_question",
+   "start": 166.379,
+   "end": 174.225,
+   "sentences": [
+    {
+     "start": 166.379,
+     "end": 167.584,
+     "text": "So the shape was settled."
+    },
+    {
+     "start": 167.804,
+     "end": 169.245,
+     "text": "But here's the strange part."
+    },
+    {
+     "start": 169.465,
+     "end": 171.959,
+     "text": "Red had meant stop on the railroads for decades."
+    },
+    {
+     "start": 172.179,
+     "end": 173.775,
+     "text": "So why were stop signs yellow?"
+    }
+   ]
+  },
+  {
+   "scene": "fade",
+   "start": 174.225,
+   "end": 194.519,
+   "sentences": [
+    {
+     "start": 174.225,
+     "end": 175.369,
+     "text": "The answer was paint."
+    },
+    {
+     "start": 175.589,
+     "end": 178.011,
+     "text": "The red pigments of the day faded in sunlight."
+    },
+    {
+     "start": 178.231,
+     "end": 185.064,
+     "text": "Leave a red sign outside for a while and it could wash out into a dull, pale pink, which was even harder to see at night."
+    },
+    {
+     "start": 185.284,
+     "end": 187.199,
+     "text": "Yellow was durable, and it stood out."
+    },
+    {
+     "start": 187.419,
+     "end": 194.069,
+     "text": "So from the mid-1920s on, the standard stop sign was a yellow octagon, with black or red letters."
+    }
+   ]
+  },
+  {
+   "scene": "manual1935",
+   "start": 194.519,
+   "end": 204.112,
+   "sentences": [
+    {
+     "start": 194.519,
+     "end": 200.541,
+     "text": "In 1935, the first national Manual on Uniform Traffic Control Devices wrote it down."
+    },
+    {
+     "start": 200.761,
+     "end": 203.662,
+     "text": "The stop sign would be an octagon, and it would be yellow."
+    }
+   ]
+  },
+  {
+   "scene": "california",
+   "start": 204.112,
+   "end": 215.113,
+   "sentences": [
+    {
+     "start": 204.112,
+     "end": 205.874,
+     "text": "Some places pushed for red anyway."
+    },
+    {
+     "start": 206.094,
+     "end": 214.663,
+     "text": "California, for example, put up red stop signs using porcelain enamel, a finish that held its color far better than ordinary paint."
+    }
+   ]
+  },
+  {
+   "scene": "red1954",
+   "start": 215.113,
+   "end": 233.37,
+   "sentences": [
+    {
+     "start": 215.113,
+     "end": 221.481,
+     "text": "Then, by the early 1950s, new fade-resistant finishes finally made a lasting red practical."
+    },
+    {
+     "start": 221.701,
+     "end": 225.069,
+     "text": "And in 1954, the federal manual was revised."
+    },
+    {
+     "start": 225.289,
+     "end": 232.92,
+     "text": "Its new wording: the stop sign shall be octagonal in shape, shall have a red background, and shall carry the word stop in white letters."
+    }
+   ]
+  },
+  {
+   "scene": "yellow_lives",
+   "start": 233.37,
+   "end": 241.32,
+   "sentences": [
+    {
+     "start": 233.37,
+     "end": 234.83,
+     "text": "Yellow didn't disappear, though."
+    },
+    {
+     "start": 235.05,
+     "end": 240.87,
+     "text": "It moved down the ladder, to the diamond warning signs you still see before curves, crossings and hills."
+    }
+   ]
+  },
+  {
+   "scene": "yield",
+   "start": 241.32,
+   "end": 264.835,
+   "sentences": [
+    {
+     "start": 241.32,
+     "end": 244.065,
+     "text": "Around the same time, the code gained a new member."
+    },
+    {
+     "start": 244.285,
+     "end": 254.292,
+     "text": "In 1950, a Tulsa police officer named Clinton Riggs put up an unofficial sign at a dangerous intersection, asking drivers to yield the right of way."
+    },
+    {
+     "start": 254.512,
+     "end": 256.461,
+     "text": "His version was shaped like a keystone."
+    },
+    {
+     "start": 256.681,
+     "end": 264.385,
+     "text": "A few years later, the yield sign entered the national manual, and it eventually became the downward-pointing triangle we know today."
+    }
+   ]
+  },
+  {
+   "scene": "world",
+   "start": 264.835,
+   "end": 283.961,
+   "sentences": [
+    {
+     "start": 264.835,
+     "end": 266.52,
+     "text": "And then the octagon went global."
+    },
+    {
+     "start": 266.74,
+     "end": 274.662,
+     "text": "In 1968, the Vienna Convention on Road Signs and Signals adopted the red octagon as its standard stop sign."
+    },
+    {
+     "start": 274.882,
+     "end": 277.684,
+     "text": "Today it's the most common stop sign design on Earth."
+    },
+    {
+     "start": 277.904,
+     "end": 279.38,
+     "text": "In Mexico it says alto."
+    },
+    {
+     "start": 279.6,
+     "end": 280.86,
+     "text": "In Brazil, pare."
+    },
+    {
+     "start": 281.08,
+     "end": 282.245,
+     "text": "In Quebec, arr\u00eat."
+    },
+    {
+     "start": 282.465,
+     "end": 283.511,
+     "text": "Same eight sides."
+    }
+   ]
+  },
+  {
+   "scene": "irony",
+   "start": 283.961,
+   "end": 290.302,
+   "sentences": [
+    {
+     "start": 283.961,
+     "end": 284.885,
+     "text": "The funny part?"
+    },
+    {
+     "start": 285.105,
+     "end": 289.852,
+     "text": "The United States, where the octagon was born, never ratified that convention."
+    }
+   ]
+  },
+  {
+   "scene": "ending",
+   "start": 290.302,
+   "end": 300.21,
+   "sentences": [
+    {
+     "start": 290.302,
+     "end": 293.881,
+     "text": "So the next time you roll up to that red octagon, look at its shape."
+    },
+    {
+     "start": 294.101,
+     "end": 295.471,
+     "text": "A circle would mean a train."
+    },
+    {
+     "start": 295.691,
+     "end": 297.314,
+     "text": "A diamond would mean be careful."
+    },
+    {
+     "start": 297.534,
+     "end": 298.96,
+     "text": "Eight sides means one thing."
+    },
+    {
+     "start": 299.18,
+     "end": 299.76,
+     "text": "Stop."
+    }
+   ]
+  },
+  {
+   "scene": "ending2",
+   "start": 300.21,
+   "end": 307.258,
+   "sentences": [
+    {
+     "start": 300.21,
+     "end": 304.403,
+     "text": "A road trip, a ranking of shapes, and a red paint that just wouldn't stay red."
+    },
+    {
+     "start": 304.623,
+     "end": 306.808,
+     "text": "That's why the stop sign looks the way it does."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 307.258,
+   "end": 313.919,
+   "sentences": [
+    {
+     "start": 307.258,
+     "end": 311.013,
+     "text": "And now that you know the code, look at the next yellow diamond you pass."
+    },
+    {
+     "start": 311.233,
+     "end": 313.469,
+     "text": "It used to share its color with the stop sign."
+    }
+   ]
+  }
+ ]
+}

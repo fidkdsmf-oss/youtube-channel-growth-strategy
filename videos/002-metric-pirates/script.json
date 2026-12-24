@@ -1,0 +1,33 @@
+{
+  "title": "Pirates Stole America's Kilogram. That's Not Why the US Isn't Metric",
+  "voice": "af_heart",
+  "music": "nautical",
+  "say": {"Dombey": "Dombay", "Le Havre": "luh Hahvruh", "NIST": "nist", "privateers": "privuh-teers"},
+  "caption_fix": {
+    "seventeen eighties": "1780s", "seventeen ninety-four": "1794", "seventeen ninety": "1790",
+    "eighteen hundreds": "1800s", "eighteen ninety-three": "1893", "nineteen fifty-nine": "1959",
+    "nineteen seventy-five": "1975", "nineteen eighty-two": "1982", "nineteen ninety-nine": "1999",
+    "two point five four": "2.54", "two-liter": "2-liter", "one ten-millionth": "one ten-millionth"
+  },
+  "segments": [
+    {"scene": "hook_map", "text": "Almost every country on Earth measures in meters and kilograms. The usual list of holdouts is very short. Myanmar. Liberia. And the United States."},
+    {"scene": "hook_pirates", "text": "There's a famous story about why. In seventeen ninety-four, pirates stole America's kilogram."},
+    {"scene": "hook_promise", "text": "It's a real story, with a storm, a prisoner, and a copper weight that may still exist. But it's not the whole truth. The real reason America kept its feet and pounds is stranger. And there's a twist. In a way, America already is metric."},
+    {"scene": "chaos", "text": "Rewind to the seventeen eighties. The young United States is a mess of measurements. Feet, pounds, gallons and bushels, inherited from Britain. And from state to state, they didn't always agree."},
+    {"scene": "constitution", "text": "The new Constitution gave Congress the power to fix the standard of weights and measures. So in seventeen ninety, Congress asked the Secretary of State, Thomas Jefferson, for a plan."},
+    {"scene": "jefferson", "text": "Jefferson's boldest option was a decimal system. Measures that go up by tens, just like America's new money. Ten cents to a dime, ten dimes to a dollar. So why not ten inches to a foot?"},
+    {"scene": "france", "text": "Meanwhile, revolutionary France was building something even more ambitious. A new unit of length, the meter, defined as one ten-millionth of the distance from the North Pole to the equator. And a unit of mass, at first called the grave, that would become the kilogram."},
+    {"scene": "cta", "text": "If you like the hidden stories behind ordinary things, subscribe. Now, about those pirates."},
+    {"scene": "voyage", "text": "In January seventeen ninety-four, a French scientist named Joseph Dombey sailed from Le Havre, bound for Philadelphia. In his luggage were two precious objects. A copper rod, one meter long. And a copper cylinder, a standard of mass. France hoped they would win America over to the new system."},
+    {"scene": "storm", "text": "But a storm drove the ship far south, into the Caribbean. There, it was captured by privateers, sea raiders backed by Britain, which was at war with France. Pirates, in all but name."},
+    {"scene": "montserrat", "text": "Dombey tried to pass himself off as Spanish. It didn't work. He was held prisoner on the British island of Montserrat, and he died there. He never reached Philadelphia."},
+    {"scene": "auction", "text": "The raiders didn't care about the copper objects. They were sold off with the rest of the cargo. Today, America's measurement lab, NIST, keeps a copper mass standard from that era in its museum. Whether it's the very cylinder Dombey carried is still a mystery."},
+    {"scene": "myth", "text": "So, did pirates stop America from going metric? Probably not. By the time Dombey sailed, Jefferson had already left the cabinet. And Congress had been stalling on his plan for years. Most historians doubt a copper rod and a cylinder would have changed that."},
+    {"scene": "lockin", "text": "The real reason is less dramatic. Through the eighteen hundreds, America built its factories, railroads and land surveys in inches, feet and miles. Every machine, every tool and every property line made switching more expensive. Economists call this lock-in."},
+    {"scene": "twist", "text": "But here's the twist. In eighteen ninety-three, the Mendenhall Order made the meter and the kilogram the official reference for American units. Since then, the yard and the pound have been defined by metric standards. And since nineteen fifty-nine, an inch has been exactly two point five four centimeters."},
+    {"scene": "act1975", "text": "America did try to switch. The Metric Conversion Act of nineteen seventy-five set up a national plan. But conversion was voluntary. Most people shrugged, and the national metric board was shut down in nineteen eighty-two."},
+    {"scene": "mars", "text": "Mixing the two systems can be expensive. In nineteen ninety-nine, NASA lost the Mars Climate Orbiter. One team's software reported thruster data in pound-force seconds. The navigation team expected newton-seconds. The spacecraft came in far too low, and was never heard from again."},
+    {"scene": "ending", "text": "So America never fully converted. But look around. Your soda comes in two-liter bottles. Your medicine is measured in milligrams. Science and medicine run on metric. The pirates took a copper cylinder. They never took the meter."},
+    {"scene": "outro", "text": "Which ordinary thing should we decode next? Tell us in the comments."}
+  ]
+}

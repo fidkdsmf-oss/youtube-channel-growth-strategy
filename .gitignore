@@ -1,0 +1,17 @@
+# Rendered media and build output (reproducible from the scripts; final videos exceed GitHub's 100 MB limit)
+*.mp4
+*.wav
+**/render/parts/
+**/render/stills/
+**/render/*.log
+**/thumbs/*.png
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# TTS model weights (downloaded separately)
+models/
+# Secrets
+.env
+*.env
