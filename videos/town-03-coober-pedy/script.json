@@ -1,0 +1,40 @@
+{
+ "title": "In This Town, People Live Underground",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Coober Pedy": "Coo ber Peedy"
+ },
+ "caption_fix": {
+  "a hundred and four degrees Fahrenheit": "104\u00b0F",
+  "seventy-five degrees": "75\u00b0F",
+  "nineteen fifteen": "1915"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, people live underground."
+  },
+  {
+   "scene": "intro",
+   "text": "Coober Pedy, in the South Australian outback. In summer it's often hotter than a hundred and four degrees Fahrenheit."
+  },
+  {
+   "scene": "dugout",
+   "text": "So about half the residents dug their homes into the hills. They're called dugouts. Inside, it stays around seventy-five degrees all year, with no air conditioning."
+  },
+  {
+   "scene": "under",
+   "text": "There are underground churches, underground shops, and even an underground hotel."
+  },
+  {
+   "scene": "opal",
+   "text": "Why was everyone so good at digging? Because this is the opal capital of the world. Opal was found here in nineteen fifteen, and people have been digging ever since."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "title": "In This Town, Everyone Lives in One Building",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Begich": "Beggitch",
+  "Whittier": "Whitty-er"
+ },
+ "caption_fix": {
+  "two hundred seventy": "270",
+  "nineteen fifties": "1950s",
+  "Fourteen": "14"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, almost everyone lives in the same building."
+  },
+  {
+   "scene": "intro",
+   "text": "Welcome to Whittier, Alaska. About two hundred seventy people, and most of them live right here. Begich Towers. Fourteen floors."
+  },
+  {
+   "scene": "inside",
+   "text": "The police station, the post office, a little store and a clinic are all inside. Kids can even get to school through a tunnel, without stepping outside."
+  },
+  {
+   "scene": "tunnel",
+   "text": "And getting into town? There's one road, through a one-lane tunnel that cars share with trains. It closes at night. Miss the last opening, and you're stuck until morning."
+  },
+  {
+   "scene": "why",
+   "text": "The building started out as an Army barracks in the nineteen fifties. And with brutal winters, one warm building just makes sense."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "duration": 40.47,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.51,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.06,
+     "text": "In this town, almost everyone lives in the same building."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.51,
+   "end": 11.808,
+   "sentences": [
+    {
+     "start": 3.51,
+     "end": 5.091,
+     "text": "Welcome to Whittier, Alaska."
+    },
+    {
+     "start": 5.311,
+     "end": 8.823,
+     "text": "About 270 people, and most of them live right here."
+    },
+    {
+     "start": 9.043,
+     "end": 10.031,
+     "text": "Begich Towers."
+    },
+    {
+     "start": 10.251,
+     "end": 11.358,
+     "text": "14 floors."
+    }
+   ]
+  },
+  {
+   "scene": "inside",
+   "start": 11.808,
+   "end": 20.493,
+   "sentences": [
+    {
+     "start": 11.808,
+     "end": 16.127,
+     "text": "The police station, the post office, a little store and a clinic are all inside."
+    },
+    {
+     "start": 16.347,
+     "end": 20.043,
+     "text": "Kids can even get to school through a tunnel, without stepping outside."
+    }
+   ]
+  },
+  {
+   "scene": "tunnel",
+   "start": 20.493,
+   "end": 30.32,
+   "sentences": [
+    {
+     "start": 20.493,
+     "end": 21.658,
+     "text": "And getting into town?"
+    },
+    {
+     "start": 21.878,
+     "end": 25.638,
+     "text": "There's one road, through a one-lane tunnel that cars share with trains."
+    },
+    {
+     "start": 25.858,
+     "end": 26.939,
+     "text": "It closes at night."
+    },
+    {
+     "start": 27.159,
+     "end": 29.87,
+     "text": "Miss the last opening, and you're stuck until morning."
+    }
+   ]
+  },
+  {
+   "scene": "why",
+   "start": 30.32,
+   "end": 37.835,
+   "sentences": [
+    {
+     "start": 30.32,
+     "end": 33.868,
+     "text": "The building started out as an Army barracks in the 1950s."
+    },
+    {
+     "start": 34.088,
+     "end": 37.385,
+     "text": "And with brutal winters, one warm building just makes sense."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 37.835,
+   "end": 40.47,
+   "sentences": [
+    {
+     "start": 37.835,
+     "end": 40.02,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

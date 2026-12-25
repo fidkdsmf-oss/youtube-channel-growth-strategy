@@ -1,0 +1,38 @@
+{
+ "title": "In This Town, Your Front Door Picks Your Country",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Baarle": "Bar luh"
+ },
+ "caption_fix": {
+  "twenty-two": "22"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, your front door decides which country you live in."
+  },
+  {
+   "scene": "intro",
+   "text": "Baarle, on the border of Belgium and the Netherlands. And the border here is a mess."
+  },
+  {
+   "scene": "enclaves",
+   "text": "There are twenty-two little pieces of Belgium sitting inside the Netherlands. And some of them have little pieces of the Netherlands inside them."
+  },
+  {
+   "scene": "rule",
+   "text": "The line runs through streets, shops, and even houses. So which country is your house in? Simple. Wherever your front door is. Some people have even moved their front door to change countries."
+  },
+  {
+   "scene": "twodoor",
+   "text": "And on one street, the border runs right through a front door. So that house has two house numbers. One Belgian, and one Dutch."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

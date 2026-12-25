@@ -1,0 +1,38 @@
+{
+ "title": "In This Town, Your Wi-Fi Could Bother the Universe",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {},
+ "caption_fix": {
+  "a hundred meters": "100 meters",
+  "thirteen thousand": "13,000",
+  "nineteen fifty-eight": "1958"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, your Wi-Fi could interfere with the universe."
+  },
+  {
+   "scene": "intro",
+   "text": "Green Bank, West Virginia. Right next to town stands the largest fully steerable radio telescope in the world. Its dish is about a hundred meters across."
+  },
+  {
+   "scene": "listen",
+   "text": "It listens for incredibly faint radio waves from deep space. So near the telescope, Wi-Fi, cell phones, and even microwave ovens are restricted."
+  },
+  {
+   "scene": "diesel",
+   "text": "At the observatory, staff drive diesel vehicles, because the spark plugs in gas engines make radio noise."
+  },
+  {
+   "scene": "zone",
+   "text": "And around it lies the National Radio Quiet Zone. About thirteen thousand square miles, created in nineteen fifty-eight, where radio towers are tightly controlled. The rules have loosened lately, but cell service here is still famously thin."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

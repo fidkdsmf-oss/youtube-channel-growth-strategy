@@ -1,0 +1,42 @@
+{
+ "title": "In This Town, You Can't Be Buried",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Longyearbyen": "Long year bean",
+  "Svalbard": "Sval bard"
+ },
+ "caption_fix": {
+  "eight hundred": "800",
+  "nineteen fifties": "1950s",
+  "nineteen ninety-eight": "1998",
+  "nineteen eighteen": "1918"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, you're not allowed to be buried."
+  },
+  {
+   "scene": "intro",
+   "text": "This is Longyearbyen, on the Norwegian islands of Svalbard, about eight hundred miles from the North Pole. The ground here is frozen solid, all year round."
+  },
+  {
+   "scene": "cemetery",
+   "text": "Back in the nineteen fifties, people realized the bodies in the old cemetery were barely decomposing. In nineteen ninety-eight, scientists even took samples from victims of the nineteen eighteen flu."
+  },
+  {
+   "scene": "rule",
+   "text": "So coffin burials stopped. People who are seriously ill usually travel to mainland Norway. You may have read that dying here is illegal. It isn't. There's just nowhere to be buried."
+  },
+  {
+   "scene": "bears",
+   "text": "And there are other strange rules. Cats aren't allowed. And when people leave town, most of them carry a rifle, because of polar bears."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

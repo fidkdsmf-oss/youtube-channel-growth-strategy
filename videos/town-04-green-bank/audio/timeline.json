@@ -1,0 +1,102 @@
+{
+ "duration": 47.595,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.54,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.09,
+     "text": "In this town, your Wi-Fi could interfere with the universe."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.54,
+   "end": 13.477,
+   "sentences": [
+    {
+     "start": 3.54,
+     "end": 5.232,
+     "text": "Green Bank, West Virginia."
+    },
+    {
+     "start": 5.452,
+     "end": 10.391,
+     "text": "Right next to town stands the largest fully steerable radio telescope in the world."
+    },
+    {
+     "start": 10.611,
+     "end": 13.027,
+     "text": "Its dish is about 100 meters across."
+    }
+   ]
+  },
+  {
+   "scene": "listen",
+   "start": 13.477,
+   "end": 23.157,
+   "sentences": [
+    {
+     "start": 13.477,
+     "end": 16.946,
+     "text": "It listens for incredibly faint radio waves from deep space."
+    },
+    {
+     "start": 17.166,
+     "end": 22.707,
+     "text": "So near the telescope, Wi-Fi, cell phones, and even microwave ovens are restricted."
+    }
+   ]
+  },
+  {
+   "scene": "diesel",
+   "start": 23.157,
+   "end": 30.405,
+   "sentences": [
+    {
+     "start": 23.157,
+     "end": 29.955,
+     "text": "At the observatory, staff drive diesel vehicles, because the spark plugs in gas engines make radio noise."
+    }
+   ]
+  },
+  {
+   "scene": "zone",
+   "start": 30.405,
+   "end": 44.96,
+   "sentences": [
+    {
+     "start": 30.405,
+     "end": 33.344,
+     "text": "And around it lies the National Radio Quiet Zone."
+    },
+    {
+     "start": 33.564,
+     "end": 40.071,
+     "text": "About 13,000 square miles, created in 1950-eight, where radio towers are tightly controlled."
+    },
+    {
+     "start": 40.291,
+     "end": 44.51,
+     "text": "The rules have loosened lately, but cell service here is still famously thin."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 44.96,
+   "end": 47.595,
+   "sentences": [
+    {
+     "start": 44.96,
+     "end": 47.145,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

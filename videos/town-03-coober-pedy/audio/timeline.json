@@ -1,0 +1,102 @@
+{
+ "duration": 36.603,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 2.554,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 2.104,
+     "text": "In this town, people live underground."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 2.554,
+   "end": 9.846,
+   "sentences": [
+    {
+     "start": 2.554,
+     "end": 5.225,
+     "text": "Coober Pedy, in the South Australian outback."
+    },
+    {
+     "start": 5.445,
+     "end": 9.396,
+     "text": "In summer it's often hotter than 104\u00b0F."
+    }
+   ]
+  },
+  {
+   "scene": "dugout",
+   "start": 9.846,
+   "end": 19.518,
+   "sentences": [
+    {
+     "start": 9.846,
+     "end": 12.701,
+     "text": "So about half the residents dug their homes into the hills."
+    },
+    {
+     "start": 12.921,
+     "end": 14.033,
+     "text": "They're called dugouts."
+    },
+    {
+     "start": 14.253,
+     "end": 19.068,
+     "text": "Inside, it stays around 75\u00b0F all year, with no air conditioning."
+    }
+   ]
+  },
+  {
+   "scene": "under",
+   "start": 19.518,
+   "end": 24.53,
+   "sentences": [
+    {
+     "start": 19.518,
+     "end": 24.08,
+     "text": "There are underground churches, underground shops, and even an underground hotel."
+    }
+   ]
+  },
+  {
+   "scene": "opal",
+   "start": 24.53,
+   "end": 33.968,
+   "sentences": [
+    {
+     "start": 24.53,
+     "end": 26.244,
+     "text": "Why was everyone so good at digging?"
+    },
+    {
+     "start": 26.464,
+     "end": 28.963,
+     "text": "Because this is the opal capital of the world."
+    },
+    {
+     "start": 29.183,
+     "end": 33.518,
+     "text": "Opal was found here in 1915, and people have been digging ever since."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 33.968,
+   "end": 36.603,
+   "sentences": [
+    {
+     "start": 33.968,
+     "end": 36.153,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

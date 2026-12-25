@@ -9,7 +9,8 @@ from scipy.signal import resample_poly, butter, sosfilt, sosfiltfilt
 VDIR = sys.argv[1]
 SR = 48000
 TL = json.load(open(os.path.join(VDIR, "audio/timeline.json")))
-END_HOLD = 8.0
+_SCJ = json.load(open(os.path.join(VDIR, "script.json"))) if os.path.exists(os.path.join(VDIR, "script.json")) else {}
+END_HOLD = float(_SCJ.get("end_hold", 8.0))
 TOTAL = TL["duration"] + END_HOLD
 N = int(TOTAL * SR)
 rng = np.random.default_rng(7)
@@ -31,6 +32,10 @@ if os.path.exists(_sc) and json.load(open(_sc)).get("music") == "nautical":
     # minor, nautical feel: Am9, Fmaj7, Dm9, E7sus
     BPM = 84; beat = 60 / BPM; bar = beat * 4
     prog = [[45, 52, 60, 67, 71], [41, 48, 57, 64, 67], [38, 50, 57, 64, 65], [40, 52, 57, 59, 62]]
+if _SCJ.get("music") == "playful":
+    # bright and bouncy for the town series: Cmaj, Gmaj/B, Am7, Fmaj9
+    BPM = 112; beat = 60 / BPM; bar = beat * 4
+    prog = [[48, 55, 64, 67, 72], [47, 55, 62, 67, 71], [45, 52, 60, 67, 72], [41, 53, 57, 64, 67]]
 t = np.arange(N) / SR
 pad = np.zeros(N, np.float32)
 nbars = int(TOTAL / bar) + 2

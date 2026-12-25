@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import skia
 
-W, H, FPS = 1920, 1080, 30
+W, H, FPS = int(os.environ.get("GFX_W", 1920)), int(os.environ.get("GFX_H", 1080)), 30
 
 # ---------- brand palette ----------
 PAPER = (242, 234, 218)

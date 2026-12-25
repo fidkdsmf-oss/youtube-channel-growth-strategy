@@ -1,0 +1,117 @@
+{
+ "duration": 46.34,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 2.572,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 2.122,
+     "text": "In this town, you're not allowed to be buried."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 2.572,
+   "end": 12.438,
+   "sentences": [
+    {
+     "start": 2.572,
+     "end": 9.022,
+     "text": "This is Longyearbyen, on the Norwegian islands of Svalbard, about 800 miles from the North Pole."
+    },
+    {
+     "start": 9.242,
+     "end": 11.988,
+     "text": "The ground here is frozen solid, all year round."
+    }
+   ]
+  },
+  {
+   "scene": "cemetery",
+   "start": 12.438,
+   "end": 24.347,
+   "sentences": [
+    {
+     "start": 12.438,
+     "end": 18.365,
+     "text": "Back in the 1950s, people realized the bodies in the old cemetery were barely decomposing."
+    },
+    {
+     "start": 18.585,
+     "end": 23.897,
+     "text": "In 1998, scientists even took samples from victims of the 1918 flu."
+    }
+   ]
+  },
+  {
+   "scene": "rule",
+   "start": 24.347,
+   "end": 35.558,
+   "sentences": [
+    {
+     "start": 24.347,
+     "end": 25.794,
+     "text": "So coffin burials stopped."
+    },
+    {
+     "start": 26.014,
+     "end": 29.918,
+     "text": "People who are seriously ill usually travel to mainland Norway."
+    },
+    {
+     "start": 30.138,
+     "end": 32.342,
+     "text": "You may have read that dying here is illegal."
+    },
+    {
+     "start": 32.562,
+     "end": 33.244,
+     "text": "It isn't."
+    },
+    {
+     "start": 33.464,
+     "end": 35.108,
+     "text": "There's just nowhere to be buried."
+    }
+   ]
+  },
+  {
+   "scene": "bears",
+   "start": 35.558,
+   "end": 43.705,
+   "sentences": [
+    {
+     "start": 35.558,
+     "end": 37.123,
+     "text": "And there are other strange rules."
+    },
+    {
+     "start": 37.343,
+     "end": 38.34,
+     "text": "Cats aren't allowed."
+    },
+    {
+     "start": 38.56,
+     "end": 43.255,
+     "text": "And when people leave town, most of them carry a rifle, because of polar bears."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 43.705,
+   "end": 46.34,
+   "sentences": [
+    {
+     "start": 43.705,
+     "end": 45.89,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}
