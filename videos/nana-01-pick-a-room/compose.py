@@ -136,7 +136,7 @@ def frame(i):
         s = pop(t, 26.6, 0.2)
         d.rounded_rectangle([90, 1580, 990, 1760], 40, fill=(255, 212, 0, int(240 * min(1, s))),
                             outline=(0, 0, 0, 255), width=8)
-        text_c(d, "COMMENT YOUR ROOM", W / 2, 1620, 74, "black", 0, s)
+        text_c(d, "COMMENT YOUR ROOM", W / 2, 1628, 64, "black", 0, s)
         bob = 14 * math.sin(t * 8)
         text_c(d, "▼", W / 2, 1772 + bob, 90, "#ffd400", 8, s)
 
