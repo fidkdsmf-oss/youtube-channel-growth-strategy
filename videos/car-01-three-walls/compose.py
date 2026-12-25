@@ -22,7 +22,7 @@ LBL = {"mini": "MINI", "taxi": "TAXI", "truck": "MONSTER TRUCK", "bus": "BUS"}
 OUT = {"mini": 20.5, "taxi": 20.9, "truck": 22.9}     # video time each car is eliminated
 WIN = 23.4
 CAPS = [(0.2, 2.9, "WHICH CAR BREAKS"), (7.0, 7.8, "PICK YOUR CAR!"), (15.6, 16.5, "WOOD? TOO EASY!"),
-        (20.3, 21.9, "MINI OUT. TAXI OUT!"), (23.1, 24.3, "MONSTER TRUCK IS STUCK!"),
+        (20.3, 21.9, "MINI OUT. TAXI OUT!"), (23.1, 24.3, "THE TRUCK IS STUCK!"),
         (24.5, 27.3, "THE BUS BROKE ALL 3!")]
 WALLS = [(3.3, 4.6, "WOOD", "#e0a45c"), (4.7, 5.8, "BRICK", "#e0583c"), (5.9, 6.9, "CONCRETE", "#c9ced4")]
 for fr in range(A, B + 1):
