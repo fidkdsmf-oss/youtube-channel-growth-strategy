@@ -8,7 +8,7 @@ Imported (exec'd) by car_sim.py and car_render.py. Builds everything and defines
 import math
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scn = bpy.context.scene
@@ -41,8 +41,7 @@ def box(name, loc, size, color, rot=(0, 0, 0), bevel=0.03, m=None):
     bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
     o = bpy.context.object
     o.name = name
-    o.scale = (size[0] / 2, size[1] / 2, size[2] / 2)
-    bpy.ops.object.transform_apply(scale=True)
+    o.data.transform(Matrix.Diagonal((size[0] / 2, size[1] / 2, size[2] / 2, 1)))
     if bevel:
         md = o.modifiers.new("bev", "BEVEL")
         md.width = bevel
@@ -172,8 +171,7 @@ def car(name, label, lane, length, width, height, body_col, mass, wheel_r, kind)
     bpy.ops.mesh.primitive_cube_add(location=centre, rotation=(0, SLOPE, 0))
     proxy = bpy.context.object
     proxy.name = f"CAR_{name}"
-    proxy.scale = (length / 2, width / 2, H / 2)
-    bpy.ops.object.transform_apply(scale=True)
+    proxy.data.transform(Matrix.Diagonal((length / 2, width / 2, H / 2, 1)))
     proxy.hide_render = True
     proxy.display_type = "WIRE"
     rb(proxy, "ACTIVE", mass=mass, shape="BOX", friction=0.05, bounce=0.05)
@@ -189,6 +187,7 @@ def car(name, label, lane, length, width, height, body_col, mass, wheel_r, kind)
         return o
 
     # build visuals in proxy-local space, then transform
+    bpy.context.view_layer.update()
     M = proxy.matrix_world.copy()
 
     def P(x, y, z):
@@ -248,11 +247,11 @@ world = bpy.data.worlds.new("day")
 scn.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes["Background"]
-bg.inputs["Color"].default_value = (*hexc("#8fd0ff"), 1)
+bg.inputs["Color"].default_value = (*hexc("#5fb4ff"), 1)
 bg.inputs["Strength"].default_value = 0.9
 bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), math.radians(15), math.radians(-35)))
 sun = bpy.context.object
-sun.data.energy = 4.0
+sun.data.energy = 5.0
 sun.data.angle = math.radians(3)
 # distant hills and stands for scale
 for i, (x, y, r, h) in enumerate([(30, 60, 25, 10), (80, 70, 30, 14), (-20, 70, 22, 9), (60, -70, 28, 11)]):
@@ -276,3 +275,9 @@ scn.eevee.use_gtao = True
 scn.eevee.use_soft_shadows = True
 scn.eevee.shadow_cascade_size = "2048"
 scn.view_settings.view_transform = "AgX"
+scn.view_settings.look = "AgX - Punchy"
+
+# make sure every object's matrix is evaluated before the rigid-body world initialises
+bpy.context.view_layer.update()
+scn.frame_set(0)
+bpy.context.view_layer.update()
