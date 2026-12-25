@@ -1,0 +1,97 @@
+{
+ "duration": 36.464,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.056,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 2.606,
+     "text": "In this town, people are moving the entire town."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.056,
+   "end": 9.397,
+   "sentences": [
+    {
+     "start": 3.056,
+     "end": 5.302,
+     "text": "Kiruna, in the far north of Sweden."
+    },
+    {
+     "start": 5.522,
+     "end": 8.947,
+     "text": "It sits right next to one of the biggest iron ore mines in the world."
+    }
+   ]
+  },
+  {
+   "scene": "crack",
+   "start": 9.397,
+   "end": 17.887,
+   "sentences": [
+    {
+     "start": 9.397,
+     "end": 14.719,
+     "text": "The mine runs deep under the ground, and it's slowly cracking the earth beneath the old town center."
+    },
+    {
+     "start": 14.939,
+     "end": 17.437,
+     "text": "So the center is moving a few kilometers east."
+    }
+   ]
+  },
+  {
+   "scene": "people",
+   "start": 17.887,
+   "end": 23.913,
+   "sentences": [
+    {
+     "start": 17.887,
+     "end": 20.355,
+     "text": "Around 6,000 people are getting new homes."
+    },
+    {
+     "start": 20.575,
+     "end": 23.463,
+     "text": "A brand new town center opened in 2022."
+    }
+   ]
+  },
+  {
+   "scene": "church",
+   "start": 23.913,
+   "end": 33.829,
+   "sentences": [
+    {
+     "start": 23.913,
+     "end": 27.074,
+     "text": "And in 2025, they moved the old wooden church."
+    },
+    {
+     "start": 27.294,
+     "end": 33.379,
+     "text": "All 672 tonnes of it, in one piece, on giant trailers, slower than walking speed."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 33.829,
+   "end": 36.464,
+   "sentences": [
+    {
+     "start": 33.829,
+     "end": 36.014,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

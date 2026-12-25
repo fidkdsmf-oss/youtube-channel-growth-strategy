@@ -1,0 +1,90 @@
+{
+ "duration": 27.398,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.884,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.434,
+     "text": "In this town, you live in Germany, but you pay in Swiss francs."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.884,
+   "end": 8.95,
+   "sentences": [
+    {
+     "start": 3.884,
+     "end": 4.67,
+     "text": "B\u00fcsingen."
+    },
+    {
+     "start": 4.89,
+     "end": 8.5,
+     "text": "A tiny piece of Germany, completely surrounded by Switzerland."
+    }
+   ]
+  },
+  {
+   "scene": "money",
+   "start": 8.95,
+   "end": 19.607,
+   "sentences": [
+    {
+     "start": 8.95,
+     "end": 12.424,
+     "text": "It's officially German, but it's inside the Swiss customs area."
+    },
+    {
+     "start": 12.644,
+     "end": 15.155,
+     "text": "So people pay for a lot of things in Swiss francs."
+    },
+    {
+     "start": 15.375,
+     "end": 17.251,
+     "text": "And the town has two postal codes."
+    },
+    {
+     "start": 17.471,
+     "end": 19.157,
+     "text": "One German, and one Swiss."
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "start": 19.607,
+   "end": 24.763,
+   "sentences": [
+    {
+     "start": 19.607,
+     "end": 22.169,
+     "text": "Even the local football club plays in the Swiss league."
+    },
+    {
+     "start": 22.389,
+     "end": 24.313,
+     "text": "It's the only German club that does."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 24.763,
+   "end": 27.398,
+   "sentences": [
+    {
+     "start": 24.763,
+     "end": 26.948,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

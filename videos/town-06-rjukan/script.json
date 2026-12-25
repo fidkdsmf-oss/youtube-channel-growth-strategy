@@ -1,0 +1,37 @@
+{
+ "title": "In This Town, the Sun Comes From Mirrors",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Rjukan": "Ryoo kahn",
+  "Eyde": "Ay duh"
+ },
+ "caption_fix": {
+  "nineteen twenty-eight": "1928",
+  "twenty thirteen": "2013",
+  "Ryoo kahn": "Rjukan"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, sunlight is delivered by giant mirrors."
+  },
+  {
+   "scene": "intro",
+   "text": "Rjukan, Norway. It sits at the bottom of a deep, narrow valley. And for about half the year, the mountains block the sun completely."
+  },
+  {
+   "scene": "idea",
+   "text": "Over a hundred years ago, the town's founder, Sam Eyde, dreamed of putting mirrors on the mountain. But the technology just wasn't there. So in nineteen twenty-eight, they built a cable car instead, to carry people up to the sun."
+  },
+  {
+   "scene": "mirrors",
+   "text": "Then, in twenty thirteen, the dream finally came true. Three giant mirrors high on the mountain now follow the sun, and bounce its light down onto the town square."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

@@ -344,8 +344,34 @@ def flag(c, x, y, kind, w=150, h=100, a=1.0, wave=0.0, t=0.0):
     if kind == "BE":
         cols = [(20, 20, 20), (253, 218, 36), (239, 51, 64)]
         for i, cc in enumerate(cols): c.drawRect(skia.Rect.MakeXYWH(i * w / 3, 0, w / 3 + 1, h), paint(cc, a))
-    else:  # NL
-        cols = [(174, 28, 40), (255, 255, 255), (33, 70, 139)]
+    elif kind in ("NL", "DE", "IN"):
+        cols = {"NL": [(174, 28, 40), (255, 255, 255), (33, 70, 139)], "DE": [(20, 20, 20), (221, 0, 0), (255, 206, 0)],
+                "IN": [(255, 153, 51), (255, 255, 255), (19, 136, 8)]}[kind]
         for i, cc in enumerate(cols): c.drawRect(skia.Rect.MakeXYWH(0, i * h / 3, w, h / 3 + 1), paint(cc, a))
+        if kind == "IN": c.drawCircle(w / 2, h / 2, h * .12, paint((0, 0, 128), a, stroke=max(2, h * .03)))
+    elif kind == "CH":
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), paint((218, 41, 28), a)); m = min(w, h)
+        c.drawRect(skia.Rect.MakeXYWH(w / 2 - m * .1, h / 2 - m * .32, m * .2, m * .64), paint(WHITE, a))
+        c.drawRect(skia.Rect.MakeXYWH(w / 2 - m * .32, h / 2 - m * .1, m * .64, m * .2), paint(WHITE, a))
+    elif kind in ("NO", "SE"):
+        bg, fg, inner = ((186, 12, 47), WHITE, (0, 32, 91)) if kind == "NO" else ((0, 106, 167), (254, 204, 0), None)
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), paint(bg, a))
+        c.drawRect(skia.Rect.MakeXYWH(w * .28, 0, h * .24, h), paint(fg, a)); c.drawRect(skia.Rect.MakeXYWH(0, h * .38, w, h * .24), paint(fg, a))
+        if inner:
+            c.drawRect(skia.Rect.MakeXYWH(w * .28 + h * .06, 0, h * .12, h), paint(inner, a)); c.drawRect(skia.Rect.MakeXYWH(0, h * .44, w, h * .12), paint(inner, a))
+    elif kind == "US":
+        for i in range(7): c.drawRect(skia.Rect.MakeXYWH(0, i * h / 6.5, w, h / 13), paint((178, 34, 52), a))
+        for i in range(6): c.drawRect(skia.Rect.MakeXYWH(0, (i + .5) * h / 6.5, w, h / 13), paint(WHITE, a))
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, w * .42, h * .54), paint((60, 59, 110), a))
+        for yy in range(3):
+            for xx in range(4): c.drawCircle(w * .06 + xx * w * .1, h * .1 + yy * h * .16, max(1.5, h * .025), paint(WHITE, a))
+    elif kind == "CA":
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), paint(WHITE, a))
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, w / 4, h), paint((216, 6, 33), a)); c.drawRect(skia.Rect.MakeXYWH(w * .75, 0, w / 4, h), paint((216, 6, 33), a))
+        cx, cy, r = w / 2, h / 2, h * .3
+        pts = [(cx, cy - r), (cx + r * .3, cy - r * .3), (cx + r, cy - r * .5), (cx + r * .6, cy + r * .2), (cx + r * .8, cy + r * .5),
+               (cx + r * .1, cy + r * .4), (cx + r * .08, cy + r), (cx - r * .08, cy + r), (cx - r * .1, cy + r * .4), (cx - r * .8, cy + r * .5),
+               (cx - r * .6, cy + r * .2), (cx - r, cy - r * .5), (cx - r * .3, cy - r * .3)]
+        c.drawPath(poly_path(pts), paint((216, 6, 33), a))
     c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), paint(INK, a * .5, stroke=3))
     c.restore()

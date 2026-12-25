@@ -1,0 +1,90 @@
+{
+ "duration": 36.608,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.924,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 2.444,
+     "text": "In this village, people don't build bridges."
+    },
+    {
+     "start": 2.664,
+     "end": 3.474,
+     "text": "They grow them."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.924,
+   "end": 12.466,
+   "sentences": [
+    {
+     "start": 3.924,
+     "end": 6.015,
+     "text": "Nongriat, in Meghalaya, India."
+    },
+    {
+     "start": 6.235,
+     "end": 7.92,
+     "text": "One of the wettest places on Earth."
+    },
+    {
+     "start": 8.14,
+     "end": 12.016,
+     "text": "In the monsoon, rivers rise fast, and wooden bridges rot away."
+    }
+   ]
+  },
+  {
+   "scene": "grow",
+   "start": 12.466,
+   "end": 23.604,
+   "sentences": [
+    {
+     "start": 12.466,
+     "end": 19.23,
+     "text": "So the Khasi people guide the roots of rubber fig trees across the river, using bamboo, until they grow together."
+    },
+    {
+     "start": 19.45,
+     "end": 23.154,
+     "text": "It takes around 20 years before a bridge is strong enough to walk on."
+    }
+   ]
+  },
+  {
+   "scene": "double",
+   "start": 23.604,
+   "end": 33.973,
+   "sentences": [
+    {
+     "start": 23.604,
+     "end": 30.169,
+     "text": "The famous double decker bridge here has two levels, one above the other, and it's thought to be about 200 years old."
+    },
+    {
+     "start": 30.389,
+     "end": 33.523,
+     "text": "And unlike normal bridges, these get stronger with age."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 33.973,
+   "end": 36.608,
+   "sentences": [
+    {
+     "start": 33.973,
+     "end": 36.158,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

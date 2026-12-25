@@ -1,0 +1,41 @@
+{
+ "title": "In This Town, They're Moving the Whole Town",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Kiruna": "Kee roo nah"
+ },
+ "caption_fix": {
+  "twenty twenty-two": "2022",
+  "twenty twenty-five": "2025",
+  "six thousand": "6,000",
+  "six hundred seventy-two": "672"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, people are moving the entire town."
+  },
+  {
+   "scene": "intro",
+   "text": "Kiruna, in the far north of Sweden. It sits right next to one of the biggest iron ore mines in the world."
+  },
+  {
+   "scene": "crack",
+   "text": "The mine runs deep under the ground, and it's slowly cracking the earth beneath the old town center. So the center is moving a few kilometers east."
+  },
+  {
+   "scene": "people",
+   "text": "Around six thousand people are getting new homes. A brand new town center opened in twenty twenty-two."
+  },
+  {
+   "scene": "church",
+   "text": "And in twenty twenty-five, they moved the old wooden church. All six hundred seventy-two tonnes of it, in one piece, on giant trailers, slower than walking speed."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

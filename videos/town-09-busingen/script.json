@@ -1,0 +1,34 @@
+{
+ "title": "In This Town, You Live in Germany but Pay in Swiss Francs",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Büsingen": "Bew zing en"
+ },
+ "caption_fix": {
+  "Bew zing en": "Büsingen"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, you live in Germany, but you pay in Swiss francs."
+  },
+  {
+   "scene": "intro",
+   "text": "Büsingen. A tiny piece of Germany, completely surrounded by Switzerland."
+  },
+  {
+   "scene": "money",
+   "text": "It's officially German, but it's inside the Swiss customs area. So people pay for a lot of things in Swiss francs. And the town has two postal codes. One German, and one Swiss."
+  },
+  {
+   "scene": "football",
+   "text": "Even the local football club plays in the Swiss league. It's the only German club that does."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

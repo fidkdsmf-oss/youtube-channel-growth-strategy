@@ -1,0 +1,37 @@
+{
+ "title": "In This Village, Bridges Are Grown, Not Built",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {
+  "Nongriat": "Nong ree at",
+  "Meghalaya": "May gah lay ah",
+  "Khasi": "Kah see"
+ },
+ "caption_fix": {
+  "twenty years": "20 years",
+  "two hundred": "200"
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this village, people don't build bridges. They grow them."
+  },
+  {
+   "scene": "intro",
+   "text": "Nongriat, in Meghalaya, India. One of the wettest places on Earth. In the monsoon, rivers rise fast, and wooden bridges rot away."
+  },
+  {
+   "scene": "grow",
+   "text": "So the Khasi people guide the roots of rubber fig trees across the river, using bamboo, until they grow together. It takes around twenty years before a bridge is strong enough to walk on."
+  },
+  {
+   "scene": "double",
+   "text": "The famous double decker bridge here has two levels, one above the other, and it's thought to be about two hundred years old. And unlike normal bridges, these get stronger with age."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

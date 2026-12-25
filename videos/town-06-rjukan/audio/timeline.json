@@ -1,0 +1,90 @@
+{
+ "duration": 37.583,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 3.59,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.14,
+     "text": "In this town, sunlight is delivered by giant mirrors."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 3.59,
+   "end": 11.658,
+   "sentences": [
+    {
+     "start": 3.59,
+     "end": 4.728,
+     "text": "Rjukan, Norway."
+    },
+    {
+     "start": 4.948,
+     "end": 7.443,
+     "text": "It sits at the bottom of a deep, narrow valley."
+    },
+    {
+     "start": 7.663,
+     "end": 11.208,
+     "text": "And for about half the year, the mountains block the sun completely."
+    }
+   ]
+  },
+  {
+   "scene": "idea",
+   "start": 11.658,
+   "end": 25.127,
+   "sentences": [
+    {
+     "start": 11.658,
+     "end": 17.187,
+     "text": "Over a hundred years ago, the town's founder, Sam Eyde, dreamed of putting mirrors on the mountain."
+    },
+    {
+     "start": 17.407,
+     "end": 19.206,
+     "text": "But the technology just wasn't there."
+    },
+    {
+     "start": 19.426,
+     "end": 24.677,
+     "text": "So in 1928, they built a cable car instead, to carry people up to the sun."
+    }
+   ]
+  },
+  {
+   "scene": "mirrors",
+   "start": 25.127,
+   "end": 34.948,
+   "sentences": [
+    {
+     "start": 25.127,
+     "end": 28.303,
+     "text": "Then, in 2013, the dream finally came true."
+    },
+    {
+     "start": 28.523,
+     "end": 34.498,
+     "text": "Three giant mirrors high on the mountain now follow the sun, and bounce its light down onto the town square."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 34.948,
+   "end": 37.583,
+   "sentences": [
+    {
+     "start": 34.948,
+     "end": 37.133,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}

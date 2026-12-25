@@ -1,0 +1,33 @@
+{
+ "title": "In This Town, You Leave the Country to Reach the Country",
+ "voice": "af_heart",
+ "music": "playful",
+ "end_hold": 1.2,
+ "say": {},
+ "caption_fix": {
+  "forty-ninth": "49th",
+  "U.S.": "U.S."
+ },
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "In this town, you have to go through another country just to reach your own."
+  },
+  {
+   "scene": "intro",
+   "text": "Point Roberts, Washington. It's part of the United States, but it sits on the tip of a peninsula that hangs down from Canada."
+  },
+  {
+   "scene": "line",
+   "text": "When the border was drawn along a straight line, the forty-ninth parallel, this little tip ended up on the American side. Water on three sides, Canada on the fourth."
+  },
+  {
+   "scene": "drive",
+   "text": "So to drive to the rest of the U.S., you go through Canada, and cross the border twice. Even the school only goes up to third grade, so older kids have crossed the border four times a day to get to class."
+  },
+  {
+   "scene": "outro",
+   "text": "Follow for one strange town every day."
+  }
+ ]
+}

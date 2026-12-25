@@ -1,0 +1,80 @@
+{
+ "duration": 36.327,
+ "segments": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "end": 4.393,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 3.943,
+     "text": "In this town, you have to go through another country just to reach your own."
+    }
+   ]
+  },
+  {
+   "scene": "intro",
+   "start": 4.393,
+   "end": 12.014,
+   "sentences": [
+    {
+     "start": 4.393,
+     "end": 5.869,
+     "text": "Point Roberts, Washington."
+    },
+    {
+     "start": 6.089,
+     "end": 11.564,
+     "text": "It's part of the United States, but it sits on the tip of a peninsula that hangs down from Canada."
+    }
+   ]
+  },
+  {
+   "scene": "line",
+   "start": 12.014,
+   "end": 21.853,
+   "sentences": [
+    {
+     "start": 12.014,
+     "end": 18.618,
+     "text": "When the border was drawn along a straight line, the 49th parallel, this little tip ended up on the American side."
+    },
+    {
+     "start": 18.838,
+     "end": 21.403,
+     "text": "Water on three sides, Canada on the fourth."
+    }
+   ]
+  },
+  {
+   "scene": "drive",
+   "start": 21.853,
+   "end": 33.692,
+   "sentences": [
+    {
+     "start": 21.853,
+     "end": 26.651,
+     "text": "So to drive to the rest of the U.S., you go through Canada, and cross the border twice."
+    },
+    {
+     "start": 26.871,
+     "end": 33.242,
+     "text": "Even the school only goes up to third grade, so older kids have crossed the border four times a day to get to class."
+    }
+   ]
+  },
+  {
+   "scene": "outro",
+   "start": 33.692,
+   "end": 36.327,
+   "sentences": [
+    {
+     "start": 33.692,
+     "end": 35.877,
+     "text": "Follow for one strange town every day."
+    }
+   ]
+  }
+ ]
+}
