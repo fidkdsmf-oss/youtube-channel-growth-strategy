@@ -17,6 +17,11 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scn = bpy.context.scene
 
 MATS = {}
+CUR = None
+ROOM_OBJS = {}
+ROOM_LIGHTS = {}
+ROOM_CENTERS = {}
+import os
 
 
 def mat(name, rgb, emit=0.0, rough=0.6):
@@ -52,6 +57,8 @@ def box(name, loc, size, color, emit=0.0, rot=(0, 0, 0), bevel=0.04):
         mod.width = bevel
         mod.segments = 2
     o.data.materials.append(mat(name, hexc(color) if isinstance(color, str) else color, emit))
+    if CUR is not None:
+        ROOM_OBJS.setdefault(CUR, []).append(o)
     return o
 
 
@@ -61,6 +68,8 @@ def sphere(name, loc, r, color, emit=0.0):
     o.name = name
     bpy.ops.object.shade_smooth()
     o.data.materials.append(mat(name, hexc(color), emit))
+    if CUR is not None:
+        ROOM_OBJS.setdefault(CUR, []).append(o)
     return o
 
 
@@ -70,6 +79,8 @@ def cyl(name, loc, r, depth, color, rot=(0, 0, 0)):
     o.name = name
     bpy.ops.object.shade_smooth()
     o.data.materials.append(mat(name, hexc(color)))
+    if CUR is not None:
+        ROOM_OBJS.setdefault(CUR, []).append(o)
     return o
 
 
@@ -88,6 +99,8 @@ def text(name, body, loc, size, color, offset=0.0, extrude=0.05):
     except Exception:
         pass
     o.data.materials.append(mat(name, hexc(color), 0.4 if color == "#ffffff" else 0.0))
+    if CUR is not None:
+        ROOM_OBJS.setdefault(CUR, []).append(o)
     return o
 
 
@@ -124,15 +137,22 @@ def mannequin(x, z, y=-0.2, s=1.0):
 for r, row in enumerate(ROOMS):
     for c, (num, kind, wall, floor) in enumerate(row):
         x, z = room_origin(r, c)
-        # back wall, floor
-        box(f"back{num}", (x, RD / 2, z + RH / 2), (RW, WALL, RH), wall, bevel=0)
+        ROOM_CENTERS[num] = (x, 0.0, z + RH / 2)
+        CUR = None
         box(f"floor{num}", (x, 0, z + WALL / 2), (RW, RD, WALL), floor, bevel=0)
+        CUR = num
+        # back wall as 4x3 chunks so it can break apart
+        for ix in range(4):
+            for iz in range(3):
+                box(f"back{num}_{ix}{iz}", (x - RW / 2 + RW / 8 + ix * RW / 4, RD / 2, z + RH / 6 + iz * RH / 3),
+                    (RW / 4 + 0.01, WALL, RH / 3 + 0.01), wall, bevel=0)
         # warm room light
         bpy.ops.object.light_add(type="POINT", location=(x, -1.2, z + RH - 0.6))
         L = bpy.context.object
         L.data.energy = 120
         L.data.color = (1.0, 0.86, 0.66)
         L.data.shadow_soft_size = 0.6
+        ROOM_LIGHTS[num] = L
         fz = z + WALL
         # furniture per room
         if kind == "attic":
@@ -143,12 +163,18 @@ for r, row in enumerate(ROOMS):
             sphere("bulb", (x + 1.2, 1.2, fz + 1.3), 0.18, "#ffd27a", emit=6)
             mannequin(x + 0.5, fz)
         elif kind == "bedroom":
-            box("bed", (x - 0.7, 0.6, fz + 0.3), (2.0, 1.9, 0.6), "#f2f2f2")
-            box("blanket", (x - 0.4, 0.4, fz + 0.65), (1.4, 1.9, 0.15), "#5a6fd6")
-            box("pillow", (x - 1.35, 0.6, fz + 0.75), (0.5, 1.2, 0.2), "#ffffff")
-            # eyes under the bed (teaser)
-            sphere("eyeL", (x - 0.85, -0.38, fz + 0.12), 0.07, "#ffffff", emit=3)
-            sphere("eyeR", (x - 0.6, -0.38, fz + 0.12), 0.07, "#ffffff", emit=3)
+            box("bed", (x - 0.7, 0.6, fz + 0.62), (2.0, 1.9, 0.36), "#f2f2f2")
+            box("blanket", (x - 0.4, 0.4, fz + 0.86), (1.4, 1.9, 0.14), "#5a6fd6")
+            box("pillow", (x - 1.35, 0.6, fz + 0.94), (0.5, 1.2, 0.2), "#ffffff")
+            for lx in (-1.6, 0.2):
+                for ly in (-0.25, 1.45):
+                    box("bedleg", (x + lx, ly, fz + 0.22), (0.14, 0.14, 0.44), "#6b4423")
+            box("underbed", (x - 0.7, 0.75, fz + 0.22), (1.9, 1.5, 0.44), "#050505", bevel=0)
+            # eyes under the bed (teaser), hidden until the twist
+            sphere("eyeL", (x - 0.85, -0.05, fz + 0.24), 0.07, "#fff6d0", emit=1.2)
+            sphere("eyeR", (x - 0.55, -0.05, fz + 0.24), 0.07, "#fff6d0", emit=1.2)
+            sphere("pupL", (x - 0.83, -0.115, fz + 0.23), 0.035, "#000000")
+            sphere("pupR", (x - 0.53, -0.115, fz + 0.23), 0.035, "#000000")
             box("nightstand", (x + 1.0, 1.2, fz + 0.35), (0.6, 0.6, 0.7), "#8c5a3c")
             mannequin(x + 1.0, fz, y=0.0)
         elif kind == "bathroom":
@@ -197,6 +223,7 @@ for r, row in enumerate(ROOMS):
         text(f"num{num}", str(num), (x, -RD / 2 + 0.05, nz), 1.05, "#ffffff", offset=0.0, extrude=0.03)
         text(f"numO{num}", str(num), (x, -RD / 2 + 0.15, nz), 1.05, "#000000", offset=0.07, extrude=0.03)
 
+CUR = None
 # outer walls / slabs
 HW = COLS * RW
 top = (ROWS - 1) * RH
@@ -328,12 +355,13 @@ scn.cycles.samples = SAMPLES
 scn.cycles.use_denoising = False
 if len(argv) > 2 and argv[2] == "eevee":
     scn.render.engine = "BLENDER_EEVEE"
-    scn.eevee.taa_render_samples = 32
+    scn.eevee.taa_render_samples = SAMPLES
     scn.eevee.use_soft_shadows = True
     scn.eevee.use_gtao = True
     scn.eevee.use_bloom = True
 scn.view_settings.view_transform = "AgX" if "AgX" in [v.identifier for v in bpy.types.ColorManagedViewSettings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
 scn.view_settings.look = "None"
 scn.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("WROTE", OUT)
+if os.environ.get("NANA_STILL", "1") == "1":
+    bpy.ops.render.render(write_still=True)
+    print("WROTE", OUT)
