@@ -19,7 +19,7 @@ func setup(vehicle_id: String) -> void:
 	info = VehicleCatalog.DATA[id]
 	mass = info.mass
 	collision_layer = 4
-	collision_mask = 1 | 2
+	collision_mask = 1  # bricks react to the car; wheels never ride on debris
 	continuous_cd = true
 	can_sleep = false
 	var size: Vector3 = info.size
@@ -27,7 +27,7 @@ func setup(vehicle_id: String) -> void:
 	var floor_y := r * 0.85
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0, floor_y + 0.1, 0)
-	angular_damp = 1.0
+	angular_damp = 2.0
 	Util.collision_box(self, size, Vector3(0, floor_y + size.y / 2.0, 0))
 	_build_body(size, floor_y)
 	_build_wheels(size, r, floor_y)
@@ -96,6 +96,10 @@ func speed() -> float:
 	return linear_velocity.dot(global_transform.basis.z)
 
 func _physics_process(_delta: float) -> void:
+	if not is_wrecked:
+		# stabiliser: gently pull the car back upright and damp roll/yaw wobble
+		var tilt := global_basis.y.cross(Vector3.UP)
+		apply_torque((tilt * 14.0 - Vector3(angular_velocity.x * 1.5, angular_velocity.y * 2.0, angular_velocity.z * 3.0)) * mass)
 	if is_wrecked or not driving:
 		engine_force = 0.0
 		brake = mass * 0.02 if is_wrecked else mass * 0.05

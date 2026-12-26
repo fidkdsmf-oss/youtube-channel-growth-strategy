@@ -1,3 +1,4 @@
+class_name Arena
 extends Node3D
 ## Static world: ground, track, start and finish lines, scenery, sun and sky.
 
