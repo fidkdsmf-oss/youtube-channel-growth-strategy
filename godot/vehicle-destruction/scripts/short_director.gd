@@ -5,7 +5,7 @@ extends Node
 ## --part=hook|mini|taxi|super|monster|bus films one piece only (--done=4,6 fills the score line).
 ## Every moment that needs a sound is printed as "EVENT <seconds> <name>".
 
-const CARS := ["mini", "taxi", "super", "monster", "bus"]
+var cars: Array = ["mini", "taxi", "super", "monster", "bus"]
 const SHORT_NAMES := {"mini": "MINI", "taxi": "TAXI", "super": "SUPER", "monster": "MONSTER", "bus": "BUS"}
 const FIRST_SHOT := {"mini": 0, "taxi": 4, "super": 1, "monster": 3, "bus": 2}
 const QUESTION := "WHICH ONE BREAKS\nALL 10 WALLS?"
@@ -54,8 +54,8 @@ func _film() -> void:
 	if part in ["", "hook"]:
 		await _teaser()
 		await _pick()
-	for i in CARS.size():
-		if part in ["", CARS[i]]:
+	for i in cars.size():
+		if part in ["", cars[i]]:
 			await _attempt(i)
 	_event("end")
 	get_tree().quit()
@@ -109,9 +109,9 @@ func _teaser() -> void:
 	Engine.time_scale = 1.0
 
 func _pick() -> void:
-	for i in CARS.size():
+	for i in cars.size():
 		_clear_text()
-		_spawn(CARS[i], 0.0)
+		_spawn(cars[i], 0.0)
 		_title.text = QUESTION
 		hud.big.text = str(i + 1)
 		hud.big.add_theme_color_override("font_color", Color.WHITE)
@@ -132,7 +132,7 @@ func _pick() -> void:
 			await get_tree().process_frame
 
 func _attempt(i: int) -> void:
-	var id: String = CARS[i]
+	var id: String = cars[i]
 	_clear_text()
 	_spawn(id, 9.0)
 	_result = {}
@@ -159,7 +159,7 @@ func _attempt(i: int) -> void:
 func _score_line() -> String:
 	var text := []
 	for j in done.size():
-		text.append("%s %s" % [SHORT_NAMES[CARS[j]], done[j]])
+		text.append("%s %s" % [SHORT_NAMES[cars[j]], done[j]])
 	return "   ".join(text)
 
 func _on_wall(w: BrickWall, health: float) -> void:
@@ -197,7 +197,7 @@ func _finale(i: int) -> void:
 	_clear_text()
 	var lines := ["DID YOU PICK IT?", ""]
 	for j in done.size():
-		lines.append("%d  %s   %d/10" % [j + 1, SHORT_NAMES[CARS[CARS.size() - done.size() + j]], done[j]])
+		lines.append("%d  %s   %d/10" % [j + 1, SHORT_NAMES[cars[cars.size() - done.size() + j]], done[j]])
 	lines.append("")
 	lines.append("COMMENT YOUR NUMBER")
 	hud._place_banner(150, 860)

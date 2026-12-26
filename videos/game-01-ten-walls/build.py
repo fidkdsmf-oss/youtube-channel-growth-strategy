@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Join the rendered parts and mix narration + licensed SFX from the game's EVENT log -> final.mp4
-usage: build.py PARTS_DIR KOKORO_DIR     (PARTS_DIR holds <part>.avi, <part>.log and sfx/*.mp3)"""
+usage: build.py PARTS_DIR KOKORO_DIR [VIDEO_DIR]   (PARTS_DIR holds <part>.avi, <part>.log and sfx/*.mp3;
+VIDEO_DIR, default: next to this file, holds lines.json and receives final.mp4)"""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, KOKORO = sys.argv[1], sys.argv[2]
-PARTS = ["hook", "mini", "taxi", "super", "monster", "bus"]
+HERE = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.dirname(__file__))
+PARTS = json.load(open(f"{HERE}/lines.json")).get("_parts", ["hook", "mini", "taxi", "super", "monster", "bus"])
 SR, FPS = 48000, 30
 
 def run(*cmd):
@@ -63,12 +64,16 @@ def say(key, t, speed=1.15):
     print(f"  {t:6.2f}  {lines[key]}  ({len(s) / SR:.2f}s)")
 
 rng = np.random.default_rng(4)
-picks = iter(["mini", "taxi", "super", "monster", "bus"])
+picks = iter(PARTS[1:])
 starts, rev_at = {}, 1.0
 for t, name, arg, part in events:
     if name == "teaser":
         say("hook", t + 0.05, 1.2)
         put(sfx, S["revs"][int(2 * SR):], t, 0.35, 1.7)
+    elif name == "lineup":
+        say("hook", t + 0.05, 1.05)
+        put(sfx, S["revs"][int(2 * SR):], t, 0.3, 4.2, 0.6)
+        put(sfx, S["boom"], t, 0.5, 1.2, 0.5)
     elif name == "teaser_hit":
         put(sfx, S["crash01"], t, 0.9, 2.2, 0.8)
         put(sfx, S["bricks"], t + 0.05, 0.7, 2.0, 0.6)

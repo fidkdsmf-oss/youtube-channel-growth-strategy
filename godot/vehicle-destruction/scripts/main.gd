@@ -1,7 +1,7 @@
 extends Node3D
 ## Game flow: menu -> run(s) -> result. Command line (after "--"):
 ##   --autorun=random|all|mini|taxi|super|monster|bus  --seed=N      play without input, then quit
-##   --autorun=short [--part=..]   film a ready-made Short (see short_director.gd)
+##   --autorun=short|choose [--part=..]   film a ready-made video (see short_director.gd, choose_director.gd)
 
 const SLOWMO_WALLS := [0, 3, 6, 9]
 
@@ -46,7 +46,7 @@ func _ready() -> void:
 	menu.chosen.connect(_on_menu)
 	add_child(menu)
 	_show_menu()
-	if autorun == "short":
+	if autorun == "short" or autorun == "choose":
 		_film_short()
 	elif autorun != "":
 		_begin(autorun)
@@ -54,7 +54,7 @@ func _ready() -> void:
 func _film_short() -> void:
 	_clear_run()
 	menu.visible = false
-	var director := ShortDirector.new()
+	var director: ShortDirector = ChooseDirector.new() if autorun == "choose" else ShortDirector.new()
 	director.camera = camera
 	director.hud = hud
 	director.sfx = sfx

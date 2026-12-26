@@ -17,6 +17,7 @@ var mode := "idle"
 var _shake := 0.0
 var _orbit := 0.0
 var _snap := false
+var rear := false  # always above and behind the vehicle
 
 func _ready() -> void:
 	fov = 62.0
@@ -75,6 +76,13 @@ func _process(delta: float) -> void:
 			var s: Dictionary = SHOTS[shot]
 			want = p + s.offset * size
 			look = p + Vector3(0, target.size.y * 0.6, s.ahead)
+	if rear and mode != "intro":
+		if mode == "ending":
+			want = p + Vector3(sin(_orbit) * 2.5, 6.8, -8.5) * size
+			look = p + Vector3(0, 1.0, 1.0)
+		else:
+			want = p + Vector3(0, 7.5, -10.0) * size
+			look = p + Vector3(0, 0.5, 7.0)
 	var k := 1.0 if _snap else 1.0 - exp(-real * 7.0)
 	_snap = false
 	var pos := global_position.lerp(want, k)
