@@ -53,10 +53,11 @@ def put(buf, a, t, gain=1.0, length=None, fade=0.25, speed=1.0):
 # ---- narration (Kokoro TTS, AI voice)
 lines = json.load(open(f"{HERE}/lines.json"))
 kokoro = None
+free_at = 0.0  # a line never starts before the previous one has ended
 
 def say(key, t, speed=1.15):
     """Narration line: PARTS_DIR/voice/<key>.mp3 if it exists, otherwise the local Kokoro TTS."""
-    global kokoro
+    global kokoro, free_at
     recorded = f"{SRC}/voice/{key}.mp3"
     if os.path.exists(recorded):
         raw = run("ffmpeg", "-v", "error", "-i", recorded, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-")
@@ -68,6 +69,8 @@ def say(key, t, speed=1.15):
     s = s[max(0, idx[0] - 200): idx[-1] + 900]
     s = np.interp(np.arange(0, len(s), sr / SR), np.arange(len(s)), s)
     s = s / np.abs(s).max()
+    t = max(t, free_at)
+    free_at = t + len(s) / SR
     put(voice, s, t, 1.0, fade=0.03)
     print(f"  {t:6.2f}  {lines[key]}  ({len(s) / SR:.2f}s{', recorded' if os.path.exists(recorded) else ''})")
 
