@@ -37,7 +37,7 @@ func _ready() -> void:
 	add_child(vehicle)
 
 func front_z() -> float:
-	return vehicle.global_position.z + vehicle.info.size.z / 2.0
+	return vehicle.global_position.z + vehicle.front_offset
 
 func _physics_process(delta: float) -> void:
 	if state == "countdown":

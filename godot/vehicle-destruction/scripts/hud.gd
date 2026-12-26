@@ -17,7 +17,7 @@ var confetti: CPUParticles2D
 func _ready() -> void:
 	title = _label(150, 80, Color.WHITE)
 	vehicle_name = _label(260, 100, Color("ffd21f"))
-	big = _label(640, 320, Color.WHITE)
+	big = _label(340, 300, Color.WHITE)
 	counter = _label(420, 64, Color.WHITE)
 	slow = _label(1450, 52, Color("9fe8ff"))
 	bar_back = _rect(Vector2(190, 510), Vector2(700, 40), Color(0, 0, 0, 0.6))
@@ -108,8 +108,12 @@ func running(walls: int, health: float) -> void:
 	bar.color = Color("ff453a").lerp(Color("32d74b"), health / 100.0)
 
 func result(r: Dictionary) -> void:
-	big.text = ""
-	slow.text = ""
+	# the banner sits on top, so that the wreck or the winner stays visible below it
+	for l in [title, vehicle_name, big, counter, slow]:
+		l.text = ""
+	bar.visible = false
+	bar_back.visible = false
+	_place_banner(220, 520)
 	banner.visible = true
 	banner.pivot_offset = banner.size / 2.0
 	banner.scale = Vector2(0.2, 0.2)
@@ -128,12 +132,18 @@ func leaderboard(results: Array) -> void:
 	for i in sorted.size():
 		text += "\n%d. %s  %d" % [i + 1, sorted[i].name, sorted[i].walls]
 	text += "\n\nWHO WAS YOURS?"
+	_place_banner(520, 760)
 	banner.visible = true
 	banner.scale = Vector2.ONE
 	banner_text.text = text
 	title.text = "CHAMPION"
 	vehicle_name.text = sorted[0].name
 	confetti.emitting = true
+
+func _place_banner(y: float, height: float) -> void:
+	banner.position.y = y
+	banner.size.y = height
+	banner_text.size = banner.size
 
 ## UI animations keep normal speed during slow motion
 func _tween() -> Tween:

@@ -1,3 +1,10 @@
 recordings/
 .godot/
-*.import
+
+# textures that Godot re-extracts from the .glb files on import
+assets/vehicles/*
+!assets/vehicles/*.glb
+!assets/vehicles/*.glb.import
+assets/props/*
+!assets/props/*.glb
+!assets/props/*.glb.import

@@ -4,11 +4,11 @@ extends Camera3D
 
 # offsets from the vehicle: side/height/behind(-z), and how far ahead to look
 const SHOTS := [
-	{"offset": Vector3(5.5, 6.5, -10.5), "ahead": 5.0},
-	{"offset": Vector3(-8.5, 5.5, -4.0), "ahead": 4.0},
-	{"offset": Vector3(0.0, 9.0, -11.0), "ahead": 8.0},
-	{"offset": Vector3(8.0, 3.5, 5.0), "ahead": 0.0},
-	{"offset": Vector3(-5.5, 6.0, -9.0), "ahead": 5.0},
+	{"offset": Vector3(6.6, 4.6, -5.4), "ahead": 0.7},
+	{"offset": Vector3(-7.4, 4.0, -1.6), "ahead": 0.3},
+	{"offset": Vector3(4.2, 6.8, -7.4), "ahead": 1.2},
+	{"offset": Vector3(6.8, 2.8, 5.4), "ahead": -0.2},
+	{"offset": Vector3(-5.4, 5.8, -6.6), "ahead": 0.9},
 ]
 
 var target: Vehicle
@@ -18,16 +18,23 @@ var _shake := 0.0
 var _orbit := 0.0
 
 func _ready() -> void:
-	fov = 66.0
-	far = 500.0
+	fov = 62.0
+	near = 0.15
+	far = 900.0
 	current = true
+	var attr := CameraAttributesPractical.new()
+	attr.dof_blur_far_enabled = true
+	attr.dof_blur_far_distance = 45.0
+	attr.dof_blur_far_transition = 40.0
+	attr.dof_blur_amount = 0.04
+	attributes = attr
 
 func follow(v: Vehicle) -> void:
 	target = v
 	mode = "intro"
 	shot = 0
 	_orbit = 0.0
-	global_position = v.global_position + Vector3(7.0, 3.0, 9.0)
+	global_position = v.global_position + Vector3(4.4, 1.7, 7.6)
 
 func chase() -> void:
 	mode = "chase"
@@ -47,28 +54,28 @@ func _process(delta: float) -> void:
 		return
 	var real := delta / maxf(Engine.time_scale, 0.05)
 	var p := target.global_position
-	var size: float = 1.0 + maxf(0.0, target.info.size.z - 4.0) * 0.12
+	var size: float = 1.0 + maxf(0.0, target.size.z - 4.2) * 0.13
 	var want: Vector3
 	var look: Vector3
 	match mode:
 		"intro":
 			_orbit += real
-			want = p + Vector3(7.5 - _orbit * 1.1, 3.0 + _orbit * 0.5, 9.0 - _orbit * 3.6) * size
-			look = p + Vector3(0, 1.4, 0)
+			want = p + Vector3(4.4 + _orbit * 0.4, 1.7 + _orbit * 0.3, 7.6 - _orbit * 3.2) * size
+			look = p + Vector3(0, target.size.y * 0.55, 0)
 		"ending":
-			_orbit += real * 0.7
-			want = p + Vector3(sin(_orbit + 0.6) * 10.0, 5.5, cos(_orbit + 0.6) * 10.0) * size
-			look = p + Vector3(0, 1.2, 0)
+			_orbit += real * 0.45
+			want = p + Vector3(sin(_orbit + 2.45) * 7.2, 5.4, cos(_orbit + 2.45) * 7.2) * size
+			look = p + Vector3(0, 2.3, 0)
 		_:
 			var s: Dictionary = SHOTS[shot]
 			want = p + s.offset * size
-			look = p + Vector3(0, 1.3, s.ahead)
+			look = p + Vector3(0, target.size.y * 0.6, s.ahead)
 	var k := 1.0 - exp(-real * 7.0)
 	var pos := global_position.lerp(want, k)
 	# keep up with fast vehicles along the track axis
 	if mode == "chase":
-		pos.z = lerpf(pos.z, want.z, 0.6)
-	pos.y = maxf(pos.y, 1.5)
+		pos.z = want.z  # never lag behind along the track, or the car leaves the narrow 9:16 frame
+	pos.y = maxf(pos.y, 0.9)
 	global_position = pos
 	_shake = maxf(0.0, _shake - real * 1.6)
 	if global_position.distance_to(look) > 0.1:
