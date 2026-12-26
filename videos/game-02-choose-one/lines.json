@@ -2,5 +2,5 @@
  "hook": "Choose one!",
  "t_0": "Wood.", "t_1": "Brick.", "t_2": "Stone.", "t_3": "Concrete.", "t_4": "Steel!",
  "s_mini": "Number one. Go!", "s_taxi": "Number two.", "s_monster": "Number three. Monster truck!", "s_bus": "Number four. The bus.",
- "r_mini": "Only four!", "r_taxi": "Six.", "r_monster": "Nine! So close!", "r_bus": "All ten!",
+ "r_mini": "Only four!", "r_taxi": "Six walls!", "r_monster": "Nine! So close!", "r_bus": "All ten!",
  "cta": "Did you pick it? Comment your number."}

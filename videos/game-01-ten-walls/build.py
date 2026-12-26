@@ -60,7 +60,8 @@ def say(key, t, speed=1.15):
     global kokoro, free_at
     recorded = f"{SRC}/voice/{key}.mp3"
     if os.path.exists(recorded):
-        raw = run("ffmpeg", "-v", "error", "-i", recorded, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-")
+        tempo = ["-filter:a", "atempo=1.25"] if key.startswith("t_") else []  # the wall names come fast
+        raw = run("ffmpeg", "-v", "error", "-i", recorded, *tempo, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-")
         s, sr = np.frombuffer(raw, np.float32).astype(np.float64), SR
     else:
         kokoro = kokoro or Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
