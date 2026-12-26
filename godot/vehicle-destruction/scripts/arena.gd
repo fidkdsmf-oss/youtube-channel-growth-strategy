@@ -150,7 +150,8 @@ func _lines() -> void:
 		for j in 4:
 			if (i + j) % 2 == 0:
 				Util.textured_box(self, Vector3(0.6, 0.012, 0.6), Vector3(-4.5 + i * 0.6, 0.016, finish_z + j * 0.6), white)
-	_gantry(finish_z + 1.0, "FINISH")
+	if marks.is_empty():  # in a course video the overhead sign would sit behind the result
+		_gantry(finish_z + 1.0, "FINISH")
 	_gantry(START_Z - 7.0, "START")
 
 func _gantry(z: float, text: String) -> void:
