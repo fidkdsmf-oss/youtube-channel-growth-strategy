@@ -1,0 +1,5 @@
+{"hook": "Which one breaks all ten walls?",
+ "p_mini": "Mini.", "p_taxi": "Taxi.", "p_super": "Super car.", "p_monster": "Monster.", "p_bus": "Bus.",
+ "s_mini": "Number one. Go!", "s_taxi": "Taxi's turn.", "s_super": "Now the super car.", "s_monster": "Monster truck!", "s_bus": "Last one. The bus.",
+ "r_mini": "Only four!", "r_taxi": "Six.", "r_super": "Seven!", "r_monster": "Nine! So close!", "r_bus": "All ten!",
+ "cta": "Did you pick it? Comment your number."}

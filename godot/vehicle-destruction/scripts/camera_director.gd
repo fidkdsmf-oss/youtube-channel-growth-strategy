@@ -16,6 +16,7 @@ var shot := 0
 var mode := "idle"
 var _shake := 0.0
 var _orbit := 0.0
+var _snap := false
 
 func _ready() -> void:
 	fov = 62.0
@@ -39,6 +40,10 @@ func follow(v: Vehicle) -> void:
 func chase() -> void:
 	mode = "chase"
 
+## jump straight to the current shot instead of gliding there (for hard cuts)
+func snap() -> void:
+	_snap = true
+
 func next_shot() -> void:
 	shot = (shot + 1) % SHOTS.size()
 
@@ -50,7 +55,7 @@ func ending() -> void:
 	_orbit = 0.0
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(target):
+	if mode == "manual" or not is_instance_valid(target):
 		return
 	var real := delta / maxf(Engine.time_scale, 0.05)
 	var p := target.global_position
@@ -70,7 +75,8 @@ func _process(delta: float) -> void:
 			var s: Dictionary = SHOTS[shot]
 			want = p + s.offset * size
 			look = p + Vector3(0, target.size.y * 0.6, s.ahead)
-	var k := 1.0 - exp(-real * 7.0)
+	var k := 1.0 if _snap else 1.0 - exp(-real * 7.0)
+	_snap = false
 	var pos := global_position.lerp(want, k)
 	# keep up with fast vehicles along the track axis
 	if mode == "chase":

@@ -1,6 +1,7 @@
 extends Node3D
 ## Game flow: menu -> run(s) -> result. Command line (after "--"):
-##   --autorun=random|all|mini|taxi|monster|bus  --seed=N      play without input, then quit
+##   --autorun=random|all|mini|taxi|super|monster|bus  --seed=N      play without input, then quit
+##   --autorun=short [--part=..]   film a ready-made Short (see short_director.gd)
 
 const SLOWMO_WALLS := [0, 3, 6, 9]
 
@@ -18,6 +19,8 @@ var _slow := 0.0
 var _wait := -1.0
 var _record_pid := -1
 var _record_file := ""
+var _part := ""
+var _done: Array = []
 
 func _ready() -> void:
 	randomize()
@@ -27,6 +30,10 @@ func _ready() -> void:
 			autorun = a.get_slice("=", 1)
 		elif a.begins_with("--seed="):
 			seed_value = int(a.get_slice("=", 1))
+		elif a.begins_with("--part="):
+			_part = a.get_slice("=", 1)
+		elif a.begins_with("--done="):
+			_done = Array(a.get_slice("=", 1).split_floats(",", false)).map(func(n): return int(n))
 	arena = Arena.new()
 	add_child(arena)
 	camera = CameraDirector.new()
@@ -39,8 +46,22 @@ func _ready() -> void:
 	menu.chosen.connect(_on_menu)
 	add_child(menu)
 	_show_menu()
-	if autorun != "":
+	if autorun == "short":
+		_film_short()
+	elif autorun != "":
 		_begin(autorun)
+
+func _film_short() -> void:
+	_clear_run()
+	menu.visible = false
+	var director := ShortDirector.new()
+	director.camera = camera
+	director.hud = hud
+	director.sfx = sfx
+	director.seed_value = seed_value
+	director.part = _part
+	director.done = _done
+	add_child(director)
 
 func _show_menu() -> void:
 	_clear_run()

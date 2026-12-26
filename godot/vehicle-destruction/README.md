@@ -33,6 +33,9 @@ Model licenses and the required credit lines are in [CREDITS.md](CREDITS.md).
 ```
 `--autorun=random|all|mini|taxi|super|monster|bus`. Один и тот же `--seed` задаёт ту же машину и те же условия.
 
+`--autorun=short --seed=5` снимает готовый Short (крючок, выбор машины, пять заездов, таблица). Как из него собрано
+видео с голосом и звуками: `videos/game-01-ten-walls/`.
+
 ## Как решается исход
 Кирпичи — настоящие физические тела и разлетаются от удара. Победу или поражение решают **правила игры**:
 у машины есть прочность (`scripts/vehicle_catalog.gd`), каждая стена отнимает здоровье по своей твёрдости
