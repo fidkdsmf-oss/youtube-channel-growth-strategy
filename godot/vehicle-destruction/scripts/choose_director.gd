@@ -1,67 +1,129 @@
 class_name ChooseDirector
 extends ShortDirector
-## "Choose one": four cars lined up, then cars 1 to 4 hit the walls, filmed from above and behind.
+## "Choose one": the cars sit in cells at the top while the camera flies over the trials,
+## then cars 1 to 4 hit the walls, filmed from above and behind.
 ##   godot --write-movie out.avi --fixed-fps 30 -- --autorun=choose [--seed=N]
-## --part=lineup|mini|taxi|monster|bus films one piece only.
+## --part=lineup|mini|taxi|monster|bus films one piece only (--done=4,6 fills the earlier cells).
 
-# two rows of two, read like text from the camera: 1 2 on the far row, 3 4 on the near row (+x is screen left)
-const PLACES := [Vector3(2.3, 0.15, 16.0), Vector3(-2.3, 0.15, 16.0), Vector3(2.3, 0.15, 5.0), Vector3(-2.3, 0.15, 5.0)]
+const TIER_COLORS := [Color("e0a35a"), Color("ff6a45"), Color("d8cfb0"), Color("e8edf2"), Color("7fc8ff")]
+
+var cells: ChoiceCells
+var _caption: Label
 
 func _init() -> void:
 	cars = ["mini", "taxi", "monster", "bus"]
+
+func _ready() -> void:
+	super()
+	cells = ChoiceCells.new()
+	cells.position.y = 285
+	hud.add_child(cells)
+	cells.setup(cars)
+	_title.position.y = 85
+	_caption = hud._label(1420, 150, Color.WHITE)
 
 func _film() -> void:
 	hud.clear()
 	camera.rear = true
 	if part in ["", "lineup"]:
-		await _lineup()
+		await _trials()
 	for i in cars.size():
 		if part in ["", cars[i]]:
 			await _attempt(i)
 	_event("end")
 	get_tree().quit()
 
-func _lineup() -> void:
+## The hook: the four choices pop in and the camera flies over everything they will have to get through.
+func _trials() -> void:
 	_clear_text()
 	_spawn(cars[0], 0.0)
-	var numbers: Array[Label3D] = []
-	for i in cars.size():
-		var car := run.vehicle
-		if i > 0:
-			car = Vehicle.new()
-			car.setup(cars[i])
-			run.add_child(car)
-		car.position = PLACES[i]
-		var number := Label3D.new()
-		number.text = str(i + 1)
-		number.font_size = 190
-		number.outline_size = 60
-		number.pixel_size = 0.01
-		number.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		number.no_depth_test = true
-		number.render_priority = 10
-		number.outline_render_priority = 9
-		number.modulate = Color("ffd21f")
-		number.position = PLACES[i] + Vector3(0, car.size.y + 1.3, 0)
-		run.add_child(number)
-		numbers.append(number)
+	run.vehicle.visible = false
 	camera.mode = "manual"
+	cells.hide_all()
 	_title.add_theme_font_size_override("font_size", 130)
 	_title.text = "CHOOSE ONE"
 	_event("lineup")
 	var from := _time
-	var shown := -1
-	while _time < from + 4.2:
+	var popped := 0
+	var tier := -1
+	while _time < from + 5.4:
 		var k := _time - from
-		var now := int((k - 0.7) / 0.75) if k >= 0.7 else -1
-		if now != shown and now < cars.size():
-			shown = now
+		if popped < cars.size() and k >= 0.15 + popped * 0.28:
+			cells.pop(popped)
+			popped += 1
 			_event("pick")
-			_sub.position.y = 330
-			_sub.text = "%d  %s" % [now + 1, VehicleCatalog.DATA[cars[now]].name]
-		for i in numbers.size():
-			numbers[i].scale = Vector3.ONE * (1.5 if i == shown and k < 3.7 else 1.0)
-		camera.global_position = Vector3(0, 13.5, -7.5).lerp(Vector3(0, 12.0, -5.5), k / 4.2)
-		camera.look_at(Vector3(0, 0.0, 9.0))
+		var z := 8.0 + k * 3.0
+		if k > 1.3:
+			z = lerpf(11.9, 156.0, smoothstep(0.0, 1.0, (k - 1.3) / 4.1))
+		camera.global_position = Vector3(0, 8.5, z)
+		camera.look_at(Vector3(0, 0.6, z + 18.0))
+		var ahead := clampi(ceili((z + 13.0 - Arena.FIRST_WALL_Z) / Arena.WALL_SPACING), 0, Arena.WALL_COUNT - 1)
+		var now: int = Challenge.LAYOUT[ahead]
+		if k < 1.3:
+			_caption.text = "10 WALLS"
+		elif now != tier:
+			tier = now
+			_caption.text = BrickWall.TIERS[tier].name
+			_caption.add_theme_color_override("font_color", TIER_COLORS[tier])
+			hud.pop(_caption)
+			_event("tier %d" % tier)
 		await get_tree().process_frame
+	_caption.text = ""
 	_title.add_theme_font_size_override("font_size", 76)
+
+func _attempt(i: int) -> void:
+	var id: String = cars[i]
+	_clear_text()
+	_caption.text = ""
+	_spawn(id, 9.0)
+	_result = {}
+	camera.follow(run.vehicle)
+	camera.chase()
+	camera.snap()
+	_title.text = QUESTION
+	cells.set_active(i)
+	for j in done.size():
+		cells.set_result(j, done[j])
+	hud.running(0, 100.0)
+	hud.counter.position.y = 552
+	hud.bar_back.position.y = 640
+	hud.bar.position.y = 646
+	run.wall_hit.connect(_on_wall)
+	run.finished.connect(func(r): _result = r)
+	_go(run.vehicle.info.top_speed * 0.7)
+	_event("start_" + id)
+	while _result.is_empty():
+		await get_tree().process_frame
+	await _finale(i)
+
+func _finale(i: int) -> void:
+	var won: bool = _result.success
+	done.append(_result.walls)
+	_event(("win " if won else "wreck ") + str(_result.walls))
+	camera.shake(1.0)
+	camera.ending()
+	Engine.time_scale = 0.3
+	hud.clear()
+	cells.set_result(i, _result.walls)
+	hud.big.position.y = 560
+	hud.big.text = "%d/10" % _result.walls
+	hud.big.add_theme_color_override("font_color", Color("3cff6a") if won else Color("ff453a"))
+	hud.pop(hud.big)
+	_sub.position.y = 880
+	_sub.text = "ALL WALLS!" if won else _result.reason + "!"
+	sfx.play("win" if won else "fail")
+	await _wait(0.8)
+	Engine.time_scale = 1.0
+	if i < cars.size() - 1:
+		await _wait(0.75)
+		return
+	hud.confetti.emitting = true
+	await _wait(1.5)
+	_clear_text()
+	hud._place_banner(590, 340)
+	hud.banner_text.add_theme_font_size_override("font_size", 64)
+	hud.banner_text.text = "DID YOU PICK IT?\n\nCOMMENT YOUR NUMBER"
+	hud.banner.scale = Vector2.ONE
+	hud.banner.visible = true
+	_event("endcard")
+	await _wait(2.6)

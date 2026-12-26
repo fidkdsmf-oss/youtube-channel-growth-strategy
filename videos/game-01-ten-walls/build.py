@@ -51,17 +51,25 @@ def put(buf, a, t, gain=1.0, length=None, fade=0.25, speed=1.0):
         buf[i:j] += a[: j - i] * gain
 
 # ---- narration (Kokoro TTS, AI voice)
-kokoro = Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
 lines = json.load(open(f"{HERE}/lines.json"))
+kokoro = None
 
 def say(key, t, speed=1.15):
-    s, sr = kokoro.create(lines[key], voice="am_puck", speed=speed, lang="en-us")
+    """Narration line: PARTS_DIR/voice/<key>.mp3 if it exists, otherwise the local Kokoro TTS."""
+    global kokoro
+    recorded = f"{SRC}/voice/{key}.mp3"
+    if os.path.exists(recorded):
+        raw = run("ffmpeg", "-v", "error", "-i", recorded, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-")
+        s, sr = np.frombuffer(raw, np.float32).astype(np.float64), SR
+    else:
+        kokoro = kokoro or Kokoro(f"{KOKORO}/kokoro-v1.0.onnx", f"{KOKORO}/voices-v1.0.bin")
+        s, sr = kokoro.create(lines[key], voice="am_puck", speed=speed, lang="en-us")
     idx = np.where(np.abs(s) > 0.01)[0]
     s = s[max(0, idx[0] - 200): idx[-1] + 900]
     s = np.interp(np.arange(0, len(s), sr / SR), np.arange(len(s)), s)
     s = s / np.abs(s).max()
     put(voice, s, t, 1.0, fade=0.03)
-    print(f"  {t:6.2f}  {lines[key]}  ({len(s) / SR:.2f}s)")
+    print(f"  {t:6.2f}  {lines[key]}  ({len(s) / SR:.2f}s{', recorded' if os.path.exists(recorded) else ''})")
 
 rng = np.random.default_rng(4)
 picks = iter(PARTS[1:])
@@ -80,7 +88,11 @@ for t, name, arg, part in events:
     elif name == "pick":
         car = next(picks)
         put(sfx, S["whoosh"], max(0.0, t - 0.08), 0.35, 0.6)
-        say("p_" + car, t + 0.04, 1.3)
+        if "p_" + car in lines:
+            say("p_" + car, t + 0.04, 1.3)
+    elif name == "tier":
+        put(sfx, S["whoosh"], max(0.0, t - 0.1), 0.45, 0.6)
+        say("t_" + arg, t, 1.25)
     elif name.startswith("start_"):
         starts[part] = t
         put(sfx, S["whoosh"], max(0.0, t - 0.1), 0.4, 0.7)

@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 	if rear and mode != "intro":
 		if mode == "ending":
 			want = p + Vector3(sin(_orbit) * 2.5, 6.8, -8.5) * size
-			look = p + Vector3(0, 1.0, 1.0)
+			look = p + Vector3(0, 1.0, 4.0)
 		else:
 			want = p + Vector3(0, 7.5, -10.0) * size
 			look = p + Vector3(0, 0.5, 7.0)
