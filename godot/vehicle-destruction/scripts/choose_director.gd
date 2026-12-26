@@ -5,6 +5,8 @@ extends ShortDirector
 ##   godot --write-movie out.avi --fixed-fps 30 -- --autorun=choose [--seed=N]
 ## --part=lineup|mini|taxi|monster|bus films one piece only (--done=4,6 fills the earlier cells).
 
+const ANGLES := [0, 1, 0, 2]  # behind, left, behind, right
+
 const TIER_COLORS := [Color("e0a35a"), Color("ff6a45"), Color("d8cfb0"), Color("e8edf2"), Color("7fc8ff")]
 
 var cells: ChoiceCells
@@ -78,6 +80,7 @@ func _attempt(i: int) -> void:
 	_spawn(id, 9.0)
 	_result = {}
 	camera.follow(run.vehicle)
+	camera.angle = 0
 	camera.chase()
 	camera.snap()
 	_title.text = QUESTION
@@ -95,6 +98,13 @@ func _attempt(i: int) -> void:
 	while _result.is_empty():
 		await get_tree().process_frame
 	await _finale(i)
+
+## every second wall is a hard cut to the next camera angle
+func _on_wall(w: BrickWall, health: float) -> void:
+	super(w, health)
+	if run.walls_broken % 2 == 0:
+		camera.angle = ANGLES[(run.walls_broken / 2) % ANGLES.size()]
+		camera.snap()
 
 func _finale(i: int) -> void:
 	var won: bool = _result.success

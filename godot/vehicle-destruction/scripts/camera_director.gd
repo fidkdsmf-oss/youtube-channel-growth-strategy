@@ -17,7 +17,8 @@ var mode := "idle"
 var _shake := 0.0
 var _orbit := 0.0
 var _snap := false
-var rear := false  # always above and behind the vehicle
+var rear := false  # "choose one" angles: above-behind, then from the left and from the right
+var angle := 0
 
 func _ready() -> void:
 	fov = 62.0
@@ -80,9 +81,14 @@ func _process(delta: float) -> void:
 		if mode == "ending":
 			want = p + Vector3(sin(_orbit) * 2.5, 6.8, -8.5) * size
 			look = p + Vector3(0, 1.0, 4.0)
-		else:
+		elif angle == 0:
 			want = p + Vector3(0, 7.5, -10.0) * size
 			look = p + Vector3(0, 0.5, 7.0)
+		else:
+			var side := 1.0 if angle == 1 else -1.0  # +x is the left side of the car
+			want = p + Vector3(8.2 * side, 4.4, -3.4) * size
+			want.x = clampf(want.x, -8.5, 8.5)  # big vehicles: stay at the guardrail, not in the forest
+			look = p + Vector3(0, 1.9, 2.2)
 	var k := 1.0 if _snap else 1.0 - exp(-real * 7.0)
 	_snap = false
 	var pos := global_position.lerp(want, k)
