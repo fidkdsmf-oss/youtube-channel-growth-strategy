@@ -62,6 +62,7 @@ func _ready() -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.outline_size = 40
 	label.position = Vector3(-5.9, 3.6, 0)
+	label.visibility_range_end = 45.0
 	add_child(label)
 
 func activate() -> void:

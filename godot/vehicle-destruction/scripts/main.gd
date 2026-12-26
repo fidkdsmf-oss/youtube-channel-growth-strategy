@@ -1,0 +1,190 @@
+extends Node3D
+## Game flow: menu -> run(s) -> result. Command line (after "--"):
+##   --autorun=random|all|mini|taxi|monster|bus  --seed=N      play without input, then quit
+
+const SLOWMO_WALLS := [0, 3, 6, 9]
+
+var arena: Arena
+var camera: CameraDirector
+var hud: Hud
+var menu: MainMenu
+var sfx: Sfx
+var run: Run
+var queue: Array = []
+var results: Array = []
+var autorun := ""
+var seed_value := 0
+var _slow := 0.0
+var _wait := -1.0
+var _record_pid := -1
+var _record_file := ""
+
+func _ready() -> void:
+	randomize()
+	seed_value = randi() % 100000
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--autorun="):
+			autorun = a.get_slice("=", 1)
+		elif a.begins_with("--seed="):
+			seed_value = int(a.get_slice("=", 1))
+	arena = Arena.new()
+	add_child(arena)
+	camera = CameraDirector.new()
+	add_child(camera)
+	sfx = Sfx.new()
+	add_child(sfx)
+	hud = Hud.new()
+	add_child(hud)
+	menu = MainMenu.new()
+	menu.chosen.connect(_on_menu)
+	add_child(menu)
+	_show_menu()
+	if autorun != "":
+		_begin(autorun)
+
+func _show_menu() -> void:
+	_clear_run()
+	queue.clear()
+	hud.clear()
+	menu.visible = true
+	_preview()
+
+func _preview() -> void:
+	run = Run.new()
+	run.setup(Challenge.make(menu.vehicle_id(), 1, "normal"))
+	run.countdown = 1e9
+	add_child(run)
+	camera.follow(run.vehicle)
+	camera.ending()
+
+func _clear_run() -> void:
+	Engine.time_scale = 1.0
+	_slow = 0.0
+	_wait = -1.0
+	sfx.engine_sound(false)
+	if run:
+		remove_child(run)
+		run.queue_free()
+		run = null
+
+func _on_menu(action: String) -> void:
+	match action:
+		"play":
+			_begin(menu.vehicle_id())
+		"random":
+			seed_value = randi() % 100000
+			_begin("random")
+		"all":
+			seed_value = randi() % 100000
+			_begin("all")
+		"record":
+			_record()
+		"reset":
+			_show_menu()
+			menu.status.text = "Arena reset."
+
+func _record() -> void:
+	if _record_pid > 0 and OS.is_process_running(_record_pid):
+		menu.status.text = "Already recording, please wait."
+		return
+	var job := Recorder.record("random", randi() % 100000)
+	_record_pid = job.pid
+	_record_file = job.file
+	menu.status.text = "Recording a random challenge in a new window..." if _record_pid > 0 else "Could not start the recorder."
+
+## what = "random", "all" or a vehicle id
+func _begin(what: String) -> void:
+	_clear_run()
+	menu.visible = false
+	results.clear()
+	queue.clear()
+	if what == "all":
+		for id in VehicleCatalog.ORDER:
+			queue.append(Challenge.make(id, seed_value, "normal"))
+	elif what == "random":
+		queue.append(Challenge.make("", seed_value))
+	else:
+		queue.append(Challenge.make(what, seed_value, "normal"))
+	_next_run()
+
+func _next_run() -> void:
+	_clear_run()
+	run = Run.new()
+	run.setup(queue.pop_front())
+	add_child(run)
+	hud.intro(run.challenge)
+	camera.follow(run.vehicle)
+	run.countdown_step.connect(func(t):
+		hud.countdown(t)
+		sfx.play("go" if t == "GO!" else "beep"))
+	run.started.connect(func():
+		camera.chase()
+		hud.running(0, 100.0))
+	run.wall_hit.connect(_on_wall)
+	run.finished.connect(_on_finished)
+
+func _on_wall(w: BrickWall, health: float) -> void:
+	hud.running(run.walls_broken, health)
+	hud.pop(hud.counter)
+	sfx.play("crash", 0.0, randf_range(0.85, 1.15))
+	camera.shake(0.7)
+	if w.index in SLOWMO_WALLS:
+		_slowmo(0.3, 1.1)
+	if w.index % 2 == 1:
+		camera.next_shot()
+
+func _slowmo(scale: float, seconds: float) -> void:
+	Engine.time_scale = scale
+	_slow = seconds
+	hud.slow.text = "SLOW-MO"
+
+func _on_finished(r: Dictionary) -> void:
+	results.append(r)
+	ResultsLog.add(r)
+	print("RESULT ", JSON.stringify(r))
+	hud.running(r.walls, run.vehicle.health)
+	sfx.engine_sound(false)
+	sfx.play("win" if r.success else "fail")
+	if not r.success:
+		sfx.play("crash", 2.0, 0.7)
+	camera.shake(1.0)
+	_slowmo(0.25, 1.6)
+	camera.ending()
+	hud.result(r)
+	_wait = 5.0
+
+func _process(delta: float) -> void:
+	var real := delta / maxf(Engine.time_scale, 0.05)
+	if _record_pid > 0 and not OS.is_process_running(_record_pid):
+		_record_pid = -1
+		menu.status.text = "Saved:\n" + _record_file if FileAccess.file_exists(_record_file) else "Recording failed."
+	if _slow > 0.0:
+		_slow -= real
+		if _slow <= 0.0:
+			Engine.time_scale = 1.0
+			hud.slow.text = ""
+	if run and run.state != "countdown":
+		if run.state == "running":
+			sfx.engine_sound(true, run.vehicle.speed())
+	if hud.big.text == "GO!" and run and run.elapsed > 0.6:
+		hud.big.text = ""
+	if _wait > 0.0:
+		_wait -= real
+		if _wait <= 0.0:
+			_after_result()
+
+func _after_result() -> void:
+	if not queue.is_empty():
+		_next_run()
+	elif results.size() > 1 and not hud.title.text == "CHAMPION":
+		hud.leaderboard(results)
+		sfx.play("win")
+		_wait = 5.0
+	elif autorun != "":
+		get_tree().quit()
+	else:
+		_show_menu()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_show_menu()
