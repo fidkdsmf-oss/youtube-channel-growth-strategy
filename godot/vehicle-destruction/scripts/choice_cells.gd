@@ -72,10 +72,13 @@ func set_active(active: int) -> void:
 		_styles[i].border_color = YELLOW if on else Color(1, 1, 1, 0.55)
 		_styles[i].set_border_width_all(12 if on else 5)
 
-func set_result(i: int, walls: int) -> void:
-	var color := Color("3cff6a") if walls >= Arena.WALL_COUNT else Color("ff453a")
+func set_note(i: int, note: String) -> void:
+	_names[i].text = note
+
+func set_result(i: int, walls: int, total := Arena.WALL_COUNT) -> void:
+	var color := Color("3cff6a") if walls >= total else Color("ff453a")
 	_names[i].text = ""
-	_results[i].text = "%d/%d" % [walls, Arena.WALL_COUNT]
+	_results[i].text = "%d/%d" % [walls, total]
 	_results[i].add_theme_color_override("font_color", color)
 	_styles[i].border_color = color
 	_styles[i].set_border_width_all(10)

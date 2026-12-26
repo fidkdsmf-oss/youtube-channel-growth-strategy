@@ -1,0 +1,13 @@
+{
+  "mode": "gauntlet",
+  "question": "WHICH ONE\nMAKES IT?",
+  "cars": ["mini", "taxi", "monster", "bus"],
+  "trials": [
+    "glass",
+    { "type": "wall", "tier": 2 },
+    "barrels",
+    { "type": "bridge", "length": 16, "capacity": 2000 },
+    "hammer",
+    { "type": "lava", "width": 26 }
+  ]
+}

@@ -6,6 +6,8 @@ Research, strategy and production pipeline for a faceless educational YouTube ch
 
 | Path | What it is |
 |---|---|
+| `godot/vehicle-destruction/` | Wreck Trials: the game that films "choose your car" Shorts by itself (see its README) |
+| `strategy/30_DAY_PLAN.md` | 30-day publishing plan for those Shorts; `strategy/plan.json` drives the game |
 | `report/index.html` | Launch plan: market research, ranked niches, 30 ranked video ideas, channel identity, 5 production plans |
 | `tools/` | Shared pipeline: `tts.py` (narration), `gfx.py` (drawing library), `render.py` (frames → video), `mix.py` (original music, SFX, ducking) |
 | `brand/fonts/` | Overpass font (SIL Open Font License) |

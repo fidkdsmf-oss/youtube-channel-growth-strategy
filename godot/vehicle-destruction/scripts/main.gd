@@ -2,6 +2,8 @@ extends Node3D
 ## Game flow: menu -> run(s) -> result. Command line (after "--"):
 ##   --autorun=random|all|mini|taxi|super|monster|bus  --seed=N      play without input, then quit
 ##   --autorun=short|choose [--part=..]   film a ready-made video (see short_director.gd, choose_director.gd)
+##   --autorun=course --mode=walls|gauntlet|lava|bridge|boom [--cars=a,b,c,d] [--scenario=file.json]
+##   --autorun=make [--mode=..|mix] [--count=N] [--plan=file.json --day=N]   finished MP4s (see maker.gd)
 
 const SLOWMO_WALLS := [0, 3, 6, 9]
 
@@ -21,11 +23,15 @@ var _record_pid := -1
 var _record_file := ""
 var _part := ""
 var _done: Array = []
+var film: CourseDirector
+var options := {}  # every --name=value of the command line
 
 func _ready() -> void:
 	randomize()
 	seed_value = randi() % 100000
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and "=" in a:
+			options[a.substr(2, a.find("=") - 2)] = a.substr(a.find("=") + 1)
 		if a.begins_with("--autorun="):
 			autorun = a.get_slice("=", 1)
 		elif a.begins_with("--seed="):
@@ -48,6 +54,14 @@ func _ready() -> void:
 	_show_menu()
 	if autorun == "short" or autorun == "choose":
 		_film_short()
+	elif autorun == "course":
+		film_course(course_from_options(), _part, _done, options.get("meta", ""))
+	elif autorun == "make":
+		_clear_run()
+		menu.visible = false
+		var maker := Maker.new()
+		maker.main = self
+		add_child(maker)
 	elif autorun != "":
 		_begin(autorun)
 
@@ -63,7 +77,51 @@ func _film_short() -> void:
 	director.done = _done
 	add_child(director)
 
+func course_from_options() -> Dictionary:
+	if options.has("scenario"):
+		return Course.from_file(options.scenario, seed_value)
+	var cars: Array = Array(String(options.get("cars", "")).split(",", false))
+	var course := Course.make(options.get("mode", "gauntlet"), seed_value, cars)
+	if options.has("question"):  # the headline on screen; "|" starts a new line
+		course.question = String(options.question).replace("|", "\n")
+	if options.has("title"):
+		course.title = options.title
+	return course
+
+## Plays a course video live (and records it, when the engine runs with --write-movie).
+func film_course(course: Dictionary, part := "", done: Array = [], meta := "", quit_at_end := true) -> CourseDirector:
+	stop_film()
+	_clear_run()
+	menu.visible = false
+	hud.clear()
+	film = CourseDirector.new()
+	film.course = course
+	film.arena = arena
+	film.camera = camera
+	film.sfx = sfx
+	film.hud = Hud.new()
+	film.add_child(film.hud)
+	film.seed_value = course.seed
+	film.part = part
+	film.done = done.duplicate()
+	film.meta_path = meta
+	film.quit_at_end = quit_at_end
+	add_child(film)
+	return film
+
+func stop_film() -> void:
+	if not film:
+		return
+	film.free()  # at once: a director that is only queued would run one more step outside the tree
+	film = null
+	Engine.time_scale = 1.0
+	sfx.stop_all()
+	camera.rear = false
+	camera.clear_view = false
+	arena.configure()
+
 func _show_menu() -> void:
+	stop_film()
 	_clear_run()
 	queue.clear()
 	hud.clear()
@@ -90,6 +148,13 @@ func _clear_run() -> void:
 
 func _on_menu(action: String) -> void:
 	match action:
+		"watch":
+			var d := film_course(Course.make(menu.mode_id(), menu.scenario_seed(), menu.cars()), "", [], "", false)
+			d.filmed.connect(func(_r):
+				if film == d:
+					_show_menu.call_deferred())
+		"surprise":
+			menu.surprise()
 		"play":
 			_begin(menu.vehicle_id())
 		"random":
@@ -108,10 +173,10 @@ func _record() -> void:
 	if _record_pid > 0 and OS.is_process_running(_record_pid):
 		menu.status.text = "Already recording, please wait."
 		return
-	var job := Recorder.record("random", randi() % 100000)
+	var job := Recorder.record(menu.mode_id(), menu.cars(), menu.scenario_seed())
 	_record_pid = job.pid
-	_record_file = job.file
-	menu.status.text = "Recording a random challenge in a new window..." if _record_pid > 0 else "Could not start the recorder."
+	_record_file = job.status
+	menu.status.text = "Making a video, this takes a while..." if _record_pid > 0 else "Could not start the recorder."
 
 ## what = "random", "all" or a vehicle id
 func _begin(what: String) -> void:
@@ -176,9 +241,13 @@ func _on_finished(r: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	var real := delta / maxf(Engine.time_scale, 0.05)
-	if _record_pid > 0 and not OS.is_process_running(_record_pid):
-		_record_pid = -1
-		menu.status.text = "Saved:\n" + _record_file if FileAccess.file_exists(_record_file) else "Recording failed."
+	if _record_pid > 0:
+		var news := FileAccess.get_file_as_string(_record_file).strip_edges()
+		if not OS.is_process_running(_record_pid):
+			_record_pid = -1
+			menu.status.text = news if news.begins_with("SAVED") else "Recording failed."
+		elif news != "":
+			menu.status.text = news
 	if _slow > 0.0:
 		_slow -= real
 		if _slow <= 0.0:

@@ -212,3 +212,68 @@ static func crack_texture() -> Texture2D:
 		img.generate_mipmaps()
 		_cache["crack"] = ImageTexture.create_from_image(img)
 	return _cache["crack"]
+
+## Fireball, black smoke, sparks and a flash of light.
+static func explosion(parent: Node, pos: Vector3, scale := 1.0) -> void:
+	var fire_ball := _emitter(parent, pos, _quad(2.4 * scale, true), 34, 0.75)
+	fire_ball.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	fire_ball.emission_sphere_radius = 0.7 * scale
+	fire_ball.direction = Vector3.UP
+	fire_ball.spread = 180.0
+	fire_ball.initial_velocity_min = 3.0
+	fire_ball.initial_velocity_max = 11.0 * scale
+	fire_ball.damping_min = 9.0
+	fire_ball.damping_max = 15.0
+	fire_ball.angle_max = 360.0
+	fire_ball.scale_amount_min = 0.7
+	fire_ball.scale_amount_max = 1.6
+	fire_ball.color_ramp = _fade(Color(1.0, 0.72, 0.25, 0.95), Color(0.7, 0.08, 0.0, 0.0))
+	_burst(fire_ball)
+	var soot := _emitter(parent, pos + Vector3(0, 0.6, 0), _quad(2.6 * scale, false), 30, 2.2)
+	soot.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	soot.emission_sphere_radius = 1.0 * scale
+	soot.direction = Vector3.UP
+	soot.spread = 80.0
+	soot.initial_velocity_min = 1.0
+	soot.initial_velocity_max = 6.0
+	soot.damping_min = 2.0
+	soot.damping_max = 4.0
+	soot.gravity = Vector3(0, 1.2, 0)
+	soot.angle_max = 360.0
+	soot.scale_amount_min = 0.6
+	soot.scale_amount_max = 1.5
+	soot.color_ramp = _fade(Color(0.06, 0.05, 0.05, 0.75), Color(0.2, 0.2, 0.2, 0.0))
+	_burst(soot)
+	sparks(parent, pos, Vector3(0, 4, 3), 90)
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.6, 0.2)
+	light.light_energy = 9.0 * scale
+	light.omni_range = 18.0
+	light.position = pos + Vector3(0, 1.0, 0)
+	parent.add_child(light)
+	var tween := light.create_tween()
+	tween.tween_property(light, "light_energy", 0.0, 0.6)
+	tween.tween_callback(light.queue_free)
+
+## Glowing flecks that rise from lava.
+static func embers(parent: Node, pos: Vector3, extents: Vector3) -> void:
+	var dot := SphereMesh.new()
+	dot.radius = 0.045
+	dot.height = 0.09
+	dot.radial_segments = 4
+	dot.rings = 2
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(3.0, 1.2, 0.2)
+	dot.material = m
+	var p := _emitter(parent, pos, dot, 90, 3.0)
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = extents
+	p.direction = Vector3.UP
+	p.spread = 25.0
+	p.initial_velocity_min = 0.8
+	p.initial_velocity_max = 3.0
+	p.gravity = Vector3(0, 0.4, 0)
+	p.scale_amount_min = 0.4
+	p.scale_amount_max = 1.5
+	p.preprocess = 3.0

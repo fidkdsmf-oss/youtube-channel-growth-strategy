@@ -13,7 +13,45 @@ const FINISH_Z := FIRST_WALL_Z + WALL_SPACING * WALL_COUNT + 6.0
 const SKY_TURN := PI
 const SUN_DIRECTION := Vector3(0.34, 0.77, -0.54)
 
+const PIT_HALF := 12.5  # trenches reach this far to each side of the middle of the road
+
+## Courses change these through configure(); the defaults build the classic ten-wall road.
+var gaps: Array[Vector2] = []  # (from z, to z) of trenches cut across the road
+var finish_z := FINISH_Z
+var marks: Array = []  # z of every obstacle (tyre stacks stand beside them)
+
 func _ready() -> void:
+	_build()
+
+## Rebuild the world for another course.
+func configure(new_gaps: Array[Vector2] = [], new_finish := FINISH_Z, new_marks: Array = []) -> void:
+	gaps = new_gaps
+	finish_z = new_finish
+	marks = new_marks
+	for c in get_children():
+		remove_child(c)
+		c.queue_free()
+	_build()
+
+## The stretches of [from, to] that are not over a trench.
+func _solid(from: float, to: float) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	var at := from
+	for g in gaps:
+		if g.x > at:
+			out.append(Vector2(at, minf(g.x, to)))
+		at = maxf(at, g.y)
+	if at < to:
+		out.append(Vector2(at, to))
+	return out
+
+func over_gap(z: float, margin := 0.0) -> bool:
+	for g in gaps:
+		if z > g.x - margin and z < g.y + margin:
+			return true
+	return false
+
+func _build() -> void:
 	_environment()
 	_road()
 	_lines()
@@ -69,13 +107,22 @@ func _road() -> void:
 	pm.friction = 0.8
 	body.physics_material_override = pm
 	add_child(body)
-	Util.collision_box(body, Vector3(400, 2, 700), Vector3(0, -1, 150))
-	Util.textured_box(self, Vector3(500, 2, 800), Vector3(0, -1.04, 150),
-		Util.textured("ground", 0.22, Color(0.72, 0.8, 0.55), Vector3.ZERO, true))
-	Util.textured_box(self, Vector3(TRACK_WIDTH + 5.0, 0.04, FINISH_Z + 110), Vector3(0, -0.012, FINISH_Z / 2.0 + 20),
-		Util.textured("shoulder", 0.35, Color(0.55, 0.52, 0.48), Vector3.ZERO, true))
-	Util.textured_box(self, Vector3(TRACK_WIDTH, 0.04, FINISH_Z + 110), Vector3(0, -0.006, FINISH_Z / 2.0 + 20),
-		Util.textured("road", 0.28, Color(2.1, 2.1, 2.15), Vector3.ZERO, true))
+	var ground := Util.textured("ground", 0.22, Color(0.72, 0.8, 0.55), Vector3.ZERO, true)
+	var shoulder := Util.textured("shoulder", 0.35, Color(0.55, 0.52, 0.48), Vector3.ZERO, true)
+	var road := Util.textured("road", 0.28, Color(2.1, 2.1, 2.15), Vector3.ZERO, true)
+	for g in _solid(-250.0, 550.0):
+		var mid := (g.x + g.y) / 2.0
+		Util.collision_box(body, Vector3(PIT_HALF * 2.0, 2, g.y - g.x), Vector3(0, -1, mid))
+		Util.textured_box(self, Vector3(PIT_HALF * 2.0, 2, g.y - g.x), Vector3(0, -1.04, mid), ground)
+	for side in [-1.0, 1.0]:
+		var wide := 250.0 - PIT_HALF
+		var x: float = side * (PIT_HALF + wide / 2.0)
+		Util.collision_box(body, Vector3(wide, 2, 800), Vector3(x, -1, 150))
+		Util.textured_box(self, Vector3(wide, 2, 800), Vector3(x, -1.04, 150), ground)
+	for g in _solid(-35.0, finish_z + 75.0):
+		var mid := (g.x + g.y) / 2.0
+		Util.textured_box(self, Vector3(TRACK_WIDTH + 5.0, 0.04, g.y - g.x), Vector3(0, -0.012, mid), shoulder)
+		Util.textured_box(self, Vector3(TRACK_WIDTH, 0.04, g.y - g.x), Vector3(0, -0.006, mid), road)
 
 func _paint(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -90,20 +137,20 @@ func _paint(color: Color) -> StandardMaterial3D:
 func _lines() -> void:
 	var white := _paint(Color(1.7, 1.7, 1.65))
 	var yellow := _paint(Color(1.9, 1.3, 0.12))
-	var length := FINISH_Z + 110.0
-	var mid := FINISH_Z / 2.0 + 20.0
-	for x in [-TRACK_WIDTH / 2.0 + 0.35, TRACK_WIDTH / 2.0 - 0.35]:
-		Util.textured_box(self, Vector3(0.14, 0.012, length), Vector3(x, 0.012, mid), white)
+	for g in _solid(-35.0, finish_z + 75.0):
+		for x in [-TRACK_WIDTH / 2.0 + 0.35, TRACK_WIDTH / 2.0 - 0.35]:
+			Util.textured_box(self, Vector3(0.14, 0.012, g.y - g.x), Vector3(x, 0.012, (g.x + g.y) / 2.0), white)
 	var z := -30.0
-	while z < FINISH_Z + 60:
-		Util.textured_box(self, Vector3(0.14, 0.012, 2.6), Vector3(0, 0.012, z), yellow)
+	while z < finish_z + 60:
+		if not over_gap(z, 1.4):
+			Util.textured_box(self, Vector3(0.14, 0.012, 2.6), Vector3(0, 0.012, z), yellow)
 		z += 6.0
 	Util.textured_box(self, Vector3(TRACK_WIDTH - 0.6, 0.012, 0.45), Vector3(0, 0.014, START_Z + 4.6), white)
 	for i in 16:
 		for j in 4:
 			if (i + j) % 2 == 0:
-				Util.textured_box(self, Vector3(0.6, 0.012, 0.6), Vector3(-4.5 + i * 0.6, 0.016, FINISH_Z + j * 0.6), white)
-	_gantry(FINISH_Z + 1.0, "FINISH")
+				Util.textured_box(self, Vector3(0.6, 0.012, 0.6), Vector3(-4.5 + i * 0.6, 0.016, finish_z + j * 0.6), white)
+	_gantry(finish_z + 1.0, "FINISH")
 	_gantry(START_Z - 7.0, "START")
 
 func _gantry(z: float, text: String) -> void:
@@ -147,9 +194,10 @@ func _scatter(mesh: Mesh, transforms: Array, shadows := true) -> void:
 func _roadside() -> void:
 	var rails := []
 	var z := -34.0
-	while z < FINISH_Z + 60:
-		rails.append(Transform3D(Basis(Vector3.UP, PI), Vector3(TRACK_WIDTH / 2.0 + 2.3, 0, z)))
-		rails.append(Transform3D(Basis.IDENTITY, Vector3(-TRACK_WIDTH / 2.0 - 2.3, 0, z)))
+	while z < finish_z + 60:
+		if not over_gap(z, 2.0):
+			rails.append(Transform3D(Basis(Vector3.UP, PI), Vector3(TRACK_WIDTH / 2.0 + 2.3, 0, z)))
+			rails.append(Transform3D(Basis.IDENTITY, Vector3(-TRACK_WIDTH / 2.0 - 2.3, 0, z)))
 		z += 4.0
 	_scatter(_mesh_of("res://assets/props/rail.glb"), rails)
 	var cones := []
@@ -170,8 +218,12 @@ func _tyre_stacks() -> void:
 	var list := []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	for w in WALL_COUNT:
-		var z := FIRST_WALL_Z + w * WALL_SPACING
+	var places := marks
+	if places.is_empty():
+		places = range(WALL_COUNT).map(func(w): return FIRST_WALL_Z + w * WALL_SPACING)
+	for z in places:
+		if over_gap(z, 2.0):
+			continue
 		for side in [-1.0, 1.0]:
 			for k in 2:
 				for h in 3 - k:
@@ -193,13 +245,13 @@ func _forest() -> void:
 		store[k].append(Transform3D(basis, Vector3(x, -0.05, z)))
 	for side in [-1.0, 1.0]:
 		var z := -60.0
-		while z < FINISH_Z + 90:
+		while z < finish_z + 90:
 			place.call(near, side * rng.randf_range(13.0, 20.0), z + rng.randf_range(-2, 2))
 			for i in 3:
 				place.call(far, side * rng.randf_range(21.0, 70.0), z + rng.randf_range(-3, 3))
 			z += 4.2
 	for i in 160:  # tree line closing the end and the start of the road
-		place.call(far, rng.randf_range(-70, 70), FINISH_Z + rng.randf_range(80, 115))
+		place.call(far, rng.randf_range(-70, 70), finish_z + rng.randf_range(80, 115))
 		if i % 2 == 0:
 			place.call(far, rng.randf_range(-70, 70), rng.randf_range(-100, -65))
 	for k in 4:

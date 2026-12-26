@@ -19,6 +19,10 @@ var _orbit := 0.0
 var _snap := false
 var rear := false  # "choose one" angles: above-behind, then from the left and from the right
 var angle := 0
+var station := Vector3.ZERO  # mode "station": the camera stands here and watches the car
+var clear_view := false  # rise over, or hide, debris that gets between the camera and the car
+var _lift := 0.0
+var _hidden: Array = []
 
 func _ready() -> void:
 	fov = 62.0
@@ -41,6 +45,11 @@ func follow(v: Vehicle) -> void:
 
 func chase() -> void:
 	mode = "chase"
+
+func stand_at(at: Vector3) -> void:
+	station = at
+	mode = "station"
+	_snap = true
 
 ## jump straight to the current shot instead of gliding there (for hard cuts)
 func snap() -> void:
@@ -77,13 +86,23 @@ func _process(delta: float) -> void:
 			var s: Dictionary = SHOTS[shot]
 			want = p + s.offset * size
 			look = p + Vector3(0, target.size.y * 0.6, s.ahead)
-	if rear and mode != "intro":
+	if mode == "station":
+		want = station
+		look = p + Vector3(0, target.size.y * 0.5, 0.5)
+	elif rear and mode != "intro":
 		if mode == "ending":
 			want = p + Vector3(sin(_orbit) * 2.5, 6.8, -8.5) * size
 			look = p + Vector3(0, 1.0, 4.0)
 		elif angle == 0:
 			want = p + Vector3(0, 7.5, -10.0) * size
 			look = p + Vector3(0, 0.5, 7.0)
+		elif angle == 3:  # jumps: behind and to one side, rising with the car
+			want = p + Vector3(5.4, 4.6, -10.0) * size
+			look = p + Vector3(0, 0.3, 6.0)
+		elif angle == 4:  # bridges: high from the side, the planks and the drop stay visible
+			want = p + Vector3(-7.6, 7.8, -7.0) * size
+			want.x = clampf(want.x, -8.5, 8.5)
+			look = p + Vector3(0, -0.4, 4.0)
 		else:
 			var side := 1.0 if angle == 1 else -1.0  # +x is the left side of the car
 			want = p + Vector3(8.2 * side, 4.4, -3.4) * size
@@ -91,12 +110,49 @@ func _process(delta: float) -> void:
 			look = p + Vector3(0, 1.9, 2.2)
 	var k := 1.0 if _snap else 1.0 - exp(-real * 7.0)
 	_snap = false
-	var pos := global_position.lerp(want, k)
+	var pos := global_position.lerp(want, k) - Vector3(0, _lift, 0)
 	# keep up with fast vehicles along the track axis
 	if mode == "chase":
 		pos.z = want.z  # never lag behind along the track, or the car leaves the narrow 9:16 frame
 	pos.y = maxf(pos.y, 0.9)
+	if clear_view:
+		var blocked := mode == "chase" and _view_blocked(pos, p + Vector3(0, target.size.y * 0.6, 0))
+		_lift = move_toward(_lift, 3.5 if blocked else 0.0, real * (9.0 if blocked else 3.0))
+		pos.y += _lift
+		_hide_close_debris(pos)
+	else:
+		_lift = 0.0
 	global_position = pos
 	_shake = maxf(0.0, _shake - real * 1.6)
 	if global_position.distance_to(look) > 0.1:
 		look_at(look + Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _shake * 0.45)
+
+## is a piece of debris (layer 2) between the camera and the car, well short of the car?
+func _view_blocked(from: Vector3, to: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(from, to, 2)
+	var found := get_world_3d().direct_space_state.intersect_ray(query)
+	return not found.is_empty() and (found.position as Vector3).distance_to(to) > 3.0
+
+## bricks and barrels flying right past the lens would cover the whole frame
+func _hide_close_debris(at: Vector3) -> void:
+	var shape := SphereShape3D.new()
+	shape.radius = 3.2
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = Transform3D(Basis.IDENTITY, at)
+	query.collision_mask = 2
+	var near: Array = []
+	for found in get_world_3d().direct_space_state.intersect_shape(query, 32):
+		near.append(found.collider)
+	for body in _hidden:
+		if is_instance_valid(body) and not near.has(body):
+			body.visible = true
+	for body in near:
+		body.visible = false
+	_hidden = near
+
+func _show_hidden() -> void:
+	for body in _hidden:
+		if is_instance_valid(body):
+			body.visible = true
+	_hidden = []

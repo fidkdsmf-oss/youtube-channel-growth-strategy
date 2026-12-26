@@ -8,3 +8,7 @@ assets/vehicles/*
 assets/props/*
 !assets/props/*.glb
 !assets/props/*.glb.import
+
+# licensed sounds for a single video: never committed, never reused
+audio/sfx_local/*.mp3
+audio/sfx_local/*.import

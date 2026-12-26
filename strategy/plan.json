@@ -1,0 +1,904 @@
+{
+ "days": [
+  {
+   "day": 1,
+   "date": "2027-01-04",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1000,
+     "title": "Which Car Survives EVERYTHING?",
+     "question": "WHICH ONE|SURVIVES?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1020,
+     "title": "Which Car Breaks All 10 Walls?",
+     "question": "WHICH ONE BREAKS|ALL 10 WALLS?"
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "date": "2027-01-05",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1040,
+     "title": "Which Car Can Jump the Lava?",
+     "question": "WHO CAN JUMP|THE LAVA?"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1060,
+     "title": "Which Car Can Cross This Bridge?",
+     "question": "WHO MAKES IT|ACROSS?"
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "date": "2027-01-06",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1080,
+     "title": "Which Car Survives the Explosions?",
+     "question": "WHO SURVIVES|THE BLASTS?"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1100,
+     "title": "Glass, Hammer, Lava: Pick Your Car",
+     "question": "ONLY ONE|WILL WIN?"
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "date": "2027-01-07",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1120,
+     "title": "Wood to Steel: Who Gets Furthest?",
+     "question": "WHERE WILL|YOURS STOP?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1140,
+     "title": "Don't Pick the Wrong Car",
+     "question": "PICK YOUR|JUMPER"
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "date": "2027-01-08",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1160,
+     "title": "Too Heavy to Cross?",
+     "question": "TOO HEAVY?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1180,
+     "title": "4 Cars vs The Explosive Road",
+     "question": "BOOM OR|FINISH?"
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "date": "2027-01-09",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1200,
+     "title": "Pick a Car Before the Steel Wall",
+     "question": "WHO BEATS|THE STEEL?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1220,
+     "title": "Who Clears the Big Jump?",
+     "question": "WHO LANDS IT?"
+    }
+   ]
+  },
+  {
+   "day": 7,
+   "date": "2027-01-10",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1240,
+     "title": "4 Cars vs The Weakest Bridge",
+     "question": "WILL IT|HOLD?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1260,
+     "title": "Only the Toughest Survives",
+     "question": "PICK A|SURVIVOR"
+    }
+   ]
+  },
+  {
+   "day": 8,
+   "date": "2027-01-11",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1280,
+     "title": "Only One of These Finishes",
+     "question": "CAN IT|SURVIVE?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1300,
+     "title": "Only One Car Gets Through 10 Walls",
+     "question": "WHICH ONE BREAKS|ALL 10 WALLS?"
+    }
+   ]
+  },
+  {
+   "day": 9,
+   "date": "2027-01-12",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1320,
+     "title": "Too Slow = Lava",
+     "question": "WHO CAN JUMP|THE LAVA?"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1340,
+     "title": "Max 2 Tons: Who Ignores It?",
+     "question": "WHO MAKES IT|ACROSS?"
+    }
+   ]
+  },
+  {
+   "day": 10,
+   "date": "2027-01-13",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1360,
+     "title": "Boom or Finish?",
+     "question": "WHO SURVIVES|THE BLASTS?"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1380,
+     "title": "Would Your Car Make It?",
+     "question": "WHICH ONE|SURVIVES?"
+    }
+   ]
+  },
+  {
+   "day": 11,
+   "date": "2027-01-14",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1400,
+     "title": "4 Cars vs Giant Lava Jump",
+     "question": "PICK YOUR|JUMPER"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1420,
+     "title": "Will the Bridge Hold Your Car?",
+     "question": "TOO HEAVY?"
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "date": "2027-01-15",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1440,
+     "title": "Guess Who Gets Blown Up",
+     "question": "BOOM OR|FINISH?"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1460,
+     "title": "4 Cars, 1 Impossible Road",
+     "question": "ONLY ONE|WILL WIN?"
+    }
+   ]
+  },
+  {
+   "day": 13,
+   "date": "2027-01-16",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1480,
+     "title": "Small Car vs Heavy Truck: 10 Walls",
+     "question": "WHERE WILL|YOURS STOP?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1500,
+     "title": "Can the Bus Jump This?",
+     "question": "WHO LANDS IT?"
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "date": "2027-01-17",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1520,
+     "title": "Fast Enough to Beat Gravity?",
+     "question": "WILL IT|HOLD?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1540,
+     "title": "Small Car vs Explosions",
+     "question": "PICK A|SURVIVOR"
+    }
+   ]
+  },
+  {
+   "day": 15,
+   "date": "2027-01-18",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1560,
+     "title": "Guess the Survivor",
+     "question": "CAN IT|SURVIVE?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1580,
+     "title": "Guess Where Your Car Stops",
+     "question": "WHO BEATS|THE STEEL?"
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "date": "2027-01-19",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1600,
+     "title": "Guess Which One Falls",
+     "question": "WHO MAKES IT|ACROSS?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1620,
+     "title": "Your Car vs 3 Blasts",
+     "question": "WHO SURVIVES|THE BLASTS?"
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "date": "2027-01-20",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1640,
+     "title": "Which One Would You Drive Here?",
+     "question": "WHICH ONE|SURVIVES?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1660,
+     "title": "Which One Survives the Last Wall?",
+     "question": "WHICH ONE BREAKS|ALL 10 WALLS?"
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "date": "2027-01-21",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1680,
+     "title": "Guess Who Lands It",
+     "question": "WHO CAN JUMP|THE LAVA?"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1700,
+     "title": "Heavy vs Fast: Bridge Test",
+     "question": "TOO HEAVY?"
+    }
+   ]
+  },
+  {
+   "day": 19,
+   "date": "2027-01-22",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1720,
+     "title": "How Many Blasts Can It Take?",
+     "question": "BOOM OR|FINISH?"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1740,
+     "title": "Can ANY Car Finish This?",
+     "question": "ONLY ONE|WILL WIN?"
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "date": "2027-01-23",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1760,
+     "title": "10 Walls, 4 Cars, 1 Winner?",
+     "question": "WHERE WILL|YOURS STOP?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1780,
+     "title": "The Lava Jump Test",
+     "question": "PICK YOUR|JUMPER"
+    }
+   ]
+  },
+  {
+   "day": 21,
+   "date": "2027-01-24",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1800,
+     "title": "Pick Your Survivor",
+     "question": "PICK A|SURVIVOR"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1820,
+     "title": "The Road That Wrecks Cars",
+     "question": "CAN IT|SURVIVE?"
+    }
+   ]
+  },
+  {
+   "day": 22,
+   "date": "2027-01-25",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1840,
+     "title": "Can Your Car Beat Concrete?",
+     "question": "WHO BEATS|THE STEEL?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1860,
+     "title": "Speed vs Lava: Who Wins?",
+     "question": "WHO LANDS IT?"
+    }
+   ]
+  },
+  {
+   "day": 23,
+   "date": "2027-01-26",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1880,
+     "title": "The Bridge Keeps Getting Weaker",
+     "question": "WILL IT|HOLD?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1900,
+     "title": "The Most Explosive Road",
+     "question": "WHO SURVIVES|THE BLASTS?"
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "date": "2027-01-27",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 1920,
+     "title": "Choose Wisely: Only Some Survive",
+     "question": "WHICH ONE|SURVIVES?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 1940,
+     "title": "Who Makes It to the Steel?",
+     "question": "WHICH ONE BREAKS|ALL 10 WALLS?"
+    }
+   ]
+  },
+  {
+   "day": 25,
+   "date": "2027-01-28",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 1960,
+     "title": "Would Your Car Clear It?",
+     "question": "WHO CAN JUMP|THE LAVA?"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 1980,
+     "title": "Who Makes It Across?",
+     "question": "WHO MAKES IT|ACROSS?"
+    }
+   ]
+  },
+  {
+   "day": 26,
+   "date": "2027-01-29",
+   "videos": [
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 2000,
+     "title": "Who Reaches the Finish Line?",
+     "question": "ONLY ONE|WILL WIN?"
+    },
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 2020,
+     "title": "Your Car vs 10 Walls",
+     "question": "WHERE WILL|YOURS STOP?"
+    }
+   ]
+  },
+  {
+   "day": 27,
+   "date": "2027-01-30",
+   "videos": [
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 2040,
+     "title": "One Jump Too Far?",
+     "question": "PICK YOUR|JUMPER"
+    },
+    {
+     "mode": "bridge",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 2060,
+     "title": "Pick a Car, Cross the Lava",
+     "question": "TOO HEAVY?"
+    }
+   ]
+  },
+  {
+   "day": 28,
+   "date": "2027-01-31",
+   "videos": [
+    {
+     "mode": "boom",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 2080,
+     "title": "Who Drives Out Alive?",
+     "question": "BOOM OR|FINISH?"
+    },
+    {
+     "mode": "gauntlet",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "bus"
+     ],
+     "seed": 2100,
+     "title": "Your Car vs The Gauntlet",
+     "question": "CAN IT|SURVIVE?"
+    }
+   ]
+  },
+  {
+   "day": 29,
+   "date": "2027-02-01",
+   "videos": [
+    {
+     "mode": "walls",
+     "cars": [
+      "mini",
+      "taxi",
+      "monster",
+      "bus"
+     ],
+     "seed": 2120,
+     "title": "The Wall That Stops Everyone?",
+     "question": "WHO BEATS|THE STEEL?"
+    },
+    {
+     "mode": "lava",
+     "cars": [
+      "mini",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 2140,
+     "title": "Pick the Best Jumper",
+     "question": "WHO LANDS IT?"
+    }
+   ]
+  },
+  {
+   "day": 30,
+   "date": "2027-02-02",
+   "videos": [
+    {
+     "mode": "bridge",
+     "cars": [
+      "taxi",
+      "super",
+      "monster",
+      "bus"
+     ],
+     "seed": 2160,
+     "title": "Don't Break the Bridge",
+     "question": "WILL IT|HOLD?"
+    },
+    {
+     "mode": "boom",
+     "cars": [
+      "mini",
+      "taxi",
+      "super",
+      "monster"
+     ],
+     "seed": 2180,
+     "title": "Armor Test: Explosions",
+     "question": "PICK A|SURVIVOR"
+    }
+   ]
+  }
+ ]
+}
