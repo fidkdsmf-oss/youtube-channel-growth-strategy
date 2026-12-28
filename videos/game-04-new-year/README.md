@@ -1,6 +1,6 @@
 # New Year #1: Which Car Makes It to 2027?
 
-`final.mp4`: 1080x1920, 30 fps, 27.9 s, -14 LUFS. Not committed. **Waiting for approval, not scheduled.**
+`final.mp4`: 1080x1920, 30 fps, 27.9 s, -14 LUFS, with our own "Jingle Bells" arrangement (make_music.py). `final_nomusic.mp4` is the same without it. Neither is committed. **Waiting for approval, not scheduled.**
 
 Rebuild: `godot --headless --path godot/vehicle-destruction -- --autorun=course --mode=boom --seed=12 --cars=super,taxi,bus,monster --theme=holiday` with `--write-movie`.
 
