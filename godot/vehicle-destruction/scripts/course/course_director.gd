@@ -443,30 +443,24 @@ func _direct() -> void:
 		_jump_slowed = true
 		_slowmo(0.5, 0.6)
 
-## every car starts from a different point of view
+## The second and third car open from another point of view. The first and the last go straight to
+## the chase: a car starts close to its first trial, and a shot from the front would only flash by.
 func _opening_shot(i: int) -> void:
-	_open_shot = 1 + i % 4
-	match _open_shot:
-		1:  # low in the road, the car rushes at the lens
-			camera.stand_at(Vector3(2.4, 0.8, 25.0))
-		2:  # close-up of wheel and headlight
-			camera.angle = 8
-		3:  # drone
-			camera.angle = 7
-		4:
-			camera.stand_at(Vector3(-2.8, 0.9, 25.0))
+	_open_shot = {1: 2, 2: 3}.get(i, 0)
+	if _open_shot == 2:  # close-up of wheel and headlight
+		camera.angle = 8
+	elif _open_shot == 3:  # drone
+		camera.angle = 7
 	camera.snap()
 
 ## cuts from the opening shot to the chase before the first trial arrives
 func _direct_opening() -> void:
 	if _open_shot == 0:
 		return
-	var front := attempt.front_z()
-	if _open_shot == 2 and camera.angle == 8 and attempt.elapsed > 0.75:
+	if _open_shot == 2 and camera.angle == 8 and attempt.elapsed > 0.55:
 		camera.angle = 6
 		camera.snap()
-	var until: float = [0.0, 19.0, 23.0, 24.0, 19.0][_open_shot]
-	if front > until:
+	if attempt.front_z() > (23.0 if _open_shot == 2 else 25.0):
 		_open_shot = 0
 		camera.chase()
 		camera.angle = 5
