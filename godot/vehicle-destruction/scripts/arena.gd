@@ -167,6 +167,7 @@ func _lines() -> void:
 	_gantry(START_Z - 7.0, "START")
 
 func _gantry(z: float, text: String) -> void:
+	var first := get_child_count()
 	var steel := Util.textured("steel", 0.8, Color(0.75, 0.75, 0.8))
 	var dark := Util.material(Color(0.015, 0.016, 0.02), 0.5, 0.3)
 	for x in [-6.6, 6.6]:
@@ -193,6 +194,8 @@ func _gantry(z: float, text: String) -> void:
 			for y in [4.86, 6.2]:
 				Util.box(self, Vector3(0.14, 0.14, 0.08), Vector3(-6.4 + i * 0.49, y, z + 0.17), Color.WHITE).material_override = \
 					Util.material(Color("ffd070") if i % 2 == 0 else Color("ff5a4a"), 0.4, 0.0, 3.0)
+	for i in range(first, get_child_count()):
+		get_child(i).add_to_group(text)  # "START" or "FINISH", so that a shot can hide it
 
 func _mesh_of(path: String) -> Mesh:
 	var scene: Node = load(path).instantiate()

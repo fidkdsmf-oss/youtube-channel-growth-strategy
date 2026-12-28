@@ -222,12 +222,12 @@ func _night_intro() -> void:
 	_event("lineup")
 	sfx.play("whoosh", -2.0, 0.8)
 	# front of the grid: the four cars come into view one by one
-	var popped := 0
+	var popped := [0]  # lambdas copy plain numbers, an array is shared
 	var from := _time
 	await _shot(2.3, func(k: float) -> void:
-		if popped < course.cars.size() and _time - from >= popped * 0.2:
-			cells.pop(popped)
-			popped += 1
+		if popped[0] < course.cars.size() and _time - from >= popped[0] * 0.2:
+			cells.pop(popped[0])
+			popped[0] += 1
 			sfx.play("whoosh", -10.0, 1.5)
 		camera.global_position = Vector3(2.5 - k * 2.0, 4.2 - k * 0.8, 21.0 - k * 3.5)
 		camera.look_at(Vector3(0, 1.0, 0)))
@@ -249,17 +249,21 @@ func _night_intro() -> void:
 	_title.add_theme_font_size_override("font_size", 130)
 	_title.text = "PICK ONE"
 	_event("pick")
-	var shown := 4
+	var shown := [4]
+	for part_of_gantry in get_tree().get_nodes_in_group("START"):
+		part_of_gantry.visible = false  # the sign would cover the view of the grid
 	await _shot(1.8, func(k: float) -> void:
 		var number := 3 - int(k * 3.0)
-		if number < shown and number > 0:
-			shown = number
+		if number < shown[0] and number > 0:
+			shown[0] = number
 			_big_number(number)
 			sfx.play("tick", 2.0, 1.0 + (3 - number) * 0.12)
 		camera.global_position = Vector3(0, 4.0 - k * 0.6, -16.5 + k * 1.5)
 		camera.look_at(Vector3(0, 1.0, 6.0)))
 	_callout.text = ""
 	sfx.play("go")
+	for part_of_gantry in get_tree().get_nodes_in_group("START"):
+		part_of_gantry.visible = true
 	grid.queue_free()
 
 ## runs `step` with 0..1 every frame for `seconds` of video
@@ -444,13 +448,13 @@ func _opening_shot(i: int) -> void:
 	_open_shot = 1 + i % 4
 	match _open_shot:
 		1:  # low in the road, the car rushes at the lens
-			camera.stand_at(Vector3(2.4, 0.8, 19.0))
+			camera.stand_at(Vector3(2.4, 0.8, 25.0))
 		2:  # close-up of wheel and headlight
 			camera.angle = 8
 		3:  # drone
 			camera.angle = 7
 		4:
-			camera.stand_at(Vector3(-2.8, 0.9, 19.0))
+			camera.stand_at(Vector3(-2.8, 0.9, 25.0))
 	camera.snap()
 
 ## cuts from the opening shot to the chase before the first trial arrives
@@ -461,7 +465,7 @@ func _direct_opening() -> void:
 	if _open_shot == 2 and camera.angle == 8 and attempt.elapsed > 0.75:
 		camera.angle = 6
 		camera.snap()
-	var until: float = [0.0, 13.0, 23.0, 24.0, 13.0][_open_shot]
+	var until: float = [0.0, 19.0, 23.0, 24.0, 19.0][_open_shot]
 	if front > until:
 		_open_shot = 0
 		camera.chase()
