@@ -121,7 +121,7 @@ class S6(Cafe):
             cv = pulse(t, 10.5, 12.2, .45); G.hands['L'] = lp(G.hands['L'], G.b(-.2, .44, 1.2), cv); G.hdir['L'] = lp(G.hdir['L'], G.b(.4, .0, .9) - G.b(0, 0, 0), cv); G.palm['L'] = lp(G.palm['L'], G.b(0, -1, 0) - G.b(0, 0, 0), cv)
         else: s.w2.do(G, t); G.look = A.head_pos()
         G.face = faces(t, (0, 'neutral'), (1.5, 'smile'), (2.6, 'grin'), (3.9, 'smile'), (6.6, 'love'), (8.6, 'smile'), (10.35, 'surprise'), (10.75, 'laugh'), (11.6, 'shy'), (12.4, 'smile'), trans=.35); G.wind = .22 + .4 * slow + .3 * pulse(t, .7, 2.2); G.windir = 1.; G.blink_off = 0
-        nap = t > 11.55; show(s.cloth.o, nap)
+        nap = t >= 11.69; show(s.cloth.o, nap)
         # он
         A.sit(-3.5, 4.0, -pi / 2, 1.08); A.spine = [.1 - .06 * slow, 0, 0]; tr = G.head_pos() if False else (V((G.hip.x, G.hip.y, 3.45))); A.look = lp((-1.5, 9, 3.6), tr, ease(t, 1.5, 2.1)); A.lookw = .7 + .3 * ease(t, 2, 4)
         A.face = faces(t, (0, 'tired'), (1.9, 'surprise'), (3.0, 'interest'), (4.6, 'interest'), (5.4, 'awe'), (7.1, 'love'), (8.5, 'cool'), (9.4, 'love'), (SP + .05, 'panic'), (11.2, 'shy'), (12.4, 'panic'), (13.0, 'shy'), trans=.45)
@@ -195,11 +195,11 @@ class S7(Cafe):
 class S8(Scene):
     """Закат. Двое уходят по улице, держась за руки."""
     def __init__(s):
-        S = s.S = sets.street(True); S.lx = 6; A = s.A = Actor('hero'); A.wear('suit'); s.G = Actor('girl'); s.c = Cam(); s.wa = Walk([(4.5, 6.6), (4.55, 4.6), (5.7, 3.35), (8, 3.2), (34, 3.2)], .35, 19.5, step=.93, z=.14); s.wg = Walk([(4.5, 7.6), (4.55, 5.2), (5.6, 2.75), (8, 2.42), (33.2, 2.42)], .25, 19.5, step=.93 * .98, z=.14); s.p = [Actor(q, lite=True) for q in ('p1', 'p2')]; s.pw = [Walk([(26, 4.5), (6, 4.5)], -2, 18, step=.92, z=.14), Walk([(-2, 4.7), (3.0, 4.6)], -1, 7, step=.86, z=.14)]
+        S = s.S = sets.street(True); S.lx = 6; A = s.A = Actor('hero'); A.wear('suit'); s.G = Actor('girl'); s.c = Cam(); s.wa = Walk([(-.41, 4.6), (3.2, 4.5), (6., 3.4), (8, 3.2), (34, 3.2)], -1.2, 19.5, step=.93, z=.14); s.wg = Walk([(-1.73, 3.95), (3.2, 3.8), (5.8, 2.65), (8, 2.42), (33.2, 2.42)], -1.2, 19.5, step=.93 * .98, z=.14); s.p = [Actor(q, lite=True) for q in ('p1', 'p2')]; s.pw = [Walk([(26, 4.5), (6, 4.5)], -2, 18, step=.92, z=.14), Walk([(-1.5, 4.6), (-7.5, 4.7)], -1, 7, step=.86, z=.14)]
         s.rim = area(0xffd9a8, 260, (8, -4, 6), (8, 3, 2), 4.); s.birds = [Build().add(g_ball(1, 8), paint(0x6b5a58), T(0, 0, 0) @ S_(.12, .3, .06)).obj('bird') for _ in range(7)]
         s.wing = [[Build().add(g_box(.62, .22, .03, .01, 1), paint(0x7a6660), T(sx * .3, 0, 0)).obj('wing', parent=b) for sx in (-1, 1)] for b in s.birds]
     def at(s, t):
-        S, A, G = s.S, s.A, s.G; HL = 6.9; sets.weather(S, 1., t, .12, (62, 3.9, 8.)); sets.puddle(S, t); A.reset(); G.reset(); S.door.set(-1.45 * ease(t, .05, .5) * (1 - ease(t, 2.4, 3.2))); d = s.wa.dist(t); s.wa.do(A, t, 1., .8); s.wg.do(G, t, 1., .8)
+        S, A, G = s.S, s.A, s.G; HL = 6.9; sets.weather(S, 1., t, .12, (62, 3.9, 8.)); sets.puddle(S, t); A.reset(); G.reset(); S.door.set(0); d = s.wa.dist(t); s.wa.do(A, t, 1., .8); s.wg.do(G, t, 1., .8)
         k = ease(t, HL - .55, HL + .1); mid = lp(A.hip, G.hip, .5) + V((.04, 0, -.13 + .03 * math.sin(t * 3))); sgn = 1 if A.hip.y > G.hip.y else -1            # она справа от него (−Y)
         if k: 
             A.hands['R'] = lp(A.hands['R'], mid + V((-.02, .035, .17)), k); G.hands['L'] = lp(G.hands['L'], mid + V((-.02, -.035, .17)), k); A.hdir['R'] = lp((0, 0, -1), (.12, -.1, -1), k); G.hdir['L'] = lp((0, 0, -1), (.12, .1, -1), k); A.palm['R'] = lp((0, -1, 0), (0, -1, .0), k); G.palm['L'] = lp((0, 1, 0), (0, 1, 0), k); A.curl['R'] = lerp(.3, .5, k); G.curl['L'] = lerp(.3, .55, k)
@@ -207,17 +207,18 @@ class S8(Scene):
         ge = pulse(t, 3.3, 5.2, .4); A.hands['L'] = lp(A.hands['L'], A.b(-.42, .5, .75 + .07 * math.sin(t * 7)), ge); A.hdir['L'] = lp((0, 0, -1), A.b(-.1, .9, .4) - A.b(0, 0, 0), ge); A.palm['L'] = lp(A.b(1, .2, 0) - A.b(0, 0, 0), (0, 0, 1), ge)
         A.face = faces(t, (0, 'smile'), (3.2, 'grin'), (5.0, 'smile'), (HL + .15, 'surprise'), (HL + .9, 'shy'), (8.6, 'love'), trans=.4); G.face = faces(t, (0, 'smile'), (4.4, 'laugh'), (5.7, 'smile'), (6.3, 'shy'), (8.0, 'love'), trans=.4)
         if 3.4 < t < 5.0: v = .5 + .5 * math.sin(t * 19) * math.sin(t * 5.3); A.face['open'] = .3 * v; A.face['teeth'] = .6
-        A.gaze[1] -= .7 * pulse(t, HL + .2, HL + 1.0, .2); A.head[0] -= .2 * pulse(t, HL + .2, HL + 1.0, .25); A.wind = .06; G.wind = .2; A.windir = G.windir = -1; A.mess = .0
+        A.gaze[1] -= .7 * pulse(t, HL + .2, HL + 1.0, .2); q = pulse(t, .3, 1.5, .3); A.gaze[1] -= .6 * q; A.head[0] -= .25 * q; A.head[2] -= .35 * q      # косится на ту самую лужу
+        A.head[0] -= .2 * pulse(t, HL + .2, HL + 1.0, .25); A.wind = .06; G.wind = .2; A.windir = G.windir = -1; A.mess = .0
         lean = ease(t, 12.2, 13.4); G.head[1] += .16 * lean; A.head[1] -= .1 * lean; A.apply(t); G.apply(t)
         for a, w in zip(s.p, s.pw): passer(a, w, t)
         sets.drive(S.car, 46 - t * 2.2, -1.2, -1, t, t < 8); sets.drive(S.car2, 60, -2, -1, t, False)
         for i, (b, w) in enumerate(zip(s.birds, s.wing)): b.location = (34 + i % 4 * 1.6 - t * .5, 1 + (i % 3) * 2.2 + t * .5, 12.5 + (i * 7 % 5) * .8 + math.sin(t + i) * .2); b.rotation_euler.z = 1.2; f = math.sin(t * 9 + i * 1.7) * .6; w[0].rotation_euler.y = f; w[1].rotation_euler.y = -f
         s.rim.location = (A.hip.x + (6 if t < 9.9 else -6), 0, 5.); s.rim.rotation_euler = (V((A.hip.x, 2.8, 2.6)) - s.rim.location).to_track_quat('-Z', 'Y').to_euler(); s.rim.data.energy = 420 if t < 9.9 else 200; fa, fg = A.eye_pos(), G.eye_pos(); m = lp(A.hip, G.hip, .5); x = m.x
         s.cam(t, [
-            (0, [(0, (1.9, -3.4, 2.5), (4.5, 5.0, 2.5), 32), (3.1, (3.6, -2.4, 2.6), (6.1, 3.6, 2.6), 34)], dict(f=11)),
+            (0, [(0, (1.6, -3.6, 2.7), (1.9, 4.2, 2.35), 30), (3.1, (4.6, -2.6, 2.6), (6.0, 3.6, 2.6), 34)], dict(f=11)),
             (3.1, [(3.1, (x + 5.3, 1.2, 3.35), (x, 2.8, 2.95), 44), (6.35, (x + 4.9, 1.5, 3.35), (x, 2.8, 3.0), 46)], dict(f=9)),
             (6.35, [(6.35, (x + 1.2, .3, 2.0), mid + V((.0, 0, .05)), 50), (7.9, (x + 1.0, .5, 1.95), mid + V((0, 0, .05)), 54)], dict(f=5)),
             (7.9, [(7.9, (x + 3.0, 1.3, 3.5), lp(fa, fg, .12) - V((0, 0, .15)), 46), (9.9, (x + 2.8, 1.4, 3.5), lp(fa, fg, .2) - V((0, 0, .15)), 50)], dict(f=7, focus=lambda t: fa)),
             (9.9, [(9.9, (x - 4.2, 2.7, 3.0), (x + 4, 2.75, 3.1), 40), (15.8, (x - 12., 3.7, 3.7), (x + 6, 3.0, 4.5), 34)], dict(f=22)),
         ])
-    SFX = [(0, 'streetwarm', .7), (.05, 'doorsoft', .6), (.2, 'bell', .6), (.9, 'step', .4), (1.5, 'step', .4), (2.1, 'step', .4), (2.7, 'step', .4), (6.9, 'shimmer', .8), (7.4, 'heart', .6), (10.2, 'birds', .5)]
+    SFX = [(0, 'streetwarm', .7), (.3, 'step', .4), (.85, 'step', .4), (1.4, 'step', .4), (1.95, 'step', .4), (2.5, 'step', .4), (6.9, 'shimmer', .8), (7.4, 'heart', .6), (10.2, 'birds', .5)]
