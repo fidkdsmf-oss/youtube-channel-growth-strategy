@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 24; S
 cv2.setNumThreads(2); clamp = lambda v: max(0., min(1., v)); smooth = lambda k: clamp(k) ** 2 * (3 - 2 * clamp(k))
 rng = np.random.default_rng(3); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (1 - .20 * np.clip(((xx - W / 2) / (W * .72)) ** 2 + ((yy - H / 2) / (H * .66)) ** 2 - .25, 0, 1))[..., None]
-PAPER = 1 + .022 * np.clip(cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 1.6) * 2.2 + cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 9) * 9, -2, 2)[..., None]
+PAPER = 1 + .013 * np.clip(cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 1.6) * 2.2 + cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 9) * 9, -2, 2)[..., None]
 GRAIN = [(rng.standard_normal((H, W, 1)) * .009).astype(np.float32) for _ in range(6)]
 SRC = f'{ROOT}/out/frames'
 def load(sc, f):
@@ -31,7 +31,7 @@ def turn(a, b, p):
 def grade(x, sc, t, i):
     g = cv2.GaussianBlur(cv2.resize(np.clip(x - .62, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 11); g = cv2.resize(g, (W, H)); dream = smooth((t - 3.7) / .6) * (1 - smooth((t - 8.0) / .5)) if sc == 's6' else 0.; sunset = 1. if sc == 's8' else 0.
     if dream > 0: soft = cv2.resize(cv2.GaussianBlur(cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, H)); x = x * (1 - .28 * dream) + (1 - (1 - x) * (1 - soft * .55)) * .28 * dream * 1.12
-    x = 1 - (1 - x) * (1 - g * np.array([.55, .8, 1.], np.float32) * (.55 + .3 * dream + .45 * sunset)); l = x @ np.array([.114, .587, .299], np.float32); x = l[..., None] + (x - l[..., None]) * (1.10 + .06 * sunset)
+    x = 1 - (1 - x) * (1 - g * np.array([.55, .8, 1.], np.float32) * (.55 + .3 * dream + .45 * sunset)); l = x @ np.array([.114, .587, .299], np.float32); x = l[..., None] + (x - l[..., None]) * (1.05 + .06 * sunset)
     x = x * np.array([.955 - .05 * sunset, 1.0, 1.03 + .03 * sunset], np.float32) + np.array([.012, .014, .02], np.float32); return np.clip(x * VIG * PAPER + GRAIN[i % 6], 0, 1)
 _txt = {}
 def layer(key, draw):
@@ -53,14 +53,14 @@ def outlined(im, lines, f, y, fill, st, lh, sh=.6, only=None):
     im.alpha_composite(d.filter(ImageFilter.GaussianBlur(9))); D = ImageDraw.Draw(im); [D.text((W / 2, y + i * lh), s, font=f, anchor='mm', fill=fill, stroke_width=st, stroke_fill=(74, 44, 26, 255)) for i, s in enumerate(lines)]
 def sub(s):
     f = ImageFont.truetype(FONT, 54); L = wrap(s, f, 900); return layer('s' + s, lambda im: outlined(im, L, f, 1560 - (len(L) - 1) * 34, (255, 246, 226, 255), 4, 70))
-FIN = [[('Иногда', 16.15), ('один', 16.8), ('ужасный', 17.12), ('день', 17.68)], [('может', 18.56), ('подарить', 18.8), ('тебе', 19.2)], [('целую', 19.6), ('жизнь', 20.08), ('счастья', 20.48)]]
+FIN = [[('Иногда', 16.15), ('один', 16.8)], [('ужасный', 17.12), ('день', 17.68)], [('может', 18.56), ('подарить', 18.8), ('тебе', 19.2)], [('целую', 19.6), ('жизнь', 20.08), ('счастья', 20.48)]]
 def final(x, t):
     f = ImageFont.truetype(FONT, 66); t0 = 9.6 - 16.07
     for i, L in enumerate(FIN):
         tot = f.getlength(' '.join(w for w, _ in L)); px = W / 2 - tot / 2
         for w, a in L:
             def dr(im, w=w, px=px, i=i, f=f if True else None):
-                d = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(d).text((px, 330 + i * 98), w, font=f, anchor='lm', fill=(60, 30, 20, 150), stroke_width=9, stroke_fill=(60, 30, 20, 150)); im.alpha_composite(d.filter(ImageFilter.GaussianBlur(10))); ImageDraw.Draw(im).text((px, 330 + i * 98), w, font=f, anchor='lm', fill=(255, 244, 218, 255), stroke_width=3, stroke_fill=(92, 52, 30, 255))
+                d = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(d).text((px, 290 + i * 98), w, font=f, anchor='lm', fill=(60, 30, 20, 150), stroke_width=9, stroke_fill=(60, 30, 20, 150)); im.alpha_composite(d.filter(ImageFilter.GaussianBlur(10))); ImageDraw.Draw(im).text((px, 290 + i * 98), w, font=f, anchor='lm', fill=(255, 244, 218, 255), stroke_width=3, stroke_fill=(92, 52, 30, 255))
             k = smooth((t - a - t0 + .1) / .45); k and blend(x, layer(f'f{i}{w}', dr), k); px += f.getlength(w + ' ')
     return x
 def frame(i):
