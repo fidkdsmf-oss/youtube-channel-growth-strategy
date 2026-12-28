@@ -1,6 +1,6 @@
 # Wreck Trials #1: Which Car Survives EVERYTHING?
 
-`final.mp4`: 1080×1920, 30 fps, 33.5 s, -14 LUFS. Not committed (see the repository .gitignore). **Not published yet.**
+`final.mp4`: 1080×1920, 30 fps, 33.5 s, -14 LUFS. Not committed (see the repository .gitignore). Scheduled via Metricool for 2026-12-28 21:30 Asia/Dubai (12:30 ET) on Game_timings (@Daily_gameShows).
 
 Rebuild (with synthesised sounds and the same outcome):
 `godot --headless --path godot/vehicle-destruction -- --autorun=make --mode=gauntlet --seed=81 --cars=mini,bus,taxi,monster`
