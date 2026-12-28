@@ -19,6 +19,7 @@ var _orbit := 0.0
 var _snap := false
 var rear := false  # "choose one" angles: above-behind, then from the left and from the right
 var angle := 0
+var lateral := 0.0  # angle 5: how far to the side of the high chase view
 var station := Vector3.ZERO  # mode "station": the camera stands here and watches the car
 var clear_view := false  # rise over, or hide, debris that gets between the camera and the car
 var _lift := 0.0
@@ -96,6 +97,9 @@ func _process(delta: float) -> void:
 		elif angle == 0:
 			want = p + Vector3(0, 7.5, -10.0) * size
 			look = p + Vector3(0, 0.5, 7.0)
+		elif angle == 5:  # high enough that stacks of barrels never stand in front of the car
+			want = p + Vector3(lateral, 9.2, -9.5) * size
+			look = p + Vector3(0, 0.3, 6.5)
 		elif angle == 3:  # jumps: behind and to one side, rising with the car
 			want = p + Vector3(5.4, 4.6, -10.0) * size
 			look = p + Vector3(0, 0.3, 6.0)

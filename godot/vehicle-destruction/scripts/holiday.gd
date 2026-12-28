@@ -171,7 +171,7 @@ static func snow() -> GPUParticles3D:
 	p.visibility_aabb = AABB(Vector3(-60, -30, -60), Vector3(120, 60, 120))
 	var m := ParticleProcessMaterial.new()
 	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	m.emission_box_extents = Vector3(14, 1, 16)
+	m.emission_box_extents = Vector3(14, 1, 8)
 	m.direction = Vector3(0, -1, 0)
 	m.spread = 20.0
 	m.initial_velocity_min = 1.2

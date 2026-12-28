@@ -29,6 +29,8 @@ var _station_z := 0.0
 var _slow_until := 0.0
 var _jump_slowed := false
 var _snow: GPUParticles3D
+var _holiday := false  # New Year cut: short opening, one high camera per car, a countdown to the last jump
+var _count := 0
 
 func _ready() -> void:
 	super()
@@ -41,7 +43,8 @@ func _ready() -> void:
 	cells.setup(course.cars)
 	_title.position.y = 80
 	_callout = hud._label(690, 128, Color.WHITE)  # above the car, never over it
-	if arena.theme == "holiday":
+	_holiday = arena.theme == "holiday"
+	if _holiday:
 		_snow = Holiday.snow()
 		add_child(_snow)
 
@@ -133,6 +136,9 @@ func _cold_open() -> void:
 
 ## "Choose one": the cells pop in while the camera flies over everything that is waiting.
 func _lineup() -> void:
+	if _holiday:
+		await _quick_pick()
+		return
 	_clear_text()
 	_load_course()
 	_spawn_attempt(course, course.cars[0])
@@ -180,6 +186,43 @@ func _lineup() -> void:
 		await get_tree().process_frame
 	_callout.text = ""
 
+## New Year opening: the four cars and three seconds to choose, over a fast flight.
+func _quick_pick() -> void:
+	_clear_text()
+	_load_course()
+	_spawn_attempt(course, course.cars[0])
+	attempt.vehicle.visible = false
+	camera.mode = "manual"
+	cells.visible = true
+	cells.hide_all()
+	_title.add_theme_font_size_override("font_size", 130)
+	_title.text = "PICK ONE"
+	_event("lineup")
+	sfx.play("boom")
+	voice.interrupt()
+	voice.say("choose", 0.6)
+	var from := _time
+	var popped := 0
+	var shown := 4
+	var end_z: float = maxf(20.0, course.trials[-1].z - 14.0)
+	while _time < from + 1.8:
+		var k := _time - from
+		if popped < course.cars.size() and k >= popped * 0.12:
+			cells.pop(popped)
+			popped += 1
+			sfx.play("whoosh", -8.0, 1.5)
+		var number := 3 - int(k / 0.6)
+		if number < shown and number > 0:
+			shown = number
+			_callout.text = str(number)
+			_callout.add_theme_font_size_override("font_size", 220)
+			_callout.add_theme_color_override("font_color", Color("ffd21a"))
+			hud.pop(_callout)
+		camera.global_position = Vector3(0, 9.6, lerpf(8.0, end_z, smoothstep(0.0, 1.0, k / 1.8)))
+		camera.look_at(Vector3(0, 0.3, camera.global_position.z + 19.0))
+		await get_tree().process_frame
+	_callout.text = ""
+
 ## weights matter where there is a bridge
 func _weights() -> void:
 	if course.trials.all(func(t): return t.type != "bridge"):
@@ -200,7 +243,9 @@ func _car(i: int) -> void:
 	_jump_slowed = false
 	_slow_until = 0.0
 	camera.follow(attempt.vehicle)
-	camera.angle = 0
+	camera.angle = 5 if _holiday else 0
+	camera.lateral = [0.0, 4.5, -4.5, 3.0][i % 4]
+	_count = 0
 	camera.chase()
 	camera.snap()
 	_title.add_theme_font_size_override("font_size", 72)
@@ -230,10 +275,13 @@ func _car(i: int) -> void:
 
 func _progress(count: int) -> void:
 	hud.running(count, attempt.vehicle.health)
+	hud.counter.visible = not _holiday
 	hud.counter.text = "%d / %d" % [count, course.trials.size()]
 	hud.pop(hud.counter)
 
 func _on_approach(o: Obstacle) -> void:
+	if _holiday:  # no labels for trials: the picture says it, and only the countdown gets big text
+		return
 	_callout.text = o.title
 	_callout.add_theme_font_size_override("font_size", 96 if o.title.length() > 8 else 128)  # the pop must fit too
 	_callout.add_theme_color_override("font_color", o.color)
@@ -291,6 +339,9 @@ func _direct() -> void:
 			_shot_for = -1
 			camera.stand_at(Vector3(9.5, 6.0, at.z + 0.5))
 		return
+	if _holiday:
+		_countdown()
+		return
 	if camera.mode == "station" and at.z > _station_z + 2.5:
 		camera.chase()
 		camera.angle = 0
@@ -325,6 +376,29 @@ func _direct() -> void:
 			and at.z > next.position.z + ObLava.RAMP + 2.0:
 		_jump_slowed = true
 		_slowmo(0.5, 0.6)
+
+## 3-2-1 before the last car reaches the last jump
+func _countdown() -> void:
+	if attempt.car_id != course.cars[-1]:
+		return
+	var last: Obstacle = attempt.obstacles[-1]
+	var left := last.position.z + ObLava.RAMP - attempt.front_z()
+	if left <= 0.0:
+		if _count > 0:
+			_count = -1
+			_callout.text = ""
+			camera.angle = 3
+		return
+	var seconds := ceili(left / maxf(8.0, attempt.vehicle.speed()))
+	if seconds <= 3 and (_count == 0 or seconds < _count):
+		if _count == 0:
+			_event("countdown")
+		_count = seconds
+		_callout.text = str(seconds)
+		_callout.add_theme_font_size_override("font_size", 240)
+		_callout.add_theme_color_override("font_color", Color("ffd21a"))
+		hud.pop(_callout)
+		sfx.play("boom", -4.0, 1.4)
 
 func _car_end(i: int) -> void:
 	var won: bool = _result.success
