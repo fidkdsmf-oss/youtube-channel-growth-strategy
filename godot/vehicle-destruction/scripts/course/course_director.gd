@@ -28,6 +28,7 @@ var _side := 1.0
 var _station_z := 0.0
 var _slow_until := 0.0
 var _jump_slowed := false
+var _snow: GPUParticles3D
 
 func _ready() -> void:
 	super()
@@ -40,10 +41,15 @@ func _ready() -> void:
 	cells.setup(course.cars)
 	_title.position.y = 80
 	_callout = hud._label(690, 128, Color.WHITE)  # above the car, never over it
+	if arena.theme == "holiday":
+		_snow = Holiday.snow()
+		add_child(_snow)
 
 func _process(delta: float) -> void:
 	_time += delta / maxf(Engine.time_scale, 0.05)
 	voice.tick(_time)
+	if _snow:  # the snow travels with the camera
+		_snow.global_position = camera.global_position + camera.global_basis * Vector3(0, 0, -13.0) + Vector3(0, 5.0, 0)
 	if attempt and is_instance_valid(attempt) and attempt.state == "running" and not attempt.fallen:
 		sfx.engine_sound(true, attempt.vehicle.speed())
 	else:
@@ -53,6 +59,8 @@ func _film() -> void:
 	hud.clear()
 	camera.rear = true
 	camera.clear_view = true
+	if arena.theme == "holiday":
+		sfx.sleigh_bells(true)
 	if part in ["", "intro"]:
 		await _cold_open()
 		await _lineup()
@@ -82,6 +90,8 @@ func _spawn_attempt(c: Dictionary, id: String) -> void:
 	attempt.setup(c, id)
 	add_child(attempt)
 	attempt.impact.connect(_on_impact)
+	if arena.theme == "holiday":
+		Holiday.headlights(attempt.vehicle)
 
 ## The first two seconds: a heavy vehicle goes through glass, explosives and a brick wall at once.
 func _cold_open() -> void:
@@ -341,6 +351,7 @@ func _car_end(i: int) -> void:
 	sfx.play("win" if won else "fail")
 	if won:
 		sfx.play("cheer", -2.0)
+		_fireworks(3)
 	voice.interrupt()
 	voice.say("res_win" if won else FALL_VOICE.get(_result.reason, "res_wrecked"), 0.6)
 	if not won and _result.cleared == total - 1:
@@ -356,8 +367,24 @@ func _car_end(i: int) -> void:
 	hud._place_banner(590, 340)
 	hud.banner_text.add_theme_font_size_override("font_size", 64)
 	hud.banner_text.text = "DID YOU GUESS RIGHT?\n\nCOMMENT YOUR NUMBER"
+	if arena.theme == "holiday":
+		hud.banner_text.text = "HAPPY NEW YEAR!\n\nCOMMENT YOUR NUMBER"
+		_fireworks(8)
 	hud.banner.scale = Vector2.ONE
 	hud.banner.visible = true
-	voice.say("cta_guess" if int(course.seed) % 2 else "cta_which")
+	voice.say("cta_newyear" if arena.theme == "holiday" else ("cta_guess" if int(course.seed) % 2 else "cta_which"))
 	_event("endcard")
 	await _wait(2.5)
+
+## New Year videos only: bursts ahead of the camera, one after another.
+func _fireworks(count: int) -> void:
+	if arena.theme != "holiday":
+		return
+	for i in count:
+		var ahead := -camera.global_basis.z
+		ahead.y = 0.0
+		var at := camera.global_position + ahead.normalized() * randf_range(16.0, 26.0) \
+			+ camera.global_basis.x * randf_range(-6.0, 6.0) + Vector3(0, randf_range(-1.0, 3.0), 0)
+		get_tree().create_timer(0.02 + i * 0.28, false).timeout.connect(func():
+			Holiday.firework(self, at, Holiday.COLORS[i % Holiday.COLORS.size()])
+			sfx.play("explosion", -14.0, randf_range(1.5, 1.9)))

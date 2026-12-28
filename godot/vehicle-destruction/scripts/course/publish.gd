@@ -36,7 +36,10 @@ static func car_credit(id: String) -> String:
 static func text(course: Dictionary) -> String:
 	var mode: String = course.mode
 	var titles: Array = TITLES[mode]
+	var holiday: bool = course.get("theme", "") == "holiday"
 	var title: String = "%s %s #shorts" % [course.get("title", titles[int(course.seed) % titles.size()]), EMOJI[mode]]
+	if holiday and not course.has("title"):
+		title = "Which Car Makes It to 2027? 🎆🚗 #shorts"
 	var names: Array = course.cars.map(func(id): return VehicleCatalog.DATA[id].name.to_lower())
 	var lineup: String = ", ".join(names.slice(0, -1)) + " or " + names[-1]
 	lineup = lineup.left(1).to_upper() + lineup.substr(1)
@@ -47,7 +50,7 @@ static func text(course: Dictionary) -> String:
 		"DESCRIPTION",
 		"%s: which one did you pick? Comment your number 👇" % lineup,
 		"An original crash game built in Godot. The narrator is an AI voice.",
-		"#shorts #chooseone #carcrash #cargame",
+		"#shorts #chooseone #carcrash #cargame" + (" #newyear" if holiday else ""),
 		"",
 		"3D models (CC BY 4.0, modified):",
 	]

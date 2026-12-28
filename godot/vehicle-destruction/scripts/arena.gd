@@ -19,6 +19,7 @@ const PIT_HALF := 12.5  # trenches reach this far to each side of the middle of 
 var gaps: Array[Vector2] = []  # (from z, to z) of trenches cut across the road
 var finish_z := FINISH_Z
 var marks: Array = []  # z of every obstacle (tyre stacks stand beside them)
+var theme := ""  # "holiday" = New Year night, see holiday.gd
 
 func _ready() -> void:
 	_build()
@@ -57,8 +58,13 @@ func _build() -> void:
 	_lines()
 	_roadside()
 	_forest()
+	if theme == "holiday":
+		Holiday.decorate(self)
 
 func _environment() -> void:
+	if theme == "holiday":
+		Holiday.environment(self)
+		return
 	var sky_mat := PanoramaSkyMaterial.new()
 	sky_mat.panorama = load("res://assets/tex/sky.jpg")
 	var sky := Sky.new()
@@ -110,6 +116,9 @@ func _road() -> void:
 	var ground := Util.textured("ground", 0.22, Color(0.72, 0.8, 0.55), Vector3.ZERO, true)
 	var shoulder := Util.textured("shoulder", 0.35, Color(0.55, 0.52, 0.48), Vector3.ZERO, true)
 	var road := Util.textured("road", 0.28, Color(2.1, 2.1, 2.15), Vector3.ZERO, true)
+	if theme == "holiday":  # snow on everything but the asphalt
+		ground = Util.textured("ground", 0.22, Color(1.55, 1.8, 2.4), Vector3.ZERO, true)
+		shoulder = Util.textured("shoulder", 0.35, Color(1.4, 1.6, 2.1), Vector3.ZERO, true)
 	for g in _solid(-250.0, 550.0):
 		var mid := (g.x + g.y) / 2.0
 		Util.collision_box(body, Vector3(PIT_HALF * 2.0, 2, g.y - g.x), Vector3(0, -1, mid))

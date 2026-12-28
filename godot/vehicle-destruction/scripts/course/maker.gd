@@ -106,6 +106,8 @@ func _work() -> void:
 		for key in ["title", "question"]:
 			if job.has(key):
 				args.append("--%s=%s" % [key, job[key]])
+		if _options.has("theme"):
+			args.append("--theme=" + _options.theme)
 		var out := []
 		var code := OS.execute(OS.get_executable_path(), args, out)
 		if code != 0 or not FileAccess.file_exists(avi):

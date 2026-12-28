@@ -79,13 +79,22 @@ func _film_short() -> void:
 
 func course_from_options() -> Dictionary:
 	if options.has("scenario"):
-		return Course.from_file(options.scenario, seed_value)
+		return _themed(Course.from_file(options.scenario, seed_value))
 	var cars: Array = Array(String(options.get("cars", "")).split(",", false))
 	var course := Course.make(options.get("mode", "gauntlet"), seed_value, cars)
 	if options.has("question"):  # the headline on screen; "|" starts a new line
 		course.question = String(options.question).replace("|", "\n")
 	if options.has("title"):
 		course.title = options.title
+	return _themed(course)
+
+## --theme=holiday: the same road on New Year's night
+func _themed(course: Dictionary) -> Dictionary:
+	if options.get("theme", "") == "holiday":
+		course.theme = "holiday"
+		course.hook = "hook_newyear"
+		if not options.has("question"):
+			course.question = "WHO MAKES IT\nTO 2027?"
 	return course
 
 ## Plays a course video live (and records it, when the engine runs with --write-movie).
@@ -94,6 +103,7 @@ func film_course(course: Dictionary, part := "", done: Array = [], meta := "", q
 	_clear_run()
 	menu.visible = false
 	hud.clear()
+	arena.theme = course.get("theme", "")
 	film = CourseDirector.new()
 	film.course = course
 	film.arena = arena
@@ -118,6 +128,7 @@ func stop_film() -> void:
 	sfx.stop_all()
 	camera.rear = false
 	camera.clear_view = false
+	arena.theme = ""
 	arena.configure()
 
 func _show_menu() -> void:

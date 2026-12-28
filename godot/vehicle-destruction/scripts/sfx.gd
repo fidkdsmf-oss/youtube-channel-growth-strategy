@@ -88,7 +88,7 @@ func _ready() -> void:
 	_streams["fail"] = _make(1.1, func(t):
 		var f: float = 260.0 - 130.0 * t
 		return signf(sin(TAU * f * t)) * 0.18 * (1.0 - t / 1.1))
-	for name in _streams.keys() + ["cheer", "bricks"]:
+	for name in _streams.keys() + ["cheer", "bricks", "bells"]:
 		var path: String = LOCAL % name
 		if FileAccess.file_exists(path):
 			var recording := AudioStreamMP3.new()
@@ -137,6 +137,23 @@ func stop_all() -> void:
 	for p in _players:
 		p.stop()
 	engine.stop()
+	sleigh_bells(false)
+
+var _bells: AudioStreamPlayer
+
+## Looping sleigh bells under a New Year video; silent without the recording.
+func sleigh_bells(on: bool) -> void:
+	if on and _streams.has("bells"):
+		if not _bells:
+			_bells = AudioStreamPlayer.new()
+			_bells.bus = "SFX"
+			_bells.volume_db = -12.0
+			add_child(_bells)
+		_streams["bells"].loop = true
+		_bells.stream = _streams["bells"]
+		_bells.play()
+	elif _bells:
+		_bells.stop()
 
 func engine_sound(on: bool, speed := 0.0) -> void:
 	if on and not engine.playing:
