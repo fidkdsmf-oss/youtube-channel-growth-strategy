@@ -33,7 +33,7 @@ var _holiday := false  # New Year cut: short opening, one high camera per car, a
 var _count := 0
 var _subtitles: Subtitles
 var _sky_timer := 0.6
-var _open_shot := 0  # holiday: which opening shot the current car still shows
+var _open_shot := false  # holiday: the current car is still seen from the drone
 
 func _ready() -> void:
 	super()
@@ -443,25 +443,18 @@ func _direct() -> void:
 		_jump_slowed = true
 		_slowmo(0.5, 0.6)
 
-## The second and third car open from another point of view. The first and the last go straight to
-## the chase: a car starts close to its first trial, and a shot from the front would only flash by.
+## Every run is watched from above: a low shot that jumps up a moment later reads as a glitch. The
+## third car opens from the drone, higher still.
 func _opening_shot(i: int) -> void:
-	_open_shot = {1: 2, 2: 3}.get(i, 0)
-	if _open_shot == 2:  # close-up of wheel and headlight
-		camera.angle = 8
-	elif _open_shot == 3:  # drone
+	_open_shot = i == 2
+	if _open_shot:
 		camera.angle = 7
-	camera.snap()
-
-## cuts from the opening shot to the chase before the first trial arrives
-func _direct_opening() -> void:
-	if _open_shot == 0:
-		return
-	if _open_shot == 2 and camera.angle == 8 and attempt.elapsed > 0.55:
-		camera.angle = 6
 		camera.snap()
-	if attempt.front_z() > (23.0 if _open_shot == 2 else 25.0):
-		_open_shot = 0
+
+## comes down from the drone to the chase before the first trial arrives
+func _direct_opening() -> void:
+	if _open_shot and attempt.front_z() > 25.0:
+		_open_shot = false
 		camera.chase()
 		camera.angle = 5
 		camera.snap()
@@ -487,7 +480,7 @@ func _countdown() -> void:
 		sfx.play("tick", 4.0, 1.0 + (3 - seconds) * 0.15)
 		_fireworks(2)
 		if seconds == 2:
-			_open_shot = 0
+			_open_shot = false
 			camera.chase()
 			camera.angle = 9
 			camera.snap()
