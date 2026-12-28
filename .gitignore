@@ -16,3 +16,7 @@ models/
 .env
 *.env
 /town-series-preview.png
+
+# downloaded packages and scratch files
+*.whl
+tmp.*
