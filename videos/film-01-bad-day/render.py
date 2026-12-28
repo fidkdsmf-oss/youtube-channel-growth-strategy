@@ -1,0 +1,17 @@
+"""Рендер кадров сцены. Пример: python render.py s1 --res 720x1280 --spp 12
+   --part 0/3 — каждый третий кадр (для параллельных процессов); готовые кадры пропускаются."""
+import argparse, os, sys, time
+p = argparse.ArgumentParser(); p.add_argument('scene'); p.add_argument('--res', default='720x1280'); p.add_argument('--spp', type=int, default=12); p.add_argument('--part', default='0/1'); p.add_argument('--every', type=int, default=1); p.add_argument('--times', default=''); p.add_argument('--out', default=''); p.add_argument('--threads', type=int, default=0); p.add_argument('--offset', type=int, default=0)
+a = p.parse_args(); ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
+from film.core import *
+from film import cues
+import importlib
+reset_scene(); w, h = map(int, a.res.split('x')); setup_render(w, h, a.spp); sc = bpy.context.scene
+if a.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = a.threads
+mod = importlib.import_module('film.scenes.part1' if a.scene in ('s0', 's1', 's2', 's3') else 'film.scenes.part2'); t0 = time.time(); S_ = getattr(mod, a.scene.upper())(); print('build', round(time.time() - t0, 1), flush=True)
+out = a.out or f'{ROOT}/out/frames/{a.scene}'; os.makedirs(out, exist_ok=True); k, n = map(int, a.part.split('/'))
+fr = [round(float(x) * FPS) for x in a.times.split(',')] if a.times else list(range(a.offset, round(cues.DUR[a.scene] * FPS), a.every))
+for f in fr[k::n]:
+    fn = f'{out}/{f:05d}.jpg'
+    if os.path.exists(fn) and not a.times: continue
+    t0 = time.time(); S_.at(f / FPS); t1 = time.time(); sc.cycles.seed = 7; sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(a.scene, f, 'set', round(t1 - t0, 2), 'render', round(time.time() - t1, 2), flush=True)
