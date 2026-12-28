@@ -12,7 +12,8 @@ void sky() {
 	float up = clamp(EYEDIR.y, 0.0, 1.0);
 	vec3 col = mix(vec3(0.045, 0.075, 0.17), vec3(0.004, 0.008, 0.03), pow(up, 0.5));
 	vec3 cell = floor(EYEDIR * 170.0);
-	col += vec3(step(0.9965, hash(cell)) * hash(cell + 7.0) * 1.3) * smoothstep(0.02, 0.15, up);
+	float dot_shape = smoothstep(0.34, 0.1, length(fract(EYEDIR * 170.0) - 0.5));
+	col += vec3(step(0.993, hash(cell)) * hash(cell + 7.0) * 2.2 * dot_shape) * smoothstep(0.02, 0.15, up);
 	COLOR = col;
 }
 """
@@ -37,18 +38,23 @@ static func environment(parent: Node3D) -> void:
 	env.ssr_enabled = true
 	env.ssr_max_steps = 32
 	env.glow_enabled = true
-	env.glow_intensity = 0.9
-	env.glow_bloom = 0.08
-	env.glow_hdr_threshold = 1.0
+	env.glow_intensity = 0.65
+	env.glow_bloom = 0.03
+	env.glow_hdr_threshold = 1.1
+	env.ssao_radius = 1.1
+	env.ssao_intensity = 2.4
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.07
+	env.adjustment_saturation = 0.98
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.05, 0.08, 0.18)
-	env.fog_density = 0.004
+	env.fog_density = 0.0042
 	env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	parent.add_child(we)
 	var moon := DirectionalLight3D.new()
-	moon.light_energy = 0.42
+	moon.light_energy = 0.55
 	moon.light_color = Color(0.6, 0.72, 1.0)
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 60.0
@@ -158,8 +164,11 @@ static func decorate(arena: Arena) -> void:
 			index += 1
 		z += 12.0
 	for i in COLORS.size():
-		_batch(arena, _glowing(_ball(0.085), COLORS[i], 4.5), bulbs[i])
+		var bulb_mesh := _ball(0.085)
+		bulb_mesh.material = Winter.twinkle(COLORS[i], 3.6)
+		_batch(arena, bulb_mesh, bulbs[i])
 	_batch(arena, star, stars)
+	Winter.build(arena)
 
 ## Snow falling in a box that the caller keeps around the camera.
 static func snow() -> GPUParticles3D:
@@ -201,19 +210,19 @@ static func headlights(vehicle: Vehicle) -> void:
 	_lamp(vehicle, Vector3(0, 3.6, -1.0), Color(0.85, 0.9, 1.0), 1.1, 6.0)  # keeps the car readable at night
 
 ## One burst of sparks in the sky.
-static func firework(parent: Node, pos: Vector3, color: Color) -> void:
+static func firework(parent: Node, pos: Vector3, color: Color, size := 1.0) -> void:
 	var p := GPUParticles3D.new()
 	p.amount = 140
 	p.lifetime = 1.3
 	p.one_shot = true
 	p.explosiveness = 1.0
 	p.local_coords = false
-	p.visibility_aabb = AABB(Vector3(-20, -20, -20), Vector3(40, 40, 40))
+	p.visibility_aabb = AABB(Vector3(-40, -40, -40), Vector3(80, 80, 80))
 	var m := ParticleProcessMaterial.new()
 	m.direction = Vector3.UP
 	m.spread = 180.0
-	m.initial_velocity_min = 5.0
-	m.initial_velocity_max = 8.5
+	m.initial_velocity_min = 5.0 * size
+	m.initial_velocity_max = 8.5 * size
 	m.damping_min = 3.0
 	m.damping_max = 4.0
 	m.gravity = Vector3(0, -3.0, 0)
@@ -224,7 +233,7 @@ static func firework(parent: Node, pos: Vector3, color: Color) -> void:
 	fade.curve = curve
 	m.scale_curve = fade
 	p.process_material = m
-	var spark := _ball(0.13)
+	var spark := _ball(0.13 * size)
 	spark.material = Util.material(color, 0.4, 0.0, 6.0)
 	p.draw_pass_1 = spark
 	parent.add_child(p)
@@ -235,3 +244,40 @@ static func firework(parent: Node, pos: Vector3, color: Color) -> void:
 	tween.tween_property(p.get_child(0), "light_energy", 0.0, 1.0)
 	tween.tween_interval(0.5)
 	tween.tween_callback(p.queue_free)
+
+## Coloured paper raining over the finish, for the celebration.
+static func confetti(parent: Node, at: Vector3) -> void:
+	for i in COLORS.size():
+		var p := GPUParticles3D.new()
+		p.amount = 130
+		p.lifetime = 3.2
+		p.one_shot = true
+		p.explosiveness = 0.55
+		p.local_coords = false
+		p.visibility_aabb = AABB(Vector3(-20, -20, -20), Vector3(40, 40, 40))
+		var m := ParticleProcessMaterial.new()
+		m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		m.emission_box_extents = Vector3(6.0, 0.6, 6.0)
+		m.direction = Vector3.UP
+		m.spread = 80.0
+		m.initial_velocity_min = 1.0
+		m.initial_velocity_max = 5.0
+		m.gravity = Vector3(0, -3.2, 0)
+		m.angle_min = 0.0
+		m.angle_max = 360.0
+		m.angular_velocity_min = -400.0
+		m.angular_velocity_max = 400.0
+		m.particle_flag_rotate_y = true
+		m.turbulence_enabled = false
+		p.process_material = m
+		var paper := QuadMesh.new()
+		paper.size = Vector2(0.14, 0.09)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.albedo_color = COLORS[i]
+		paper.material = mat
+		p.draw_pass_1 = paper
+		p.position = at + Vector3(0, 7.0, 0)
+		parent.add_child(p)
+		p.emitting = true

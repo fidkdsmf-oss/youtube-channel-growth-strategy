@@ -15,7 +15,7 @@ var engine: AudioStreamPlayer
 static func setup_buses() -> void:
 	if AudioServer.get_bus_index("Voice") >= 0:
 		return
-	for bus in ["Voice", "SFX"]:
+	for bus in ["Voice", "SFX", "Engine", "Ambience", "Music"]:
 		AudioServer.add_bus()
 		var i := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(i, bus)
@@ -27,6 +27,10 @@ static func setup_buses() -> void:
 	duck.attack_us = 2000.0
 	duck.release_ms = 260.0
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("SFX"), duck)
+	var soft := duck.duplicate()  # the music steps back further under the narrator
+	soft.threshold = -34.0
+	soft.ratio = 4.0
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Music"), soft)
 	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())
 	AudioServer.set_bus_volume_db(0, -2.0)
 
@@ -99,8 +103,23 @@ func _ready() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_players.append(p)
+	_streams["tick"] = _make(0.35, func(t): return (sin(TAU * 1175.0 * t) + 0.5 * sin(TAU * 2350.0 * t)) * 0.35 * exp(-t * 9.0))
+	var burst := [0.0]
+	_streams["firework"] = _make(1.5, func(t):
+		if t < 0.45:  # the whistle on the way up
+			return sin(TAU * (700.0 + 1500.0 * t) * t) * 0.1 * (t / 0.45)
+		var k: float = t - 0.45
+		burst[0] = lerpf(burst[0], rng.randf_range(-1.0, 1.0), 0.45)
+		var crackle: float = rng.randf_range(-1.0, 1.0) if rng.randf() < 0.02 else 0.0
+		return clampf(burst[0] * exp(-k * 7.0) * 1.3 + sin(TAU * 70.0 * k) * exp(-k * 8.0) * 0.7 + crackle * exp(-k * 2.2), -1.0, 1.0))
+	var grit := [0.0]
+	_tyres = _loop(_looped(1.0, func(t):
+		grit[0] = lerpf(grit[0], rng.randf_range(-1.0, 1.0), 0.22)
+		return grit[0] * (1.1 + 0.35 * sin(TAU * t * 13.0))), "Engine", -20.0)
+	_whine = _loop(_looped(0.5, func(t):
+		return sin(TAU * 224.0 * t) * 0.16 + (fmod(t * 168.0, 1.0) - 0.5) * 0.18), "Engine", -17.0)
 	engine = AudioStreamPlayer.new()
-	engine.bus = "SFX"
+	engine.bus = "Engine"
 	var loop := _make(0.5, func(t):
 		return (fmod(t * 56.0, 1.0) - 0.5) * 0.5 + sin(TAU * 112.0 * t) * 0.2 + rng.randf_range(-0.05, 0.05))
 	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -122,6 +141,75 @@ func _make(length: float, wave: Callable) -> AudioStreamWAV:
 	s.data = data
 	return s
 
+const CHANNELS := ["Voice", "Music", "SFX", "Engine", "Ambience"]
+const SETTINGS := "user://volume.cfg"
+
+## 0..100 per channel, 100 = as mixed
+static func volume(channel: String) -> float:
+	var file := ConfigFile.new()
+	file.load(SETTINGS)
+	return float(file.get_value("volume", channel, 100.0))
+
+static func set_volume(channel: String, percent: float, remember := true) -> void:
+	setup_buses()
+	var i := AudioServer.get_bus_index(channel)
+	AudioServer.set_bus_mute(i, percent <= 0.0)
+	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(percent, 0.1) / 100.0))
+	if remember:
+		var file := ConfigFile.new()
+		file.load(SETTINGS)
+		file.set_value("volume", channel, percent)
+		file.save(SETTINGS)
+
+## A looping player for one of the continuous sounds.
+func _loop(stream: AudioStream, bus: String, volume_db: float) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.bus = bus
+	p.volume_db = volume_db
+	p.stream = stream
+	add_child(p)
+	return p
+
+func _looped(length: float, wave: Callable) -> AudioStreamWAV:
+	var s := _make(length, wave)
+	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	s.loop_end = int(length * RATE)
+	return s
+
+var _wind: AudioStreamPlayer
+var _music: AudioStreamPlayer
+var _whine: AudioStreamPlayer
+var _tyres: AudioStreamPlayer
+
+## Wind over snow and the sleigh bells.
+func winter_ambience(on: bool) -> void:
+	sleigh_bells(on)
+	if on and not _wind:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 21
+		var lp := [0.0, 0.0]
+		_wind = _loop(_looped(6.0, func(t):
+			lp[0] = lerpf(lp[0], rng.randf_range(-1.0, 1.0), 0.05 + 0.03 * sin(TAU * t / 3.0))
+			lp[1] = lerpf(lp[1], lp[0], 0.2)
+			return lp[1] * (2.2 + 1.1 * sin(TAU * t / 6.0))), "Ambience", -15.0)
+	if _wind:
+		if on:
+			_wind.play()
+		else:
+			_wind.stop()
+
+func music(on: bool) -> void:
+	var path := "res://audio/music_newyear.mp3"
+	if on and not _music and ResourceLoader.exists(path):
+		var stream: AudioStreamMP3 = load(path)
+		stream.loop = true
+		_music = _loop(stream, "Music", -10.0)
+	if _music:
+		if on:
+			_music.play()
+		else:
+			_music.stop()
+
 ## sounds that only exist as recordings ("cheer", "bricks") are silent without them
 func play(sound: String, volume := 0.0, pitch := 1.0) -> void:
 	if not _streams.has(sound):
@@ -136,8 +224,9 @@ func play(sound: String, volume := 0.0, pitch := 1.0) -> void:
 func stop_all() -> void:
 	for p in _players:
 		p.stop()
-	engine.stop()
-	sleigh_bells(false)
+	engine_sound(false)
+	winter_ambience(false)
+	music(false)
 
 var _bells: AudioStreamPlayer
 
@@ -146,7 +235,7 @@ func sleigh_bells(on: bool) -> void:
 	if on and _streams.has("bells"):
 		if not _bells:
 			_bells = AudioStreamPlayer.new()
-			_bells.bus = "SFX"
+			_bells.bus = "Ambience"
 			_bells.volume_db = -12.0
 			add_child(_bells)
 		_streams["bells"].loop = true
@@ -160,4 +249,14 @@ func engine_sound(on: bool, speed := 0.0) -> void:
 		engine.play()
 	elif not on and engine.playing:
 		engine.stop()
-	engine.pitch_scale = 0.8 + clampf(speed / 22.0, 0.0, 1.6)
+	for extra in [_tyres, _whine]:
+		if on and not extra.playing:
+			extra.play()
+		elif not on and extra.playing:
+			extra.stop()
+	# three gears: the revs climb, drop at the shift and climb again
+	var gears := clampf(speed / 9.0, 0.0, 2.99)
+	var revs := 0.75 + int(gears) * 0.2 + fmod(gears, 1.0) * 0.55
+	engine.pitch_scale = revs
+	_whine.pitch_scale = revs * 1.01
+	_tyres.volume_db = -30.0 + clampf(speed / 25.0, 0.0, 1.0) * 15.0

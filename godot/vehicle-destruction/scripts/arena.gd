@@ -57,7 +57,8 @@ func _build() -> void:
 	_road()
 	_lines()
 	_roadside()
-	_forest()
+	if theme != "holiday":  # winter has its own forest, see winter.gd
+		_forest()
 	if theme == "holiday":
 		Holiday.decorate(self)
 
@@ -119,6 +120,8 @@ func _road() -> void:
 	if theme == "holiday":  # snow on everything but the asphalt
 		ground = Util.textured("ground", 0.22, Color(1.55, 1.8, 2.4), Vector3.ZERO, true)
 		shoulder = Util.textured("shoulder", 0.35, Color(1.4, 1.6, 2.1), Vector3.ZERO, true)
+		road = road.duplicate()
+		road.roughness = 0.45  # wet and icy: lamps and headlights reflect
 	for g in _solid(-250.0, 550.0):
 		var mid := (g.x + g.y) / 2.0
 		Util.collision_box(body, Vector3(PIT_HALF * 2.0, 2, g.y - g.x), Vector3(0, -1, mid))
@@ -178,6 +181,18 @@ func _gantry(z: float, text: String) -> void:
 	label.position = Vector3(0, 5.55, z - 0.14)
 	label.rotation.y = PI
 	add_child(label)
+	if theme == "holiday":  # the night cameras also look back at the start
+		var back := label.duplicate() as Label3D
+		back.text = "NEW YEAR RACE"
+		back.font_size = 150
+		back.modulate = Color(1.0, 0.82, 0.35)
+		back.position.z = z + 0.14
+		back.rotation.y = 0.0
+		add_child(back)
+		for i in 27:
+			for y in [4.86, 6.2]:
+				Util.box(self, Vector3(0.14, 0.14, 0.08), Vector3(-6.4 + i * 0.49, y, z + 0.17), Color.WHITE).material_override = \
+					Util.material(Color("ffd070") if i % 2 == 0 else Color("ff5a4a"), 0.4, 0.0, 3.0)
 
 func _mesh_of(path: String) -> Mesh:
 	var scene: Node = load(path).instantiate()

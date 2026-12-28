@@ -51,6 +51,9 @@ func _ready() -> void:
 	menu = MainMenu.new()
 	menu.chosen.connect(_on_menu)
 	add_child(menu)
+	for channel in Sfx.CHANNELS:  # saved sliders, or --vol-music=40 and so on
+		var saved := Sfx.volume(channel)
+		Sfx.set_volume(channel, float(options.get("vol-" + channel.to_lower(), saved)), false)
 	_show_menu()
 	if autorun == "short" or autorun == "choose":
 		_film_short()
@@ -92,7 +95,7 @@ func course_from_options() -> Dictionary:
 func _themed(course: Dictionary) -> Dictionary:
 	if options.get("theme", "") == "holiday":
 		course.theme = "holiday"
-		course.hook = "hook_newyear"
+		course.hook = "intro_newyear"
 		if not options.has("question"):
 			course.question = "WHO MAKES IT\nTO 2027?"
 	return course
@@ -163,6 +166,14 @@ func _on_menu(action: String) -> void:
 			var d := film_course(Course.make(menu.mode_id(), menu.scenario_seed(), menu.cars()), "", [], "", false)
 			d.filmed.connect(func(_r):
 				if film == d:
+					_show_menu.call_deferred())
+		"newyear":  # the show tuned for New Year: one winner, and it starts last
+			options["theme"] = "holiday"
+			var show := _themed(Course.make("boom", 12, ["super", "taxi", "mini", "monster"]))
+			options.erase("theme")
+			var night := film_course(show, "", [], "", false)
+			night.filmed.connect(func(_r):
+				if film == night:
 					_show_menu.call_deferred())
 		"surprise":
 			menu.surprise()

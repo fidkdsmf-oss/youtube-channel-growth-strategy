@@ -31,6 +31,9 @@ var _jump_slowed := false
 var _snow: GPUParticles3D
 var _holiday := false  # New Year cut: short opening, one high camera per car, a countdown to the last jump
 var _count := 0
+var _subtitles: Subtitles
+var _sky_timer := 0.6
+var _open_shot := 0  # holiday: which opening shot the current car still shows
 
 func _ready() -> void:
 	super()
@@ -47,6 +50,9 @@ func _ready() -> void:
 	if _holiday:
 		_snow = Holiday.snow()
 		add_child(_snow)
+		_subtitles = Subtitles.new()
+		_subtitles.voice = voice
+		hud.add_child(_subtitles)
 
 func _process(delta: float) -> void:
 	_time += delta / maxf(Engine.time_scale, 0.05)
@@ -57,14 +63,23 @@ func _process(delta: float) -> void:
 		sfx.engine_sound(true, attempt.vehicle.speed())
 	else:
 		sfx.engine_sound(false)
+	if _holiday:  # fireworks far away, all night
+		_sky_timer -= delta / maxf(Engine.time_scale, 0.05)
+		if _sky_timer <= 0.0:
+			_sky_timer = randf_range(0.7, 1.5)
+			var at := Vector3(randf_range(-45.0, 45.0), randf_range(20.0, 34.0), arena.finish_z + randf_range(60.0, 110.0))
+			Holiday.firework(self, at, Holiday.COLORS[randi() % Holiday.COLORS.size()], 2.6)
 
 func _film() -> void:
 	hud.clear()
 	camera.rear = true
 	camera.clear_view = true
-	if arena.theme == "holiday":
-		sfx.sleigh_bells(true)
-	if part in ["", "intro"]:
+	if _holiday:
+		sfx.winter_ambience(true)
+		sfx.music(true)
+	if part in ["", "intro"] and _holiday:
+		await _night_intro()
+	elif part in ["", "intro"]:
 		await _cold_open()
 		await _lineup()
 	else:
@@ -95,6 +110,7 @@ func _spawn_attempt(c: Dictionary, id: String) -> void:
 	attempt.impact.connect(_on_impact)
 	if arena.theme == "holiday":
 		Holiday.headlights(attempt.vehicle)
+		CarDress.attach(attempt.vehicle)
 
 ## The first two seconds: a heavy vehicle goes through glass, explosives and a brick wall at once.
 func _cold_open() -> void:
@@ -121,7 +137,7 @@ func _cold_open() -> void:
 	sfx.play("whoosh", 2.0)
 	voice.say(course.hook)
 	var from := _time
-	while _time < from + 1.7:
+	while _time < from + 1.7 or (voice.busy() and not _holiday):  # never cut the opening line
 		var k := _time - from
 		var jitter := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * 0.22 * clampf(1.0 - (k - 0.35) * 1.8, 0.0, 1.0) \
 			* (1.0 if k > 0.35 else 0.0)
@@ -136,9 +152,6 @@ func _cold_open() -> void:
 
 ## "Choose one": the cells pop in while the camera flies over everything that is waiting.
 func _lineup() -> void:
-	if _holiday:
-		await _quick_pick()
-		return
 	_clear_text()
 	_load_course()
 	_spawn_attempt(course, course.cars[0])
@@ -186,42 +199,81 @@ func _lineup() -> void:
 		await get_tree().process_frame
 	_callout.text = ""
 
-## New Year opening: the four cars and three seconds to choose, over a fast flight.
-func _quick_pick() -> void:
-	_clear_text()
+## New Year opening, as long as the narrator needs: a crash, the four cars on the grid, the
+## road to midnight from above, close past the headlights, then three seconds to choose.
+func _night_intro() -> void:
+	await _cold_open()  # 0 - 1.7 s, the narrator starts here
 	_load_course()
 	_spawn_attempt(course, course.cars[0])
 	attempt.vehicle.visible = false
+	var grid := Node3D.new()
+	add_child(grid)
+	for i in course.cars.size():
+		var v := Vehicle.new()
+		v.setup(course.cars[i])
+		v.position = Vector3(3.75 - i * 2.5, 0.1, 0)
+		grid.add_child(v)
+		Holiday.headlights(v)
 	camera.mode = "manual"
+	camera.target = attempt.vehicle
 	cells.visible = true
 	cells.hide_all()
-	_title.add_theme_font_size_override("font_size", 130)
-	_title.text = "PICK ONE"
+	_title.text = course.question
 	_event("lineup")
-	sfx.play("boom")
-	voice.interrupt()
-	voice.say("choose", 0.6)
-	var from := _time
+	sfx.play("whoosh", -2.0, 0.8)
+	# front of the grid: the four cars come into view one by one
 	var popped := 0
-	var shown := 4
-	var end_z: float = maxf(20.0, course.trials[-1].z - 14.0)
-	while _time < from + 1.8:
-		var k := _time - from
-		if popped < course.cars.size() and k >= popped * 0.12:
+	var from := _time
+	await _shot(2.3, func(k: float) -> void:
+		if popped < course.cars.size() and _time - from >= popped * 0.2:
 			cells.pop(popped)
 			popped += 1
-			sfx.play("whoosh", -8.0, 1.5)
-		var number := 3 - int(k / 0.6)
+			sfx.play("whoosh", -10.0, 1.5)
+		camera.global_position = Vector3(2.5 - k * 2.0, 4.2 - k * 0.8, 21.0 - k * 3.5)
+		camera.look_at(Vector3(0, 1.0, 0)))
+	# midnight is coming: drone over the far end of the road
+	sfx.play("whoosh", -4.0, 0.7)
+	var end: float = arena.finish_z
+	await _shot(1.7, func(k: float) -> void:
+		camera.global_position = Vector3(15.0 - k * 10.0, 19.0 - k * 5.0, end - 42.0 + k * 22.0)
+		camera.look_at(Vector3(0, 6.0, end + 30.0)))
+	# low past the headlights until the line is over
+	sfx.play("whoosh", -4.0, 1.1)
+	var start := _time
+	while voice.busy() or _time < start + 1.6:
+		var k := smoothstep(0.0, 1.0, (_time - start) / 2.0)
+		camera.global_position = Vector3(-6.0 + k * 9.0, 1.1 + k * 0.4, 7.0)
+		camera.look_at(Vector3(-3.0 + k * 4.0, 0.9, 0))
+		await get_tree().process_frame
+	# three, two, one
+	_title.add_theme_font_size_override("font_size", 130)
+	_title.text = "PICK ONE"
+	_event("pick")
+	var shown := 4
+	await _shot(1.8, func(k: float) -> void:
+		var number := 3 - int(k * 3.0)
 		if number < shown and number > 0:
 			shown = number
-			_callout.text = str(number)
-			_callout.add_theme_font_size_override("font_size", 220)
-			_callout.add_theme_color_override("font_color", Color("ffd21a"))
-			hud.pop(_callout)
-		camera.global_position = Vector3(0, 9.6, lerpf(8.0, end_z, smoothstep(0.0, 1.0, k / 1.8)))
-		camera.look_at(Vector3(0, 0.3, camera.global_position.z + 19.0))
-		await get_tree().process_frame
+			_big_number(number)
+			sfx.play("tick", 2.0, 1.0 + (3 - number) * 0.12)
+		camera.global_position = Vector3(0, 4.0 - k * 0.6, -16.5 + k * 1.5)
+		camera.look_at(Vector3(0, 1.0, 6.0)))
 	_callout.text = ""
+	sfx.play("go")
+	grid.queue_free()
+
+## runs `step` with 0..1 every frame for `seconds` of video
+func _shot(seconds: float, step: Callable) -> void:
+	var from := _time
+	while _time < from + seconds:
+		step.call((_time - from) / seconds)
+		await get_tree().process_frame
+
+func _big_number(number: int) -> void:
+	_callout.text = str(number)
+	_callout.add_theme_font_size_override("font_size", 230)
+	_callout.add_theme_color_override("font_color", Color("ffd21a"))
+	hud.pop(_callout)
 
 ## weights matter where there is a bridge
 func _weights() -> void:
@@ -248,6 +300,8 @@ func _car(i: int) -> void:
 	_count = 0
 	camera.chase()
 	camera.snap()
+	if _holiday:
+		_opening_shot(i)
 	_title.add_theme_font_size_override("font_size", 72)
 	_title.text = course.question
 	cells.visible = true
@@ -263,8 +317,15 @@ func _car(i: int) -> void:
 	attempt.cleared.connect(_progress)
 	attempt.finished.connect(func(r): _result = r)
 	voice.interrupt()
-	voice.say("last" if i == course.cars.size() - 1 else "n%d" % (i + 1), 0.6)
-	voice.say("car_" + id, 2.0)
+	# one short line, so that it is over before the car's result is called
+	if not _holiday:
+		voice.say("last" if i == course.cars.size() - 1 else "n%d" % (i + 1), 0.6)
+		voice.say("car_" + id, 2.0)
+	elif i == course.cars.size() - 1:
+		voice.say("last", 0.6)
+		voice.say("car_" + id, 2.0)
+	else:
+		voice.say("car_" + id, 0.6)
 	sfx.play("whoosh")
 	attempt.go()
 	_event("start_" + id)
@@ -340,6 +401,7 @@ func _direct() -> void:
 			camera.stand_at(Vector3(9.5, 6.0, at.z + 0.5))
 		return
 	if _holiday:
+		_direct_opening()
 		_countdown()
 		return
 	if camera.mode == "station" and at.z > _station_z + 2.5:
@@ -377,28 +439,90 @@ func _direct() -> void:
 		_jump_slowed = true
 		_slowmo(0.5, 0.6)
 
-## 3-2-1 before the last car reaches the last jump
+## every car starts from a different point of view
+func _opening_shot(i: int) -> void:
+	_open_shot = 1 + i % 4
+	match _open_shot:
+		1:  # low in the road, the car rushes at the lens
+			camera.stand_at(Vector3(2.4, 0.8, 19.0))
+		2:  # close-up of wheel and headlight
+			camera.angle = 8
+		3:  # drone
+			camera.angle = 7
+		4:
+			camera.stand_at(Vector3(-2.8, 0.9, 19.0))
+	camera.snap()
+
+## cuts from the opening shot to the chase before the first trial arrives
+func _direct_opening() -> void:
+	if _open_shot == 0:
+		return
+	var front := attempt.front_z()
+	if _open_shot == 2 and camera.angle == 8 and attempt.elapsed > 0.75:
+		camera.angle = 6
+		camera.snap()
+	var until: float = [0.0, 13.0, 23.0, 24.0, 13.0][_open_shot]
+	if front > until:
+		_open_shot = 0
+		camera.chase()
+		camera.angle = 5
+		camera.snap()
+
+## 3-2-1 until the last car comes down on the far side of the lava: midnight
 func _countdown() -> void:
-	if attempt.car_id != course.cars[-1]:
+	if attempt.car_id != course.cars[-1] or attempt.state != "running":
 		return
 	var last: Obstacle = attempt.obstacles[-1]
-	var left := last.position.z + ObLava.RAMP - attempt.front_z()
+	var front := attempt.front_z()
+	if front > last.position.z + ObLava.RAMP - 1.0 and camera.angle != 3:
+		camera.angle = 3
+		camera.snap()
+	var left := last.position.z + last.length - front
 	if left <= 0.0:
-		if _count > 0:
-			_count = -1
-			_callout.text = ""
-			camera.angle = 3
 		return
-	var seconds := ceili(left / maxf(8.0, attempt.vehicle.speed()))
+	var seconds := ceili(left / maxf(10.0, attempt.vehicle.speed()))
 	if seconds <= 3 and (_count == 0 or seconds < _count):
 		if _count == 0:
 			_event("countdown")
 		_count = seconds
-		_callout.text = str(seconds)
-		_callout.add_theme_font_size_override("font_size", 240)
-		_callout.add_theme_color_override("font_color", Color("ffd21a"))
-		hud.pop(_callout)
-		sfx.play("boom", -4.0, 1.4)
+		_big_number(seconds)
+		sfx.play("tick", 4.0, 1.0 + (3 - seconds) * 0.15)
+		_fireworks(2)
+		if seconds == 2:
+			_open_shot = 0
+			camera.chase()
+			camera.angle = 9
+			camera.snap()
+
+## midnight: the year lights up, paper rains, the sky fills, the camera rises over it all
+func _celebrate() -> void:
+	_clear_text()
+	_callout.text = ""
+	hud.confetti.emitting = true
+	var car := attempt.vehicle.global_position
+	var end: float = arena.finish_z
+	camera.mode = "manual"
+	_title.add_theme_font_size_override("font_size", 120)
+	_title.text = "HAPPY 2027!"
+	hud._place_banner(560, 240)
+	hud.banner_text.add_theme_font_size_override("font_size", 62)
+	hud.banner_text.text = "COMMENT YOUR NUMBER"
+	hud.banner.scale = Vector2.ONE
+	hud.banner.visible = true
+	Holiday.confetti(self, Vector3(0, 0, car.z + 6.0))
+	Holiday.confetti(self, Vector3(0, 0, car.z - 8.0))
+	_fireworks(14)
+	sfx.play("cheer", 0.0)
+	sfx.play("win", -4.0)
+	voice.say("cta_newyear")
+	_event("endcard")
+	var from := _time
+	while _time < from + 4.5 or voice.busy():
+		var k := smoothstep(0.0, 1.0, (_time - from) / 4.5)
+		camera.global_position = Vector3(4.0 - k * 9.0, 6.0 + k * 5.0, car.z - 20.0 - k * 8.0)
+		camera.look_at(Vector3(0, 11.0, end + 34.0))
+		await get_tree().process_frame
+	await _wait(0.6)  # let the last word ring out
 
 func _car_end(i: int) -> void:
 	var won: bool = _result.success
@@ -426,14 +550,21 @@ func _car_end(i: int) -> void:
 	if won:
 		sfx.play("cheer", -2.0)
 		_fireworks(3)
+	if _holiday and i == course.cars.size() - 1:
+		Winter.light_up(arena)
+		_event("midnight")
 	voice.interrupt()
 	voice.say("res_win" if won else FALL_VOICE.get(_result.reason, "res_wrecked"), 0.6)
-	if not won and _result.cleared == total - 1:
+	if not won and _result.cleared == total - 1 and not _holiday:
 		voice.say("res_close", 2.0)
 	await _wait(0.5)
 	Engine.time_scale = 1.0
 	if i < course.cars.size() - 1:
 		await _wait(0.65)
+		return
+	if _holiday:
+		await _wait(1.1)
+		await _celebrate()
 		return
 	hud.confetti.emitting = true
 	await _wait(0.9)
@@ -441,14 +572,13 @@ func _car_end(i: int) -> void:
 	hud._place_banner(590, 340)
 	hud.banner_text.add_theme_font_size_override("font_size", 64)
 	hud.banner_text.text = "DID YOU GUESS RIGHT?\n\nCOMMENT YOUR NUMBER"
-	if arena.theme == "holiday":
-		hud.banner_text.text = "HAPPY NEW YEAR!\n\nCOMMENT YOUR NUMBER"
-		_fireworks(8)
 	hud.banner.scale = Vector2.ONE
 	hud.banner.visible = true
-	voice.say("cta_newyear" if arena.theme == "holiday" else ("cta_guess" if int(course.seed) % 2 else "cta_which"))
+	voice.say("cta_guess" if int(course.seed) % 2 else "cta_which")
 	_event("endcard")
 	await _wait(2.5)
+	while voice.busy():
+		await get_tree().process_frame
 
 ## New Year videos only: bursts ahead of the camera, one after another.
 func _fireworks(count: int) -> void:
@@ -458,7 +588,7 @@ func _fireworks(count: int) -> void:
 		var ahead := -camera.global_basis.z
 		ahead.y = 0.0
 		var at := camera.global_position + ahead.normalized() * randf_range(16.0, 26.0) \
-			+ camera.global_basis.x * randf_range(-6.0, 6.0) + Vector3(0, randf_range(-1.0, 3.0), 0)
+			+ camera.global_basis.x * randf_range(-6.0, 6.0) + Vector3(0, randf_range(2.0, 6.0), 0)
 		get_tree().create_timer(0.02 + i * 0.28, false).timeout.connect(func():
 			Holiday.firework(self, at, Holiday.COLORS[i % Holiday.COLORS.size()])
-			sfx.play("explosion", -14.0, randf_range(1.5, 1.9)))
+			sfx.play("firework", -5.0, randf_range(0.85, 1.25)))

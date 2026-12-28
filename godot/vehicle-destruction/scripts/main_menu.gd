@@ -14,9 +14,9 @@ var status: Label
 
 func _ready() -> void:
 	var box := VBoxContainer.new()
-	box.position = Vector2(90, 90)
+	box.position = Vector2(90, 30)
 	box.size = Vector2(900, 0)
-	box.add_theme_constant_override("separation", 22)
+	box.add_theme_constant_override("separation", 12)
 	add_child(box)
 	_head(box, "WRECK TRIALS", 104, Color("ffd21f"))
 	_head(box, "CHALLENGE", 44, Color.WHITE)
@@ -52,8 +52,9 @@ func _ready() -> void:
 	seed_box.custom_minimum_size = Vector2(300, 80)
 	seed_box.get_line_edit().add_theme_font_size_override("font_size", 48)
 	row.add_child(seed_box)
+	box.add_child(_button("NEW YEAR RACE 2027", "newyear", Vector2(900, 96), 52))
 	for b in BUTTONS:
-		box.add_child(_button(b[0], b[1], Vector2(900, 110), 52))
+		box.add_child(_button(b[0], b[1], Vector2(900, 84), 46))
 	_head(box, "FREE DRIVE", 40, Color(0.8, 0.85, 0.95))
 	picker = OptionButton.new()
 	for id in VehicleCatalog.ORDER:
@@ -66,6 +67,22 @@ func _ready() -> void:
 	box.add_child(classic)
 	for b in CLASSIC:
 		classic.add_child(_button(b[0], b[1], Vector2(286, 90), 40))
+	var mixer := GridContainer.new()
+	mixer.columns = 2
+	mixer.add_theme_constant_override("h_separation", 30)
+	box.add_child(mixer)
+	for channel in Sfx.CHANNELS:
+		var name := Label.new()
+		name.text = {"SFX": "EFFECTS"}.get(channel, channel.to_upper())
+		name.custom_minimum_size = Vector2(300, 40)
+		name.add_theme_font_size_override("font_size", 32)
+		mixer.add_child(name)
+		var slider := HSlider.new()
+		slider.max_value = 100
+		slider.value = Sfx.volume(channel)
+		slider.custom_minimum_size = Vector2(560, 40)
+		slider.value_changed.connect(func(v: float): Sfx.set_volume(channel, v))
+		mixer.add_child(slider)
 	status = _head(box, "", 34, Color.WHITE)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.custom_minimum_size = Vector2(900, 0)

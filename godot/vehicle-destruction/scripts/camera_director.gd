@@ -37,6 +37,9 @@ func _ready() -> void:
 	attr.dof_blur_amount = 0.04
 	attributes = attr
 
+func _side_of() -> float:
+	return -1.0 if lateral < 0.0 else 1.0
+
 func follow(v: Vehicle) -> void:
 	target = v
 	mode = "intro"
@@ -100,6 +103,18 @@ func _process(delta: float) -> void:
 		elif angle == 5:  # high enough that stacks of barrels never stand in front of the car
 			want = p + Vector3(lateral, 9.2, -9.5) * size
 			look = p + Vector3(0, 0.3, 6.5)
+		elif angle == 6:  # low, tracking beside the car
+			want = p + Vector3(6.2 * _side_of(), 1.1, 0.6) * size
+			look = p + Vector3(0, 1.0, 1.2)
+		elif angle == 7:  # drone, almost straight above
+			want = p + Vector3(0, 17.0, -4.0) * size
+			look = p + Vector3(0, 0, 4.0)
+		elif angle == 8:  # close-up of the front wheel and headlight
+			want = p + Vector3((target.size.x * 0.5 + 1.8) * _side_of(), 0.75, target.front_offset + 1.3)
+			look = p + Vector3(target.size.x * 0.3 * _side_of(), 0.6, target.front_offset * 0.45)
+		elif angle == 9:  # behind and low, looking up the road at midnight
+			want = p + Vector3(2.4, 2.7, -8.0) * size
+			look = p + Vector3(0, 2.4, 14.0)
 		elif angle == 3:  # jumps: behind and to one side, rising with the car
 			want = p + Vector3(5.4, 4.6, -10.0) * size
 			look = p + Vector3(0, 0.3, 6.0)
@@ -118,9 +133,9 @@ func _process(delta: float) -> void:
 	# keep up with fast vehicles along the track axis
 	if mode == "chase":
 		pos.z = want.z  # never lag behind along the track, or the car leaves the narrow 9:16 frame
-	pos.y = maxf(pos.y, 0.9)
+	pos.y = maxf(pos.y, 0.6)
 	if clear_view:
-		var blocked := mode == "chase" and _view_blocked(pos, p + Vector3(0, target.size.y * 0.6, 0))
+		var blocked := mode == "chase" and angle < 6 and _view_blocked(pos, p + Vector3(0, target.size.y * 0.6, 0))
 		_lift = move_toward(_lift, 3.5 if blocked else 0.0, real * (9.0 if blocked else 3.0))
 		pos.y += _lift
 		_hide_close_debris(pos)
