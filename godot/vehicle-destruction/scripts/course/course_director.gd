@@ -218,6 +218,7 @@ func _night_intro() -> void:
 	camera.target = attempt.vehicle
 	cells.visible = true
 	cells.hide_all()
+	_title.add_theme_font_size_override("font_size", 72)  # two lines, clear of the boxes
 	_title.text = course.question
 	_event("lineup")
 	sfx.play("whoosh", -2.0, 0.8)

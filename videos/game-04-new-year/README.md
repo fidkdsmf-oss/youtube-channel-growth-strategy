@@ -1,6 +1,6 @@
 # New Year #1: Which Car Makes It to 2027?
 
-`final.mp4`: 1080x1920, 30 fps, 22.6 s, -14 LUFS, with our own "Jingle Bells" arrangement (make_music.py, last 22.6 s of the track). `final_nomusic.mp4` is the same without it. Neither is committed. **Waiting for approval, not scheduled.**
+`final.mp4`: 1080x1920, 30 fps, 31.2 s, -14 LUFS. Music (own "Jingle Bells" arrangement) and subtitles are rendered inside the game. Not committed. **Waiting for approval, not scheduled.**
 
 Render: `godot --path godot/vehicle-destruction --write-movie out.avi --fixed-fps 30 --resolution 1080x1920 -- --autorun=course --mode=boom --seed=12 --cars=super,taxi,mini,monster --theme=holiday`
 
@@ -36,4 +36,4 @@ Scenario: mode=boom seed=12 cars=super,taxi,mini,monster
 
 ## Sounds
 
-Narration: ElevenLabs (paid plan). Effects and sleigh bells: Epidemic Sound, downloaded again on 2026-12-28 for this version only, do not reuse.
+Narration: ElevenLabs (paid plan). Effects and sleigh bells: Epidemic Sound, downloaded for this video only, do not reuse.
