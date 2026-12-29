@@ -101,8 +101,24 @@ def shimmer():
 BEDS = {'birds': birds, 'cafe': cafe, 'street': street, 'wind': wind, 'streetwarm': lambda d: birds(d) + street(d) * .4}
 LEVEL = dict(tower=.10, bikebell=.07, birds=.5, cafe=.28, street=.4, wind=.35, streetwarm=.4, alarm=.34, thud=.95, smash=.6, bell=.22, shimmer=.12, heart=.5, slam=.7, carpass=.6, bigsplash=.75, splash=.5, brush=.22, cup=.2, keys=.35, spill=.5, heel=.22, step=.3, drip=.4, clack=.35, horn=.3, doorsoft=.5, steam=.25, pour=.3, grind=.3, creak=.35, whoosh=.3, cloth=.3, sigh=.3)
 
+EP = os.environ.get('EP')
+def sfx_lists(files, pat):
+    out = []
+    for f in files:
+        for c in ast.parse(open(f'{ROOT}/film/scenes/{f}.py', encoding='utf8').read()).body:
+            if isinstance(c, ast.ClassDef) and re.fullmatch(pat, c.name):
+                for a in c.body:
+                    if isinstance(a, ast.Assign) and a.targets[0].id == 'SFX': out += [(c.name.lower(), *e) for e in ast.literal_eval(a.value)]
+    return out
+def events_ep():
+    """Звуки второй серии: новые сцены + куски из первого фильма со сдвигом."""
+    out = sfx_lists(('ep',), r'E_\w+'); old = sfx_lists(('part1',), r'S\d')
+    for clip, (src, off) in cues.CLIPS.items():
+        out += [(clip, t - off, n, g) for sc, t, n, g in old if sc == src and -3 < t - off < cues.DUR[clip] - .2]
+    return out + [('e_book', .2, 'birds', .5), ('e_book', 1.75, 'creak', .4), ('e_book', 3.4, 'shimmer', 1.)]
 def events():
     """Читает списки SFX из исходников сцен, не запуская Blender."""
+    if EP: return events_ep()
     out = []
     for f in ('part1', 'part2'):
         for c in ast.parse(open(f'{ROOT}/film/scenes/{f}.py', encoding='utf8').read()).body:
@@ -112,6 +128,14 @@ def events():
     return out + [('s0', .2, 'birds', .0), ('s0', 1.75, 'creak', .4), ('s0', 2.1, 'page', 1.), ('s0', 2.5, 'page', .8), ('s0', 2.85, 'page', .8), ('s0', 3.4, 'shimmer', 1.)]
 def page(d=.55): t = tt(d); return (bp(noise(d), 900, 7000) * swell(d, .7) * .6 + bp(noise(d), 200, 900) * swell(d, 1.6) * .3) * (1 + .5 * np.sin(t * 60 + 9 * t * t))
 LEVEL['page'] = .3
+def room(d): return lpf(noise(d), 160) * .12 + birds(d) * .12
+def restaurant(d): return cafe(d) * .8 + lpf(noise(d), 120) * .05
+def washing(d): return water(min(d, 2.1)) if d < 2.2 else np.pad(water(2.1), (0, int(d * SR) - int(2.1 * SR)))
+def jump(): t = tt(.55); return np.sin(2 * np.pi * np.cumsum(220 + 900 * t) / SR) * swell(.55, .6) * .4 + whoosh(.55) * .7
+def ding(): return norm(modes([(1568, 1), (2350, .5), (3136, .3)], 1.1, 4.5))
+def pop(): t = tt(.14); return np.sin(2 * np.pi * np.cumsum(350 + 3200 * t) / SR) * np.exp(-t * 22)
+BEDS.update(room=room, restaurant=restaurant, washing=washing)
+LEVEL.update(room=.5, restaurant=.3, washing=.4, jump=.4, ding=.2, pop=.3)
 
 # ------------------------------------------------------------- музыка
 A4 = 440.; m2f = lambda m: A4 * 2 ** ((m - 69) / 12)
@@ -163,6 +187,50 @@ def music():
     lyric(s['s8'] - .1, c.TOTAL - .4, 72, ['C', 'G', 'Am', 'F', 'C', 'F', 'C'], 1.25, THEME); [add(b, celesta(n, 1), c.TOTAL - 2.6 + i * .17, .1) for i, n in enumerate((72, 76, 79, 84, 88))]
     return b
 
+def music_ep():
+    b = np.zeros(N); s = START; T = cues.TOTAL
+    def comic(t0, t1, bpm, prog, v=1., mel=True):
+        q = 60 / bpm; t = t0; i = 0; mm = [0, 4, 7, 4, 9, 7, 4, 2]
+        while t < t1 - q:
+            ch = C[prog[(i // 4) % len(prog)]]; add(b, pizz(ch[0] + (0 if i % 2 == 0 else 7 if i % 4 == 1 else 12), 1.), t, .3 * v)
+            if i % 2: [add(b, pizz(n + 0, .6), t, .12 * v) for n in ch[1:]]
+            if mel and i % 8 in (0, 2, 3, 5, 6): add(b, pizz(ch[1] + 12 + mm[i % 8] % 12, .8), t, .16 * v); add(b, celesta(ch[1] + 24 + mm[i % 8] % 12, .5), t, .05 * v)
+            t += q; i += 1
+    def lyric(t0, t1, bpm, prog, v=1., mel=None):
+        q = 60 / bpm; bars = int(math.ceil((t1 - t0) / (4 * q)))
+        for i in range(bars):
+            ch = C[prog[i % len(prog)]]; t = t0 + i * 4 * q
+            if t > t1 - .3: break
+            add(b, pad([ch[0], *ch[1:]], min(4 * q + .9, t1 - t + .8)), t, .32 * v)
+            for j, n in enumerate((ch[0], ch[1], ch[2], ch[3], ch[1] + 12, ch[3], ch[2], ch[1])):
+                if t + j * q / 2 < t1: add(b, piano(n, 1.7), t + j * q / 2, .14 * v)
+        if mel:
+            t = t0
+            for n, l in mel * 8:
+                if t + l * q > t1: break
+                if n: add(b, flute(n, l * q * .97), t, .12 * v); add(b, piano(n, 1.6), t, .13 * v)
+                t += l * q
+    def run(t, notes, g=.09, dt=.12): [add(b, celesta(n, 1), t + i * dt, g) for i, n in enumerate(notes)]
+    LOVE = [(81, 2), (79, 1), (77, 1), (79, 2), (76, 2)]; WALK = [(76, 1), (79, 1), (84, 2), (81, 1), (79, 3)]
+    lyric(.1, s['m1'] + 1.2, 84, ['C', 'F'], .8, WALK); run(.3, (72, 76, 79, 84, 88, 91), .09, .16)
+    comic(s['m1'] + 1.4, s['m1'] + 6.0, 112, ['C', 'G7'], .5, False); comic(s['m1'] + 8.4, s['m2'] - .1, 104, ['Am', 'E'], .6)
+    comic(s['m2'] + .2, s['e_break'] - .1, 116, ['C', 'Am', 'F', 'G7'], .8)
+    lyric(s['e_break'], s['m3'], 84, ['C', 'Em', 'F', 'G'], .65, WALK)
+    comic(s['m3'] + .2, s['e_wake'] - .2, 124, ['C', 'F', 'G7', 'C'], .85)
+    lyric(s['e_wake'] + .4, s['e_wash'] + .2, 66, ['F', 'C', 'Dm', 'G7'], .8, LOVE)
+    comic(s['e_wash'] + .3, s['e_tea'], 100, ['C', 'Am', 'F', 'G7'], .6); run(s['e_dress'] + 3.6, (79, 84, 88, 91))
+    lyric(s['e_tea'], s['e_shop'] + .2, 76, ['C', 'Em', 'F', 'G'], .7, WALK)
+    comic(s['e_shop'] + .3, s['e_shop'] + 6.0, 120, ['C', 'F', 'G7', 'C'], .85); lyric(s['e_shop'] + 6.0, s['e_shop'] + 17.6, 80, ['F', 'C', 'Dm', 'G7'], .5); run(s['e_shop'] + 17.0, (76, 81, 84, 88))
+    comic(s['e_shop'] + 18.0, s['e_shop'] + 22.3, 126, ['Am', 'G7'], .75); run(s['e_shop'] + 23.25, (72, 79, 84, 91), .11, .08); comic(s['e_shop'] + 24.0, s['e_cafe'] - .1, 112, ['C', 'F'], .65)
+    lyric(s['e_cafe'], s['e_cafe'] + 20.0, 78, ['F', 'C', 'Dm', 'G7'], .55); comic(s['e_cafe'] + 20.0, s['e_ready'] - .1, 118, ['C', 'F', 'G7', 'C'], .8)
+    lyric(s['e_ready'] + .1, s['e_r1'] + .2, 70, ['Am', 'F', 'C', 'G'], .75, THEME)
+    lyric(s['e_r1'] + .2, s['e_r1'] + 8.0, 68, ['C', 'Em', 'F', 'G'], .55); run(s['e_r1'] + 8.0, (77, 81, 84, 88, 93), .09)
+    lyric(s['e_r1'] + 8.4, s['e_r2'] + .2, 66, ['F', 'G', 'Em', 'Am'], 1.0, LOVE)
+    lyric(s['e_r2'] + .2, s['e_r2'] + 23.4, 76, ['C', 'Em', 'F', 'G', 'Am', 'F', 'C', 'G7'], .55); lyric(s['e_r2'] + 23.4, s['e_r2'] + 29.8, 60, ['F', 'Fm', 'C', 'G7'], .85, LOVE); run(s['e_r2'] + 28.2, (84, 88, 91, 96), .07, .18)
+    lyric(s['e_r2'] + 29.8, s['e_end'] + .2, 84, ['C', 'G', 'Am', 'F'], .65, WALK)
+    lyric(s['e_end'] + .2, T - .4, 72, ['C', 'G', 'Am', 'F', 'C', 'F', 'C'], 1.25, THEME); run(T - 2.6, (72, 76, 79, 84, 88), .1, .17)
+    return b
+
 def ir(d, k): x = noise(d) * dec(d, k); return lpf(x, 5200) / np.sqrt((x ** 2).sum())
 def wet(x, d, k, g): L = fftconvolve(x, ir(d, k))[:len(x)]; R = fftconvolve(x, ir(d, k))[:len(x)]; return np.stack([x + L * g, x + R * g], 1)
 
@@ -170,10 +238,11 @@ def main():
     fx, bed, vo = np.zeros(N), np.zeros(N), np.zeros(N)
     for sc, t, name, g in events():
         if g <= 0: continue
-        t0 = START[sc] + t; lv = g * LEVEL.get(name, .4)
+        cut = max(0., -t); t += cut; t0 = START[sc] + t; lv = g * LEVEL.get(name, .4)
         if name in BEDS: d = cues.DUR[sc] - t if name != 'birds' or sc != 's1' else 5.; add(bed, loop(d, BEDS[name]), t0, lv)
-        else: x = globals()[name](); add(fx, x, t0, lv)
-    for s_ in cues.ORDER[2:]: add(fx, page(), START[s_] + .02, .3)                  # перелистывание между сценами
+        else: x = globals()[name]()[int(cut * SR):]; add(fx, x, t0, lv) if len(x) else None
+    for s_ in cues.ORDER[1:]:
+        if s_ not in cues.SOFT and s_ != 's1': add(fx, page(), START[s_] + .02, .3)                  # перелистывание между сценами
     duck = np.zeros(N)
     for sc, t, f, a, b_, who, _ in cues.VOICE:
         x, sr = sf.read(f'{ROOT}/audio/voice/{f}.mp3'); x = x if x.ndim == 1 else x.mean(1); x = x[int(a * sr):int(b_ * sr)]; x = resample_poly(x, SR // 100, sr // 100) if sr != SR else x
@@ -181,8 +250,8 @@ def main():
     for sc, t, f, a, b_, who, st in cues.LAUGH:                # живой смех и возгласы — тише речи, с естественной динамикой
         x, sr = sf.read(f'{ROOT}/audio/voice/{f}.mp3'); x = x if x.ndim == 1 else x.mean(1); x = x[int(a * sr):int(b_ * sr)]; x = resample_poly(x, SR // 100, sr // 100) if sr != SR else x
         x = hpf(fade(x, .02, .18), 90); lvl = np.sqrt(np.mean(x[np.abs(x) > np.abs(x).max() * .08] ** 2)); add(vo, np.tanh(x / lvl * .15) * dict(gasp=.75, giggle=.75, chuckle=.7).get(st, .95), START[sc] + t); i = int((START[sc] + t) * SR); duck[max(0, i - SR // 8):i + len(x)] = np.maximum(duck[max(0, i - SR // 8):i + len(x)], .5)
-    k = np.ones(SR // 5) / (SR // 5); duck = fftconvolve(duck, k, 'same'); mus = music()
+    k = np.ones(SR // 5) / (SR // 5); duck = fftconvolve(duck, k, 'same'); mus = music_ep() if EP else music()
     mix = wet(mus * .62, 2.2, 2.8, .5) * (1 - .52 * duck)[:, None] + wet(bed, .6, 8, .2) * (1 - .35 * duck)[:, None] + wet(fx * .75, .9, 6.5, .22) + wet(vo, .5, 11, .10) * 1.5
-    n = int(1.6 * SR); mix[-n:] *= (np.linspace(1, 0, n) ** 1.3)[:, None]; mix = np.tanh(mix * 1.15) / np.tanh(1.15); mix *= .89 / np.abs(mix).max(); os.makedirs(f'{ROOT}/out', exist_ok=True); sf.write(f'{ROOT}/out/audio.wav', mix.astype(np.float32), SR)
+    n = int(1.6 * SR); mix[-n:] *= (np.linspace(1, 0, n) ** 1.3)[:, None]; mix = np.tanh(mix * 1.15) / np.tanh(1.15); mix *= .89 / np.abs(mix).max(); os.makedirs(f'{ROOT}/out', exist_ok=True); sf.write(f"{ROOT}/out/{'audio_ep' if EP else 'audio'}.wav", mix.astype(np.float32), SR)
     r = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print('длительность', round(len(mix) / SR, 2), 'RMS дБ', round(r(mix), 1), 'голос', round(r(vo[duck > .5]), 1), 'музыка под голосом', round(r(mus[duck > .5] * .62 * .48), 1))
 if __name__ == '__main__': main()

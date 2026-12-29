@@ -44,7 +44,7 @@ class Motes:
         for o, (x, y, z, ph) in zip(s.o, s.p): o.location = (x + math.sin(t * .4 + ph) * .3 * k, y + math.cos(t * .33 + ph * 2) * .3 * k, z + math.sin(t * .27 + ph * 3) * .25 * k); show(o, vis)
 
 # ================================================================= книга
-def book(page_img=None):
+def book(page_img=None, title=(('День,', .5), ('который', .42), ('изменил', .42), ('мою жизнь', .4))):
     S_ = NS(); World(0xe0b98c, 0x8f98b8, .55); b = Build()
     for i in range(7): b.box(12, 1.5, .3, wood(0x8a5a34, 'x', .45), 0, -4 + i * 1.52, -.3, .03)
     b.obj('desk'); C = cloth(0x5b8494, .2); gold = metal(0xd9ac55, .3); W, H, TH = 3.1, 4.6, .5
@@ -57,7 +57,7 @@ def book(page_img=None):
     for qx in (-1, 1):
         for qy in (-1, 1): b.add(g_tube([(W / 2 + qx * (W / 2 - .42 - .16 * math.cos(a) * (1 - a / 9)), qy * (H / 2 - .5 - .16 * math.sin(a) * (1 - a / 9)), .085) for a in np.linspace(0, 7, 40)], .014, 6), gold)
     b.add(g_tube([(W / 2 + .3 * math.sin(a) ** 3, -1.3 + .28 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 16, .088) for a in np.linspace(0, 2 * pi, 48)], .02, 8), gold); b.box(W - .1, H - .1, .02, paper, W / 2, 0, -.02, .005); b.obj('coverm', parent=S_.cover)
-    for i, (s_, sz) in enumerate((('День,', .5), ('который', .42), ('изменил', .42), ('мою жизнь', .4))): text(s_, sz, paint(0xf2cf7a, .35, .1, 4.), (W / 2, 1.25 - i * .52, .085), (0, 0, 0), .012, font=SERIF, parent=S_.cover)
+    for i, (s_, sz) in enumerate(title): text(s_, sz, paint(0xf2cf7a, .35, .1, 4.), (W / 2, 1.25 - i * .52, .085), (0, 0, 0), .012, font=SERIF, parent=S_.cover)
     if page_img:
         im = bpy.data.images.load(page_img); m = bpy.data.materials.new('art'); m.use_nodes = True; N = m.node_tree.nodes; tx = N.new('ShaderNodeTexImage'); tx.image = im; m.node_tree.links.new(tx.outputs[0], N['Principled BSDF'].inputs['Base Color']); m.node_tree.links.new(tx.outputs[0], N['Principled BSDF'].inputs['Emission Color']); N['Principled BSDF'].inputs['Emission Strength'].default_value = .45; N['Principled BSDF'].inputs['Roughness'].default_value = .9
         h = 3.9; w = h * 9 / 16; me = bpy.data.meshes.new('art'); me.from_pydata([(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)], [], [[0, 1, 2, 3]]); uv = me.uv_layers.new(); [setattr(uv.data[j], 'uv', z) for j, z in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m); o = bpy.data.objects.new('art', me); bpy.context.scene.collection.objects.link(o); o.location = (W / 2, 0, TH + .078); S_.art = V((W / 2, 0, TH + .08)); S_.arth = h
@@ -66,10 +66,10 @@ def book(page_img=None):
     area(0xffd9a8, 520, (-3.5, 4.5, 6), (1, 0, 0), 2.); area(0xffe8cc, 260, (4, -5, 7), (1, 0, 0), 3.); S_.motes = Motes(40, (-3, -3, .8), (5, 3, 4)); return S_
 
 # ================================================================= спальня
-def bedroom():
+def bedroom(her=False):
     S_ = NS(); S_.world = World(0xf6dcb6, 0xaec2de, .8); BY, LX, RX = 5., -5.2, 6.7
     plank_floor(LX - .3, RX + .3, -7, BY + .3, [0xcfa678, 0xd8b084, 0xc49a6c], .6, 3.4).obj('floor')
-    wp = plaster(0xd9cdb0); S_.back = wall_with_holes(LX - .3, RX + .3, 7.6, BY, wp, [(4.55, 6.15, -.01, 4.72)]); wainscot(S_.back, LX, RX, BY, 1.5, 0xf0e6d0, [(4.3, 6.4)])
+    wp = plaster(0xe6c9c4 if her else 0xd9cdb0); S_.back = wall_with_holes(LX - .3, RX + .3, 7.6, BY, wp, [(4.55, 6.15, -.01, 4.72)]); wainscot(S_.back, LX, RX, BY, 1.5, 0xf0e6d0, [(4.3, 6.4)])
     r = random.Random(8)
     for i in range(9):                                      # обои с веточками
         for j in range(6):
@@ -84,7 +84,7 @@ def bedroom():
     # после поворота на 90°: мир (x, y) = (LX − y', x'); проём по y от −3.6 до −1 → сдвигаем к кровати
     for o in (lo, wo): o.location.y = 4.6
     g = Build().box(.02, 2.6, 3.5, glass(), LX - .06, 2.3, 2.1, .002).obj('glass'); g.visible_shadow = False
-    S_.cur = [curtain(y, LX + .32, 1.3, 6.1, 1.0, 0xe9b9a4, sd, 'y') for y, sd in ((.75, 1), (3.85, -1))]; Build().tube([(LX + .32, .5, 6.12), (LX + .32, 4.1, 6.12)], .05, wood(0x8a6038, 'y')).obj('rod')
+    S_.cur = [curtain(y, LX + .32, 1.3, 6.1, 1.0, 0xf6e3c2 if her else 0xe9b9a4, sd, 'y') for y, sd in ((.75, 1), (3.85, -1))]; Build().tube([(LX + .32, .5, 6.12), (LX + .32, 4.1, 6.12)], .05, wood(0x8a6038, 'y')).obj('rod')
     b = Build()
     for i in range(4): b.box(RX - LX + .6, .34, .36, wood(0x8f6640, 'x', .7), .7, -4 + i * 2.9, 7.1, .06)
     b.box(RX - LX + 1, 13, .1, plaster(0xf3e8d2), .7, -1, 7.5); b.obj('beams')
@@ -99,7 +99,7 @@ def bedroom():
     b.box(2.7, 4.5, .12, WX, cx, 2.35, .6); b.add(g_box(2.72, 4.5, .5, .16, 4), cloth(0xf6eedd, .05), T(cx, 2.36, .94)); b.obj('bed')
     def pillow(c, nm): c_ = Clay().ell((0, 0, 0), (.62, .36, .17), .05).ell((.4, .2, 0), (.2, .15, .1), .12).ell((-.4, .2, 0), (.2, .15, .1), .12).ell((.4, -.2, 0), (.2, .15, .1), .12).ell((-.4, -.2, 0), (.2, .15, .1), .12); return Build().add(c_.mesh(.03), cloth(c, .06)).obj(nm)
     S_.pillow = pillow(0xfbf4e6, 'pillow'); S_.pillow2 = pillow(0xe9c1ae, 'pillow2'); S_.pillow2.location = (cx - .75, 4.25, 1.4); S_.pillow2.rotation_euler = (.5, 0, .1)
-    S_.blanket = Sheet(64, 60, cloth(0x9dbccb, .16), .07, name='blanket'); S_.cx = cx
+    S_.blanket = Sheet(64, 60, cloth(0xe7a9b4 if her else 0x9dbccb, .16), .07, name='blanket'); S_.cx = cx
     # тумбочка с ящиком, лампа, телефон
     b = Build(); nx, ny = .72, 4.25; N_ = wood(0xb07c4a, 'x'); b.box(1.05, .9, .98, N_, nx, ny, .2, .04); [b.cyl(.05, .24, WZ, nx + q * .42, ny + p * .34, 0) for q in (-1, 1) for p in (-1, 1)]; b.box(1.2, 1.02, .08, N_, nx, ny, 1.18, .03); b.box(.86, .05, .34, wood(0xc08d5a, 'x'), nx, ny - .47, .76, .03); b.box(.86, .05, .4, wood(0xc08d5a, 'x'), nx, ny - .47, .3, .03); [b.ball(.045, metal(0xc99a4a, .3), nx, ny - .53, z) for z in (.93, .5)]; b.obj('stand')
     b = Build(); b.add(g_lathe([(0, 0), (.17, 0), (.18, .03), (.05, .08), (.07, .2), (.04, .32), (.03, .46), (0, .46)], 28), enamel(0x7fa0a8)); b.add(g_lathe([(.27, .42), (.15, .78), (.14, .78), (.26, .42)], 32), paint(0xf6dfae, .8)); b.obj('lamp', (nx - .32, ny + .22, 1.26)); S_.top = 1.26; S_.nx, S_.ny = nx, ny

@@ -12,8 +12,11 @@ VIG = (1 - .20 * np.clip(((xx - W / 2) / (W * .72)) ** 2 + ((yy - H / 2) / (H * 
 PAPER = 1 + .013 * np.clip(cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 1.6) * 2.2 + cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 9) * 9, -2, 2)[..., None]
 GRAIN = [(rng.standard_normal((H, W, 1)) * .009).astype(np.float32) for _ in range(6)]
 SRC = f'{ROOT}/out/frames'
+EP = os.environ.get('EP'); PFX, OUT = ('ep_', 'episode2.mp4') if EP else ('', 'film.mp4')
 def load(sc, f):
-    n = round(cues.DUR[sc] * FPS) - 1; f = min(max(f, 0), n); p = f'{SRC}/{sc}/{f:05d}.jpg'
+    n = round(cues.DUR[sc] * FPS) - 1; f = min(max(f, 0), n)
+    if sc in cues.CLIPS: sc, off = cues.CLIPS[sc]; f += round(off * FPS)
+    p = f'{SRC}/{sc}/{f:05d}.jpg'
     if not os.path.exists(p):                                # для предпросмотра — ближайший готовый кадр
         c = glob.glob(f'{SRC}/{sc}/?????.jpg'); p = min(c, key=lambda q: abs(int(q[-9:-4]) - f))
     im = cv2.imread(p); b = 1.12 if im.shape[0] >= H else 1.45; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[0] != H else im; x = cv2.GaussianBlur(im, (0, 0), 1.4); return np.clip(cv2.addWeighted(im, b, x, 1 - b, 0), 0, 255).astype(np.float32) / 255
@@ -76,20 +79,23 @@ def frame(i):
     T = i / FPS; cur = [s for s in cues.ORDER if T >= S[s] - 1e-6][-1]; k = cues.ORDER.index(cur); t = T - S[cur]; x = load(cur, round(t * FPS)); x = sunlight(x, round(t * FPS)) if cur == 's8' else x
     x = grade(x, cur, t, i)
     if k and t < cues.TURN:
-        pv = cues.ORDER[k - 1]; tp = T - S[pv]; y = grade(load(pv, round(tp * FPS)), pv, tp, i); p = t / cues.TURN; x = (y * (1 - smooth(p * 1.6)) + x * smooth(p * 1.6)) if cur == 's1' else turn(y, x, p)
+        pv = cues.ORDER[k - 1]; tp = T - S[pv]; y = grade(load(pv, round(tp * FPS)), pv, tp, i); p = t / cues.TURN; x = (y * (1 - smooth(p * 1.6)) + x * smooth(p * 1.6)) if cur in cues.SOFT else turn(y, x, p)
     for sc, t0, f, a, b, who, s in cues.VOICE:
         q = T - S[sc] - t0
         if s and -.05 < q < b - a + .35: blend(x, sub(s), smooth((q + .05) / .15) * (1 - smooth((q - (b - a) - .1) / .25)))
     if cur == 's8': final(x, t)
-    e = smooth((T - cues.TOTAL + .7) / .65); s_ = 1 - smooth(T / .5); cream = np.array([.80, .91, .97], np.float32); return np.clip((x * (1 - e) + cream * e) * (1 - s_), 0, 1)
+    if cur == 'e_end':
+        k_ = smooth((t - 8.6) / .9)
+        if k_: f_ = ImageFont.truetype(FONT, 68); blend(x, layer('tbc', lambda im: outlined(im, ['Продолжение следует…'], f_, 1500, (255, 236, 196, 255), 3, 80)), k_)
+    e = smooth((T - cues.TOTAL + .7) / .65); s_ = 1 - smooth(T / .5); cream = np.array([.16, .07, .05] if EP else [.80, .91, .97], np.float32); return np.clip((x * (1 - e) + cream * e) * (1 - s_), 0, 1)
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--stills'); p.add_argument('--out', default=f'{ROOT}/out'); p.add_argument('--src'); p.add_argument('--part', default=''); a = p.parse_args(); SRC = a.src or SRC; NF = round(cues.TOTAL * FPS)
     if a.stills:
         for s in a.stills.split(','): cv2.imwrite(f'{a.out}/st_{float(s):06.2f}.jpg', frame(round(float(s) * FPS)) * 255)
     elif a.part:                                             # часть k/n без звука (для параллельной сборки)
-        k, n = map(int, a.part.split('/')); r = range(NF * k // n, NF * (k + 1) // n); P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'hqdn3d=1.2:1:3:3', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-threads', '1', f'{ROOT}/out/part{k}.mp4'], stdin=subprocess.PIPE)
+        k, n = map(int, a.part.split('/')); r = range(NF * k // n, NF * (k + 1) // n); P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'hqdn3d=1.2:1:3:3', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-threads', '1', f'{ROOT}/out/{PFX}part{k}.mp4'], stdin=subprocess.PIPE)
         for i in r: P.stdin.write((frame(i) * 255).astype(np.uint8).tobytes())
         P.stdin.close(); raise SystemExit(P.wait())
     else:
-        n = 4; ps = [subprocess.Popen([os.sys.executable, __file__, '--part', f'{k}/{n}']) for k in range(n)]; assert not any(q.wait() for q in ps); open(f'{ROOT}/out/list.txt', 'w').write(''.join(f"file 'part{k}.mp4'\n" for k in range(n)))
-        subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', f'{ROOT}/out/list.txt', '-i', f'{ROOT}/out/audio.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', f'{ROOT}/out/film.mp4']); print('готово:', f'{ROOT}/out/film.mp4')
+        n = 4; ps = [subprocess.Popen([os.sys.executable, __file__, '--part', f'{k}/{n}']) for k in range(n)]; assert not any(q.wait() for q in ps); open(f'{ROOT}/out/{PFX}list.txt', 'w').write(''.join(f"file '{PFX}part{k}.mp4'\n" for k in range(n)))
+        subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', f'{ROOT}/out/{PFX}list.txt', '-i', f"{ROOT}/out/{'audio_ep' if EP else 'audio'}.wav", '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', f'{ROOT}/out/{OUT}']); print('готово:', f'{ROOT}/out/{OUT}')

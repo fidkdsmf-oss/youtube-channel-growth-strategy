@@ -45,7 +45,7 @@ def ik(a, c, l1, l2, pole):
 
 LOOKS = {
     'hero': dict(skin=0xebb18c, hair=0x3a2216, brow=0x2c190f, iris=0x6b4424, style='quiff', shoe=0x1f1c1e, outfits=('home', 'suit'), shirt=0xf7f4ee, legs=0x3c475c, suit=0x252a38, tie=0x1f222c, office=True, eye=.93),
-    'girl': dict(skin=0xf0bf9d, hair=0x5a321c, brow=0x4a2917, iris=0x6f8a4a, style='waves', shoe=0x6b4030, outfits=('dress',), shirt=0xcfe0ee, skirt=0xd98d90, belt=0x6b4030, slim=True, lashes=True, office=True, eye=1.06),
+    'girl': dict(skin=0xf0bf9d, hair=0x5a321c, brow=0x4a2917, iris=0x6f8a4a, style='waves', shoe=0x6b4030, outfits=('dress', 'home'), legs=0xd99ab0, shirt=0xcfe0ee, skirt=0xd98d90, belt=0x6b4030, slim=True, lashes=True, office=True, eye=1.06),
     'barista': dict(skin=0xb77c55, hair=0x1f1511, brow=0x1f1511, iris=0x4a2c18, style='quiff', puff=.13, shoe=0x2a1e18, outfits=('suit',), suit=0x4a3a30, shirt=0xf3eadb, apron=0x4f7d63, mustache=True, office=True, eye=.92),
     'p1': dict(skin=0xd99a6c, hair=0x2a1b12, brow=0x2a1b12, iris=0x4a3020, style='quiff', puff=.1, shoe=0x3a2618, outfits=('suit',), suit=0x5b4a3c, shirt=0x9db592, tie=0xb98a3c, office=True, eye=.92),
     'p2': dict(skin=0xf0c09a, hair=0xb98a48, brow=0x8a6430, iris=0x4a6a86, style='waves', shoe=0x5a3826, outfits=('dress',), shirt=0xf6ead2, skirt=0xcf9a3f, belt=0x5a3826, slim=True, lashes=True, office=True, eye=1.0),

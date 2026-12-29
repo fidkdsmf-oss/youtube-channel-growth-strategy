@@ -39,3 +39,9 @@ def starts():
     for s in ORDER: o[s] = t; t += DUR[s] - TURN
     return o
 TOTAL = starts()['s8'] + DUR['s8']
+
+import os
+CLIPS, SOFT = {}, ('s1',)
+if os.environ.get('EP'):                                     # вторая серия
+    from .ep_cues import ORDER, DUR, VOICE, LAUGH, CLIPS, SOFT
+    TOTAL = starts()[ORDER[-1]] + DUR[ORDER[-1]]
