@@ -87,7 +87,7 @@ class S2(Scene):
         slip = 6.05; got = 8.55; e_p, e_q = s.end
         # матрицы щётки: у раковины (ось Y влево, щетина вверх) и у рта (щетина к зубам)
         m0 = mat((0, 1, 0), (-1, 0, 0), (0, 0, 1), br_h + V((.12, 0, 0))); m1 = mat((0, 0, 1), (-1, 0, 0), (0, -1, 0), mouth + V((.25 + osc, .055, .0)))
-        k = ease(t, 3.55, 3.95); q0, q1 = m0.to_quaternion(), m1.to_quaternion(); M = Matrix.Translation(m0.translation.lerp(m1.translation, k)) @ q0.slerp(q1, k).to_matrix().to_4x4()
+        k = ease(t, 3.55, 3.95); q0, q1 = m0.to_quaternion(), m1.to_quaternion(); M = Matrix.Translation(m0.translation.lerp(m1.translation, k)) @ q0.slerp(q1, max(0., min(1., k))).to_matrix().to_4x4()
         if t >= slip: s.f.put(S.brush, t - slip); 
         else: put(S.brush, M)
         hr = M @ V((0, -.3, 0))
@@ -98,7 +98,7 @@ class S2(Scene):
             if t > 7.7:
                 rb = e_p + V((0, 0, .1)); A.hands['R'] = lp(A.hands['R'], rb + V((-.05, -.05, .13)), pulse(t, 7.75, 9.3, .55) if t > got else ease(t, 7.8, 8.45)); A.hdir['R'] = V((.1, .2, -1)); A.palm['R'] = V((-.6, .5, 0)); A.curl['R'] = .3 + .5 * ease(t, 8.4, 8.6)
         # тюбик: левая рука выдавливает
-        sq = pulse(t, 2.0, 3.5, .35); tp = m0 @ V((0, .27, .1)); pas = mat((1, 0, 0), (.25, -.45, -.86), (0, .86, -.45), tp + V((-.09, .16, .36))); rest = mat((1, 0, 0), (0, 1, 0), (0, 0, 1), (-.45, 2.3, 1.92)); kp = ease(t, 1.1, 1.9) * (1 - ease(t, 3.5, 4.0)); qa, qb = rest.to_quaternion(), pas.to_quaternion(); PM = Matrix.Translation(rest.translation.lerp(pas.translation, kp)) @ qa.slerp(qb, kp).to_matrix().to_4x4(); put(S.paste, PM); S.paste.scale = (1 + .1 * sq, 1, 1 - .25 * sq); S.cap.location = (-.3, 2.12, 1.86) if t > .9 else (-.45, 2.6, 1.86)
+        sq = pulse(t, 2.0, 3.5, .35); tp = m0 @ V((0, .27, .1)); pas = mat((1, 0, 0), (.25, -.45, -.86), (0, .86, -.45), tp + V((-.09, .16, .36))); rest = mat((1, 0, 0), (0, 1, 0), (0, 0, 1), (-.45, 2.3, 1.92)); kp = ease(t, 1.1, 1.9) * (1 - ease(t, 3.5, 4.0)); qa, qb = rest.to_quaternion(), pas.to_quaternion(); PM = Matrix.Translation(rest.translation.lerp(pas.translation, kp)) @ qa.slerp(qb, max(0., min(1., kp))).to_matrix().to_4x4(); put(S.paste, PM); S.paste.scale = (1 + .1 * sq, 1, 1 - .25 * sq); S.cap.location = (-.3, 2.12, 1.86) if t > .9 else (-.45, 2.6, 1.86)
         if t < 4.0: A.reach('L', PM @ V((0, -.12, .02)), ease(t, .5, 1.1) * (1 - ease(t, 3.6, 4.0)), (.55, .8, -.1), (.5, -.3, .2), .55 + .25 * sq)
         elif t < 9.4: A.hands['L'] = lp(A.hang('L'), (-.62, 1.86, 1.98), pulse(t, 4.0, 7.6, .4)); A.hdir['L'] = lp((0, .2, -1), (0, 1, -.1), pulse(t, 4., 7.6, .4)); A.palm['L'] = lp((1, .2, 0), (0, 0, -1), pulse(t, 4., 7.6, .4)); A.curl['L'] = .15
         show(S.blob, 2.15 < t < 7); S.blob.scale = (1, max(.02, ease(t, 2.15, 3.3)), 1); S.blob.location = (0, .2 * (1 - max(.02, ease(t, 2.15, 3.3))), 0); show(S.brush, not (got < t < 99))
