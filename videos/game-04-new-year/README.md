@@ -1,6 +1,6 @@
 # New Year #1: Which Car Makes It to 2027?
 
-`final.mp4`: 1080x1920, 30 fps, 31.2 s, -14 LUFS. Music (own "Jingle Bells" arrangement) and subtitles are rendered inside the game. Not committed. **Waiting for approval, not scheduled.**
+`final.mp4`: 1080x1920, 30 fps, 31.2 s, -14 LUFS. Music (own "Jingle Bells" arrangement) and subtitles are rendered inside the game. Not committed. **Approved and scheduled: 2026-12-29 21:30 Asia/Dubai, Game_timings (Metricool post 491561914).**
 
 Render: `godot --path godot/vehicle-destruction --write-movie out.avi --fixed-fps 30 --resolution 1080x1920 -- --autorun=course --mode=boom --seed=12 --cars=super,taxi,mini,monster --theme=holiday`
 
