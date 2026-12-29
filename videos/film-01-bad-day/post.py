@@ -16,7 +16,16 @@ def load(sc, f):
     n = round(cues.DUR[sc] * FPS) - 1; f = min(max(f, 0), n); p = f'{SRC}/{sc}/{f:05d}.jpg'
     if not os.path.exists(p):                                # для предпросмотра — ближайший готовый кадр
         c = glob.glob(f'{SRC}/{sc}/?????.jpg'); p = min(c, key=lambda q: abs(int(q[-9:-4]) - f))
-    im = cv2.resize(cv2.imread(p), (W, H), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(im, (0, 0), 1.4); return np.clip(cv2.addWeighted(im, 1.45, b, -.45, 0), 0, 255).astype(np.float32) / 255
+    im = cv2.imread(p); b = 1.12 if im.shape[0] >= H else 1.45; im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4) if im.shape[0] != H else im; x = cv2.GaussianBlur(im, (0, 0), 1.4); return np.clip(cv2.addWeighted(im, b, x, 1 - b, 0), 0, 255).astype(np.float32) / 255
+def sunlight(x, f):
+    """Солнце в кадре: тёплый ореол и лучи, которые пробиваются между домами и листвой."""
+    p = f'{SRC}/s8/{f:05d}.sun'
+    if not os.path.exists(p): return x
+    u, v = map(float, open(p).read().split()); w, h = W // 6, H // 6; cx, cy = u * w, (1 - v) * h; s = cv2.resize(x, (w, h), interpolation=cv2.INTER_AREA); yy_, xx_ = np.mgrid[0:h, 0:w].astype(np.float32); r2 = ((xx_ - cx) ** 2 + (yy_ - cy) ** 2) / h ** 2
+    m = np.clip(s.mean(2) - .62, 0, 1) * 2.4 * np.exp(-r2 / .05); m = m.astype(np.float32)
+    for k in (1.06, 1.13, 1.27, 1.6): m = (m + cv2.warpAffine(m, np.float32([[k, 0, cx * (1 - k)], [0, k, cy * (1 - k)]]), (w, h))) * .56
+    g = cv2.resize(cv2.GaussianBlur(m, (0, 0), 1.6) * .55 + (.30 * np.exp(-r2 / .012) + .20 * np.exp(-r2 / .11)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
+    return 1 - (1 - x) * (1 - np.clip(g * np.array([.34, .72, 1.], np.float32), 0, 1))
 def turn(a, b, p):
     """Страница a загибается цилиндром справа налево, открывая b."""
     q = smooth(p); R = W * .13; tilt = .22 * (1 - q * .6); x = xx + (yy - H / 2) * tilt; X0 = W * (1.22 - 1.62 * q) - 0
@@ -64,7 +73,7 @@ def final(x, t):
             k = smooth((t - a - t0 + .1) / .45); k and blend(x, layer(f'f{i}{w}', dr), k); px += f.getlength(w + ' ')
     return x
 def frame(i):
-    T = i / FPS; cur = [s for s in cues.ORDER if T >= S[s] - 1e-6][-1]; k = cues.ORDER.index(cur); t = T - S[cur]; x = load(cur, round(t * FPS))
+    T = i / FPS; cur = [s for s in cues.ORDER if T >= S[s] - 1e-6][-1]; k = cues.ORDER.index(cur); t = T - S[cur]; x = load(cur, round(t * FPS)); x = sunlight(x, round(t * FPS)) if cur == 's8' else x
     x = grade(x, cur, t, i)
     if k and t < cues.TURN:
         pv = cues.ORDER[k - 1]; tp = T - S[pv]; y = grade(load(pv, round(tp * FPS)), pv, tp, i); p = t / cues.TURN; x = (y * (1 - smooth(p * 1.6)) + x * smooth(p * 1.6)) if cur == 's1' else turn(y, x, p)

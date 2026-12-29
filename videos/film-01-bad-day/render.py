@@ -9,9 +9,17 @@ import importlib
 reset_scene(); w, h = map(int, a.res.split('x')); setup_render(w, h, a.spp); sc = bpy.context.scene
 if a.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = a.threads
 mod = importlib.import_module('film.scenes.part1' if a.scene in ('s0', 's1', 's2', 's3') else 'film.scenes.part2'); t0 = time.time(); S_ = getattr(mod, a.scene.upper())(); print('build', round(time.time() - t0, 1), flush=True)
+if a.scene in ('s4', 's8'): fast_gi()
 out = a.out or f'{ROOT}/out/frames/{a.scene}'; os.makedirs(out, exist_ok=True); k, n = map(int, a.part.split('/'))
 fr = [round(float(x) * FPS) for x in a.times.split(',')] if a.times else list(range(a.offset, round(cues.DUR[a.scene] * FPS), a.every))
+def sun(fn):
+    """Где на экране солнце — нужно монтажу для ореола и лучей."""
+    b = getattr(getattr(S_, 'S', None), 'sunball', None)
+    if a.scene != 's8' or b is None: return
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update(); q = world_to_camera_view(sc, sc.camera, b.location)
+    if q.z > 0 and -.3 < q.x < 1.3 and -.3 < q.y < 1.3: open(fn[:-4] + '.sun', 'w').write(f'{q.x:.5f} {q.y:.5f}')
 for f in fr[k::n]:
     fn = f'{out}/{f:05d}.jpg'
     if os.path.exists(fn) and not a.times: continue
-    t0 = time.time(); (S_.pose if hasattr(S_, "pose") else S_.at)(f / FPS); t1 = time.time(); sc.cycles.seed = 7; sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(a.scene, f, 'set', round(t1 - t0, 2), 'render', round(time.time() - t1, 2), flush=True)
+    t0 = time.time(); (S_.pose if hasattr(S_, "pose") else S_.at)(f / FPS); t1 = time.time(); sun(fn); sc.cycles.seed = 7; sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(a.scene, f, 'set', round(t1 - t0, 2), 'render', round(time.time() - t1, 2), flush=True)

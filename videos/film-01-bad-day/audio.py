@@ -86,6 +86,8 @@ def carpass(d=2.4):
     t = tt(d); c = .87; e = 1 / (1 + ((t - c) * 4.2) ** 2); f = 95 * (1 + .12 * np.tanh((c - t) * 5)); ph = np.cumsum(f) / SR; eng = sum(np.sin(2 * np.pi * ph * k) / k for k in range(1, 9)); return norm((lpf(eng, 700) * .5 + bp(noise(d), 200, 2600) * .9) * e)
 def horn(): t = tt(.5); return fade(lpf(np.sign(np.sin(2 * np.pi * 392 * t)) + np.sign(np.sin(2 * np.pi * 494 * t)), 2200), .02, .08) * .4
 def bell(): o = np.zeros(int(1.6 * SR)); [add(o, modes([(2350, 1), (3950, .6), (6300, .4)], 1.2, 5), q, g) for q, g in ((0, 1), (.13, .7), (.29, .4))]; return norm(o)
+def tower(): return fade(norm(modes([(262, 1), (524, .7), (622, .5), (786, .45), (1048, .3), (1390, .16)], 4., 1.1)), .004, .6)      # колокол нижнего города
+def bikebell(): o = np.zeros(int(.9 * SR)); [add(o, modes([(2790, 1), (5200, .4)], .6, 8), i * .055, 1 - i * .07) for i in range(8)]; return norm(o)
 def beep(): return fade(np.sin(2 * np.pi * 1760 * tt(.12)), .005, .02) * .4
 def grind(d=.45): t = tt(d); return bp(noise(d) * (1 + np.sin(t * 700)), 300, 4500) * swell(d, .4) * .6
 def pour(d=1.5): t = tt(d); return (bp(noise(d), 350 + 0, 1500) * (1 + .4 * np.sin(t * 40)) * .5 + np.sin(2 * np.pi * np.cumsum(300 + 160 * t) / SR) * .06) * fade(np.ones(len(t)), .1, .25)
@@ -97,7 +99,7 @@ def heart(): o = np.zeros(int(.6 * SR)); [add(o, modes([(52, 1), (78, .5)], .25,
 def shimmer():
     o = np.zeros(int(2.6 * SR)); [add(o, tone(f, 1.6, 3.2, (1, .2)), i * .07, .5) for i, f in enumerate((1047, 1319, 1568, 1976, 2093, 2637, 3136, 3951))]; return norm(o)
 BEDS = {'birds': birds, 'cafe': cafe, 'street': street, 'wind': wind, 'streetwarm': lambda d: birds(d) + street(d) * .4}
-LEVEL = dict(birds=.5, cafe=.28, street=.4, wind=.35, streetwarm=.4, alarm=.34, thud=.95, smash=.6, bell=.22, shimmer=.12, heart=.5, slam=.7, carpass=.6, bigsplash=.75, splash=.5, brush=.22, cup=.2, keys=.35, spill=.5, heel=.22, step=.3, drip=.4, clack=.35, horn=.3, doorsoft=.5, steam=.25, pour=.3, grind=.3, creak=.35, whoosh=.3, cloth=.3, sigh=.3)
+LEVEL = dict(tower=.10, bikebell=.07, birds=.5, cafe=.28, street=.4, wind=.35, streetwarm=.4, alarm=.34, thud=.95, smash=.6, bell=.22, shimmer=.12, heart=.5, slam=.7, carpass=.6, bigsplash=.75, splash=.5, brush=.22, cup=.2, keys=.35, spill=.5, heel=.22, step=.3, drip=.4, clack=.35, horn=.3, doorsoft=.5, steam=.25, pour=.3, grind=.3, creak=.35, whoosh=.3, cloth=.3, sigh=.3)
 
 def events():
     """Читает списки SFX из исходников сцен, не запуская Blender."""
@@ -157,7 +159,7 @@ def music():
     lyric(s['s5'] + 1.0, s['s6'] + 1.6, 78, ['F', 'C', 'Dm', 'G7'], .55, None, True, True)
     lyric(s['s6'] + 3.9, s['s6'] + 9.9, 66, ['F', 'G', 'Em', 'Am'], 1.15, [(81, 2), (79, 1), (77, 1), (79, 2), (76, 2)]); [add(b, celesta(n, 1), s['s6'] + 3.9 + i * .12, .08) for i, n in enumerate((77, 81, 84, 88, 93))]
     comic(s['s6'] + 10.8, s['s7'] + .2, 108, ['F', 'G7'], .55)
-    lyric(s['s7'] + .7, s['s7'] + 16.5, 76, ['C', 'Em', 'F', 'G', 'Am', 'F', 'C', 'G7'], .72, None); lyric(s['s7'] + 3.1, s['s7'] + 3.9, 76, ['C'], .4, [(84, 2)], False, False)
+    lyric(s['s7'] + .7, s['s7'] + 17.5, 76, ['C', 'Em', 'F', 'G', 'Am', 'F', 'C', 'G7'], .72, None); lyric(s['s7'] + 3.1, s['s7'] + 3.9, 76, ['C'], .4, [(84, 2)], False, False)
     lyric(s['s8'] - .1, c.TOTAL - .4, 72, ['C', 'G', 'Am', 'F', 'C', 'F', 'C'], 1.25, THEME); [add(b, celesta(n, 1), c.TOTAL - 2.6 + i * .17, .1) for i, n in enumerate((72, 76, 79, 84, 88))]
     return b
 
@@ -176,6 +178,9 @@ def main():
     for sc, t, f, a, b_, who, _ in cues.VOICE:
         x, sr = sf.read(f'{ROOT}/audio/voice/{f}.mp3'); x = x if x.ndim == 1 else x.mean(1); x = x[int(a * sr):int(b_ * sr)]; x = resample_poly(x, SR // 100, sr // 100) if sr != SR else x
         x = hpf(fade(x, .015, .05), 90); lvl = np.sqrt(np.mean(x[np.abs(x) > np.abs(x).max() * .08] ** 2)); x = np.tanh(x / lvl * .17 * (1.05 if who == 'narr' else 1.)); add(vo, x, START[sc] + t); i = int((START[sc] + t) * SR); duck[max(0, i - SR // 8):i + len(x) + SR // 5] = 1
+    for sc, t, f, a, b_, who, st in cues.LAUGH:                # живой смех и возгласы — тише речи, с естественной динамикой
+        x, sr = sf.read(f'{ROOT}/audio/voice/{f}.mp3'); x = x if x.ndim == 1 else x.mean(1); x = x[int(a * sr):int(b_ * sr)]; x = resample_poly(x, SR // 100, sr // 100) if sr != SR else x
+        x = hpf(fade(x, .02, .18), 90); lvl = np.sqrt(np.mean(x[np.abs(x) > np.abs(x).max() * .08] ** 2)); add(vo, np.tanh(x / lvl * .15) * dict(gasp=.75, giggle=.75, chuckle=.7).get(st, .95), START[sc] + t); i = int((START[sc] + t) * SR); duck[max(0, i - SR // 8):i + len(x)] = np.maximum(duck[max(0, i - SR // 8):i + len(x)], .5)
     k = np.ones(SR // 5) / (SR // 5); duck = fftconvolve(duck, k, 'same'); mus = music()
     mix = wet(mus * .62, 2.2, 2.8, .5) * (1 - .52 * duck)[:, None] + wet(bed, .6, 8, .2) * (1 - .35 * duck)[:, None] + wet(fx * .75, .9, 6.5, .22) + wet(vo, .5, 11, .10) * 1.5
     n = int(1.6 * SR); mix[-n:] *= (np.linspace(1, 0, n) ** 1.3)[:, None]; mix = np.tanh(mix * 1.15) / np.tanh(1.15); mix *= .89 / np.abs(mix).max(); os.makedirs(f'{ROOT}/out', exist_ok=True); sf.write(f'{ROOT}/out/audio.wav', mix.astype(np.float32), SR)

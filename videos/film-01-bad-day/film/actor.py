@@ -10,7 +10,7 @@ WAIST, SHOULDER, NECK = .22, (.40, .84), 1.0
 LEGX, SPREAD = .15, math.radians(25)
 FX = (-.066, -.022, .022, .066)
 
-EXPR = dict(lid=1., lidR=None, low=0., brow=0., browR=None, ang=0., w=1., open=0., smile=0., rnd=0., teeth=.0, skew=0., blush=0., gx=0., gz=0., puff=0.)
+EXPR = dict(lid=1., lidR=None, low=0., brow=0., browR=None, ang=0., w=1., open=0., smile=0., rnd=0., teeth=.0, skew=0., blush=0., gx=0., gz=0., puff=0., cheek=0.)
 def E(**k): return {**EXPR, **k}
 FACES = {
     'neutral': E(), 'sleep': E(lid=0, brow=-.1, smile=.1, w=.7), 'oneeye': E(lid=.42, lidR=0, brow=.2, browR=-.7, ang=-.2, smile=-.4, w=.9, skew=.35, low=.3),
@@ -19,8 +19,10 @@ FACES = {
     'sad': E(lid=.7, brow=.15, ang=.95, smile=-.7, w=.85), 'defeat': E(lid=.0, brow=-.3, ang=.8, smile=-.55, w=.8), 'sigh': E(lid=.3, brow=.1, ang=.8, rnd=.6, open=.25, w=.7, puff=.6),
     'effort': E(lid=.6, brow=-.3, ang=-.3, smile=-.15, w=.7, skew=.4), 'brush': E(lid=.6, brow=.1, ang=.2, w=1.05, open=.3, teeth=1, smile=.1),
     'interest': E(lid=1.05, brow=.5, ang=.15, w=.6, open=.12, rnd=.3), 'awe': E(lid=1.12, brow=.75, ang=.45, w=.62, open=.3, rnd=.5, blush=.5, smile=.2),
-    'love': E(lid=.9, brow=.45, ang=.45, smile=.75, w=1.05, blush=1.), 'smile': E(lid=.95, brow=.25, smile=.75, w=1.05, low=.15, blush=.25),
-    'grin': E(lid=.85, brow=.4, smile=.95, w=1.2, open=.42, teeth=1, low=.35, blush=.5), 'laugh': E(lid=.04, brow=.6, ang=.2, smile=1., w=1.25, open=.95, teeth=1, low=.6, blush=.7),
+    'love': E(lid=.86, brow=.45, ang=.45, smile=.78, w=1.05, blush=1., low=.3, cheek=.2), 'smile': E(lid=.93, brow=.25, smile=.78, w=1.07, low=.25, blush=.3, cheek=.15),
+    'grin': E(lid=.82, brow=.4, smile=.95, w=1.2, open=.38, teeth=1, low=.5, blush=.5, cheek=.35), 'laugh': E(lid=.34, brow=.55, ang=.2, smile=1., w=1.22, open=.7, teeth=1, low=.95, blush=.7, cheek=.8),
+    'laughM': E(lid=.3, brow=.45, ang=.05, smile=1., w=1.26, open=.8, teeth=1, low=.95, blush=.55, cheek=.9), 'laughF': E(lid=.38, brow=.6, ang=.3, smile=1., w=1.12, open=.75, teeth=1, low=.9, blush=.9, cheek=.8),
+    'giggle': E(lid=.6, brow=.6, ang=.5, smile=.95, w=1.0, open=.28, teeth=.9, low=.8, blush=1., cheek=.6), 'chuckle': E(lid=.62, brow=.35, ang=.1, smile=.95, w=1.14, open=.2, teeth=.9, low=.75, blush=.4, cheek=.65), 'gasp': E(lid=1.22, brow=1.05, ang=.45, rnd=.6, open=.7, w=.82, blush=.4),
     'shy': E(lid=.75, brow=.35, ang=.8, smile=.5, w=.75, blush=1., gx=.5, gz=-.5), 'panic': E(lid=1.2, brow=1., ang=.7, w=1.2, open=.5, teeth=1, smile=-.35, blush=.6),
     'cool': E(lid=.62, brow=.1, browR=.9, smile=.6, w=.9, skew=.5, blush=.5), 'content': E(lid=.0, brow=.3, ang=.3, smile=.85, w=1.05, blush=.8), 'tired': E(lid=.55, brow=-.05, ang=.65, smile=-.4, w=.8),
 }
@@ -47,6 +49,10 @@ LOOKS = {
     'barista': dict(skin=0xb77c55, hair=0x1f1511, brow=0x1f1511, iris=0x4a2c18, style='quiff', puff=.13, shoe=0x2a1e18, outfits=('suit',), suit=0x4a3a30, shirt=0xf3eadb, apron=0x4f7d63, mustache=True, office=True, eye=.92),
     'p1': dict(skin=0xd99a6c, hair=0x2a1b12, brow=0x2a1b12, iris=0x4a3020, style='quiff', puff=.1, shoe=0x3a2618, outfits=('suit',), suit=0x5b4a3c, shirt=0x9db592, tie=0xb98a3c, office=True, eye=.92),
     'p2': dict(skin=0xf0c09a, hair=0xb98a48, brow=0x8a6430, iris=0x4a6a86, style='waves', shoe=0x5a3826, outfits=('dress',), shirt=0xf6ead2, skirt=0xcf9a3f, belt=0x5a3826, slim=True, lashes=True, office=True, eye=1.0),
+    'p4': dict(skin=0xf2c3a2, hair=0x8f4322, brow=0x6b3418, iris=0x5a7f5a, style='waves', shoe=0x4a3026, outfits=('dress',), shirt=0xf3e8d6, skirt=0x5f8f7a, belt=0x4a3026, slim=True, lashes=True, office=True, eye=1.0),
+    'p5': dict(skin=0xe6b08a, hair=0x9c968e, brow=0x7f7870, iris=0x4f6f8a, style='quiff', puff=.06, shoe=0x33261e, outfits=('suit',), suit=0x7a5644, shirt=0xeadfca, tie=0x4f6f62, mustache=True, office=True, eye=.9),
+    'p6': dict(skin=0x9a6644, hair=0x1b120e, brow=0x1b120e, iris=0x3a2416, style='waves', shoe=0x5a3826, outfits=('dress',), shirt=0xecc05a, skirt=0x5d6494, belt=0x3a2a20, slim=True, lashes=True, office=True, eye=1.02),
+    'p7': dict(skin=0xe9b58e, hair=0x7a5230, brow=0x5a3a20, iris=0x4a6a50, style='quiff', puff=.09, shoe=0x5a3a28, outfits=('suit',), suit=0x5f8070, shirt=0xf1e2bd, office=True, eye=.92),
     'p3': dict(skin=0x8a5a3a, hair=0x15110e, brow=0x15110e, iris=0x332211, style='quiff', puff=.05, shoe=0x2a1e18, outfits=('suit',), suit=0x3f4a5c, shirt=0x7fa9b5, office=True, eye=.92),
 }
 
@@ -309,10 +315,17 @@ class Actor:
             for x in (-1, 1):
                 for j in range(5): b.add(g_tube([(x * u_, float(s.front(x * u_, z)) + .012, C + z) for u_, z in ((.006, -.135 - j * .006), (.05, -.15 - j * .007), (.1, -.158 - j * .004), (.145, -.14 + j * .005))], [.014, .017, .012, .003], 8), paint(L['hair'], .6, .3, 20))
             s.part('head', b, 'mustache')
-        s._fk = None
+        s._fk = None; P = s.H0 - np.array([0, 0, HIP + WAIST + NECK]); x, y, z = P[:, 0], P[:, 1], P[:, 2] - C; G = lambda cx, cy, cz, r: np.exp(-((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / (2 * r * r))
+        s.wApple = [G(sx * .15, .255, -.088, .056) for sx in (-1, 1)]; s.wDimple = [G(sx * .128, .3, -.175, .022) for sx in (-1, 1)]; s.wChin = G(0, .24, -.32, .06)
+        r = random.Random(s.seed * 7 + 3); s.bl = [r.uniform(.4, 2.4)]
+        while s.bl[-1] < 40: s.bl.append(s.bl[-1] + (r.uniform(.28, .4) if r.random() < .14 else r.uniform(1.7, 4.4)))
+        s.sac = [(r.uniform(-1, 1), r.uniform(-.6, .6)) for _ in range(97)]
+    def _lid(s, t):
+        """Моргание: веко падает быстро, поднимается мягко; промежутки неравномерные, иногда двойное."""
+        q = min((t - b for b in s.bl if t - b > -.08), default=9, key=abs); return smooth((-q) / .07) if q < 0 else smooth((q - .025) / .15)
     def _mouth(s, f):
         n = s.n; W = .098 * f['w'] * (1 - .5 * f['rnd']); x = np.linspace(-1, 1, n); xs = np.sin(x * pi / 2); arc = np.sqrt(np.maximum(0, 1 - xs ** 2)); o = max(0., f['open']); sm = f['smile']; C = s.headC
-        base = -.193 + sm * .036 * (xs ** 2 - .4) + f['skew'] * .014 * xs; cup = .004 * np.cos(xs * pi) * (1 - o) * .8
+        base = -.193 + sm * (.036 + .01 * f['cheek']) * (xs ** 2 - .4) + f['skew'] * .014 * xs; cup = .004 * np.cos(xs * pi) * (1 - o) * .8
         up = base + arc * o * (.014 + .04 * f['rnd'] + .012 * (sm < 0)) + cup; lo = base - arc * o * (.118 - .035 * f['rnd']) + cup; X = xs * W
         def put(name, P): ob = s.mouth[name][0]; ob.data.vertices.foreach_set('co', np.asarray(P, np.float32).ravel()); ob.data.update()
         fr = lambda X_, Z_: np.maximum(s.front(X_, Z_), s.front(X_, np.minimum(Z_ + o * .05, -.13))) - .004 * 0
@@ -322,10 +335,9 @@ class Actor:
         CC = np.concatenate([np.stack([X, up], 1), np.stack([X, lo], 1)[1:-1][::-1]]); P = np.stack([CC[:, 0], fr(CC[:, 0], CC[:, 1]) + .001, CC[:, 1] + C], 1); q = 10; a = np.linspace(0, 2 * pi, q, endpoint=False)
         prof = np.concatenate([arc, arc[1:-1][::-1]]) ** .6; r = ((.0125 if s.slim else .0088) * prof + .0015) * (1 - .15 * o); up_ = np.concatenate([np.ones(n), -np.ones(n - 2)]); rz = r * (1.05 if not s.slim else 1.); O = np.stack([np.stack([P[:, 0], P[:, 1] + r * .62 * math.cos(b), P[:, 2] + up_ * (rz * .75) + rz * math.sin(b)], 1) for b in a], 1); put('lips', O.reshape(-1, 3))
     def _apply_face(s, f, t):
-        f = mix_face(f, f, 0); b = 1.
-        if s.blink:
-            ph = (t + s.seed * .61 + s.blink_off) % 3.1; b = 1 - max(0., 1 - abs(ph - .1) / .1)
-            if 1.62 < (t + s.seed) % 9.3 < 1.8: b = min(b, abs((t + s.seed) % 9.3 - 1.71) / .09)
+        f = mix_face(f, f, 0); b = s._lid((t + s.blink_off) % 40) if s.blink else 1.
+        # микромимика: брови, уголки губ и взгляд никогда не застывают
+        lv = s.alive; f['brow'] += wob(t, s.seed + 11, .9) * .07 * lv; f['browR'] += wob(t, s.seed + 12, .8) * .07 * lv; f['smile'] += wob(t, s.seed + 13, .6) * .05 * lv; f['low'] += .06 * lv * max(0, wob(t, s.seed + 14, .7)); u = t / .83 + s.seed * .37; i = int(u); k = smooth((u - i) / .09); p, q = s.sac[i % 97], s.sac[(i + 1) % 97]; f['gx'] += lerp(p[0], q[0], k) * .055 * lv; f['gz'] += lerp(p[1], q[1], k) * .05 * lv; f['low'] += .35 * f['cheek'] * (f['low'] < .6)
         key = tuple(round(v, 3) for v in f.values()) + (round(b, 2), round(s.gaze[0], 3), round(s.gaze[1], 3))
         if key == s._fk: return
         s._fk = key; s.blushN.outputs[0].default_value = .16 + f['blush'] * .62; C = s.headC
@@ -333,8 +345,9 @@ class Actor:
             op = (f['lid'] if sx < 0 else f['lidR']) * b; low = f['low'] * (.6 if op > .1 else 1); gx, gz = clamp(s.gaze[0] + f['gx'], -1, 1), clamp(s.gaze[1] + f['gz'], -1, 1); ir.rotation_euler = (gz * .38, 0, -gx * .52)
             u.rotation_euler = (lerp(-.32, .62, clamp(op, 0, 1.3)) + gz * .2 * (op > .2), sx * f['ang'] * .1, 0); lo.rotation_euler = (-lerp(.6, .3, clamp(low * .8 + (1 - clamp(op * 1.4)) * .9)), 0, 0)
             r = f['brow'] if sx < 0 else f['browR']; bx, bz = sx * (.13 - .014 * max(0, -f['ang'])), .143 + r * .034 + .008 * (op - 1); br.location = (bx, float(s.front(bx, bz)) + .004, C + bz); br.rotation_euler = (-.35, sx * f['ang'] * .42, -sx * .28)
-        D = s.H0.copy(); o = max(0, f['open']); sm = f['smile']; D[:, 2] -= s.wJaw * o * .062 * (1 - .3 * f['rnd']); D[:, 1] -= s.wJaw * o * .012
-        for i, sx in enumerate((-1, 1)): g = max(0, sm) + f['low'] * .3; D[:, 2] += s.wCheek[i] * .02 * g + s.wCorner[i] * sm * .012; D[:, 1] += s.wCheek[i] * .014 * g; D[:, 0] += sx * (s.wCorner[i] * .02 * (f['w'] - 1 + max(0, sm) * .3) + s.wPuff * f['puff'] * .02 * (np.sign(D[:, 0]) == sx))
+        D = s.H0.copy(); o = max(0, f['open']); sm = f['smile']; D[:, 2] -= s.wJaw * o * .082 * (1 - .3 * f['rnd']); D[:, 1] -= s.wJaw * o * .018
+        for i, sx in enumerate((-1, 1)):
+            g = max(0, sm) + f['low'] * .3; ap = s.wApple[i] * (max(0, sm) * .5 + f['cheek']); D[:, 2] += s.wCheek[i] * .02 * g + s.wCorner[i] * sm * .013 + ap * .02; D[:, 1] += s.wCheek[i] * .012 * g + ap * .02 - s.wDimple[i] * .013 * max(0, sm); D[:, 0] += sx * (ap * .01 + s.wCorner[i] * .02 * (f['w'] - 1 + max(0, sm) * .3) + s.wPuff * f['puff'] * .02 * (np.sign(D[:, 0]) == sx))
         D[:, 2] += s.wBrow * .012 * f['brow']; me = s.headobj.data; me.vertices.foreach_set('co', D.astype(np.float32).ravel()); me.update(); s._mouth(f)
 
     # ------------------------------------------------ волосы: сотни прядей с прожилками
@@ -402,11 +415,11 @@ class Actor:
         for i, (key, (piv, items)) in enumerate(sorted(groups.items(), key=lambda x: str(x[0]))): s.locks.append((tuft(items, piv), i * 1.7, .18 if st == 'waves' and key[0] != 'fr' else (.06 if st == 'waves' else .16 if st == 'quiff' else .55)))
 
     # ------------------------------------------------ поза
-    hq = None
+    hq = None; lag = None
     def reset(s):
         s.hip = V((0, 0, HIP - .03)); s.heading = 0.; s.pitch = 0.; s.roll = 0.; s.spin = 0.; s.spine = [0., 0., 0.]; s.pelv = [0., 0., 0.]; s.head = [0., 0., 0.]; s.gaze = [0., 0.]
         s.hands = {'L': None, 'R': None}; s.poles = {'L': None, 'R': None}; s.hdir = {'L': None, 'R': None}; s.palm = {'L': None, 'R': None}; s.curl = {'L': .35, 'R': .35}
-        s.feet = {'L': None, 'R': None}; s.fpitch = {'L': 0., 'R': 0.}; s.fyaw = {'L': .1, 'R': -.1}; s.kpole = None; s.face = FACES['neutral']; s.blink = True; s.blink_off = 0.; s.wind = 0.; s.windir = 1.; s.mess = 0.; s.look = None; s.lookw = 1.; s.breath = 1.
+        s.feet = {'L': None, 'R': None}; s.fpitch = {'L': 0., 'R': 0.}; s.fyaw = {'L': .1, 'R': -.1}; s.kpole = None; s.face = FACES['neutral']; s.blink = True; s.blink_off = 0.; s.wind = 0.; s.windir = 1.; s.mess = 0.; s.look = None; s.lookw = 1.; s.breath = 1.; s.alive = 1.; s.shrug = 0.
         return s
     def stand(s, x, y, heading, z=0.): s.hip = V((x, y, z + HIP - .03)); s.heading = heading; s.ground = z; return s
     def body(s): return Matrix.Translation(s.hip) @ Matrix.Rotation(s.heading, 4, 'Z') @ Matrix.Rotation(s.pitch, 4, 'X') @ Matrix.Rotation(s.roll, 4, 'Y') @ Matrix.Rotation(s.spin, 4, 'Z')
@@ -420,15 +433,15 @@ class Actor:
         B = s.body(); br = math.sin(t * 2.1 + s.seed) * .5 * s.breath; F = s.F
         rot = lambda e: Euler((e[0], e[1], e[2]), 'XYZ').to_matrix().to_4x4()
         F['pelvis'] = B @ rot(s.pelv)
-        F['chest'] = F['pelvis'] @ T(0, 0, WAIST) @ rot((-s.spine[0] + br * .012 + wob(t, s.seed) * .006, s.spine[1] + wob(t, s.seed + 1, .7) * .006, s.spine[2]))
+        F['chest'] = F['pelvis'] @ T(0, 0, WAIST) @ rot((-s.spine[0] + br * .014 + wob(t, s.seed) * .008, s.spine[1] + wob(t, s.seed + 1, .45) * .014 * s.alive, s.spine[2] + wob(t, s.seed + 6, .4) * .012 * s.alive))
         hd = [s.head[0], s.head[1], s.head[2]]; nk = F['chest'] @ T(0, 0, NECK)
         if s.look is not None:
             d = nk.inverted() @ V(s.look) - V((0, .2, s.headC)); yaw = math.atan2(-d.x, d.y); pt = math.atan2(d.z, math.hypot(d.x, d.y)); yaw = clamp(yaw, -1.35, 1.35)
             hd[0] += clamp(pt, -.75, .75) * .6 * s.lookw; hd[2] += yaw * .72 * s.lookw; g = (clamp(-(yaw * .28) / .5, -1, 1), clamp(pt * .4 / .42, -1, 1)); s.gaze = [s.gaze[0] + g[0] * s.lookw, s.gaze[1] + g[1] * s.lookw]
-        F['head'] = nk @ Euler((hd[0] + wob(t, s.seed + 2, .8) * .008, hd[1] + wob(t, s.seed + 3, .6) * .008, hd[2] + wob(t, s.seed + 4, .5) * .01), 'XYZ').to_matrix().to_4x4()
-        bodyR = B.to_3x3()
+        F['head'] = nk @ Euler((hd[0] + wob(t, s.seed + 2, .7) * .014, hd[1] + wob(t, s.seed + 3, .5) * .018, hd[2] + wob(t, s.seed + 4, .5) * .016), 'XYZ').to_matrix().to_4x4()
+        bodyR = B.to_3x3(); s.hdrec = F['head'].copy()
         for n, sx in (('L', -1), ('R', 1)):
-            sh = F['chest'] @ V((sx * s.sw, 0, SHOULDER[1])); tgt = V(s.hands[n]) if s.hands[n] is not None else s.hang(n)
+            sh = F['chest'] @ V((sx * s.sw, 0, SHOULDER[1] + s.shrug + br * .006)); tgt = V(s.hands[n]) if s.hands[n] is not None else s.hang(n)
             pole = V(s.poles[n]) if s.poles[n] is not None else F['chest'].to_3x3() @ V((sx * .5, -1, -.45)); el, wr = ik(sh, tgt, UARM, FARM, pole)
             f1 = -pole.normalized(); F['uarm' + n] = frame_from(sh, el - sh, f1); F['farm' + n] = frame_from(el, wr - el, (el - sh).normalized().rotation_difference((wr - el).normalized()) @ F['uarm' + n].to_3x3().col[1])   # без перекручивания в локте
             hd_ = V(s.hdir[n]) if s.hdir[n] is not None else (wr - el).normalized() + V((0, 0, -.1)); pm = V(s.palm[n]) if s.palm[n] is not None else F['chest'].to_3x3() @ V((-sx, .25, 0))
@@ -454,6 +467,8 @@ class Actor:
         for i, o in enumerate(getattr(s, 'cow', ())): q = clamp(s.mess * 2.2 - i * .06); o.scale = (max(.01, q),) * 3; show(o, q > .05); o.rotation_euler = (math.sin(t * 9 + i) * .2 * s.wind, math.sin(t * 7 + i * 2) * .2 * s.wind, 0)
         for o, ph, k in s.locks:
             w = s.wind * (.45 if s.L['style'] == 'quiff' else 1.); o.rotation_euler = ((math.sin(t * 13 + ph) * .16 * w + s.mess * math.sin(ph * 3) * .25) * k + math.sin(t * 1.9 + ph) * .012, (s.windir * w * (.5 + .22 * math.sin(t * 17 + ph)) + s.mess * math.cos(ph * 5) * .3) * k, (math.sin(t * 11 + ph * 2) * .12 * w) * k)
+        if s.lag is not None:                                 # пряди запаздывают за головой
+            for o, ph, k in s.locks: g = min(1., k * 3.2) * (.8 + .4 * math.sin(ph)); o.rotation_euler = [a + clamp(b_ * g, -.35, .35) for a, b_ in zip(o.rotation_euler, s.lag)]
         s._apply_face(s.face, t)
 
     # ------------------------------------------------ помощники

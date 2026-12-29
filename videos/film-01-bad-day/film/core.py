@@ -427,10 +427,13 @@ class Cam:
 
 def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True); _mats.clear(); NEAR.clear()
+def fast_gi(dist=4., f=1.):
+    """Быстрый рассеянный свет от неба вместо второго отскока — улица считается в полтора раза быстрее."""
+    s = bpy.context.scene; c = s.cycles; c.use_fast_gi = True; c.fast_gi_method = 'REPLACE'; c.ao_bounces_render = 1; s.world.light_settings.ao_factor = f; s.world.light_settings.distance = dist
 def setup_render(w, h, samples):
     s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; r.resolution_x = w; r.resolution_y = h; r.fps = FPS; r.use_persistent_data = True
     c = s.cycles; c.samples = samples; c.use_adaptive_sampling = False; c.adaptive_threshold = .06; c.adaptive_min_samples = 4
-    c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_quality = 'BALANCED'
+    c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_quality = 'BALANCED'; c.denoising_prefilter = 'FAST'
     c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 12; c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12; c.blur_glossy = 1.; c.use_light_tree = False; c.seed = 7
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .6

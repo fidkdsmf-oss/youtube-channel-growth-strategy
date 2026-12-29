@@ -115,9 +115,10 @@ class AlarmClock:
 
 def house(x, y, w, h, c, seed, face=0., roof=0xb8694c, shop=None, d=4., lod=0):
     """Сказочный домик: штукатурка, фахверк, ставни, цветы, черепица рядами, труба. face — поворот фасада (0 → −Y)."""
-    r = random.Random(seed); b = Build(); W = plaster(c); B = wood(0x7a5232, 'z', .7); BX = wood(0x7a5232, 'x', .7); st = stone(0xb3a694)
-    b.box(w, d, h, W, 0, d / 2, 0, .08); b.box(w + .16, d + .1, .6, st, 0, d / 2, 0, .1); f2 = 3.1
-    if not shop: pass
+    r = random.Random(seed); r2 = random.Random(seed + 100); b = Build(); W = plaster(c); B = wood(0x7a5232, 'z', .7); BX = wood(0x7a5232, 'x', .7); st = stone(0xb3a694)
+    f2 = 3.1
+    if shop: b.box(w, d - 2.05, h, W, 0, d / 2 + 1.03, 0, .08); b.box(w, 2.2, h - 3.15, W, 0, 1.1, 3.15, .06)        # первый этаж пустой: там настоящий интерьер
+    else: b.box(w, d, h, W, 0, d / 2, 0, .08); b.box(w + .16, d + .1, .6, st, 0, d / 2, 0, .1)
     b.box(w + .5, d + .3, h - f2, W, 0, d / 2 - .1, f2, .07); yf = -.27
     for z in (f2, h - .22): b.box(w + .56, .16, .24, BX, 0, yf, z - .02, .04)
     n = max(2, round(w / 1.9)); xs = [-(w + .3) / 2 + (w + .3) * i / n for i in range(n + 1)]
@@ -131,7 +132,8 @@ def house(x, y, w, h, c, seed, face=0., roof=0xb8694c, shop=None, d=4., lod=0):
         for k in (-1, 1): b.box(.07, .12, hh + .1, fr, q + k * ww / 2, yy - .03, z - .05, .02); b.box(.36, .07, hh, sh, q + k * (ww / 2 + .24), yy - .04, z, .02); [b.box(.28, .1, .05, sh, q + k * (ww / 2 + .24), yy - .05, z + .14 + j * .2, .015) for j in range(6)]
         for k in (0, 1): b.box(ww + .1, .12, .07, fr, q, yy - .03, z - .04 + k * hh, .02)
         b.box(.04, .09, hh, fr, q, yy - .02, z, .01); b.box(ww, .09, .04, fr, q, yy - .02, z + hh * .6, .01)
-        if r.random() < .75:
+        cu = glow(0xf3d9a8, .55) if lit else paint(r2.choice([0xf4ead6, 0xead9d2, 0xdfe6e2]), .9, .08); [b.add(g_cyl(.036, hh * .93, None, .01, 8), cu, T(q + k * (ww / 2 - .07 - j * .058), yy - .034, z + .03)) for k in (-1, 1) for j in range(3)]
+        if r.random() < .75 and not shop:
             b.box(ww + .2, .26, .2, wood(0x8a5f3a, 'x'), q, yy - .2, z - .3, .03)
             for j in range(9): b.ball(r.uniform(.06, .1), paint([0xe58f8f, 0xf4d58a, 0x7fa06a, 0xf2c4c4, 0x6f925c][j % 5], .8, .1, 6.), q + (j - 4) * .115, yy - .22 - r.random() * .08, z - .06 + r.random() * .1)
     if not shop:

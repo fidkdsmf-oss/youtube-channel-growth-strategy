@@ -1,5 +1,6 @@
 """Декорации: книга, спальня, ванная, улица, кофейня."""
 from .props import *
+from . import town as tw
 from .core import _m
 
 class NS:
@@ -184,56 +185,115 @@ def bathroom():
     area(0xffe6c0, 150, (3.4, -1.8, 5.5), (0, 2, 2), 2.5); area(0xcfe4f4, 60, (-3, -3, 5), (0, 2, 2), 3.); area(0xffe9d2, 45, (.3, 2.75, 5.6), (0, 1.1, 3.3), 1.2); sun(0xffe2b4, 1.7, (-.75, .8, -.75), 4.); S_.motes = Motes(18, (-2, 0, 2), (2, 2.5, 4.5)); return S_
 
 # ================================================================= улица
-def street(opposite=False, detail=True):
-    S_ = NS(); S_.world = World(0xdfe4e6, 0x9fb2c4, .8); r = random.Random(5); b = Build(); st = [stone(c) for c in (0xbfb2a0, 0xb2a592, 0xcabfae, 0xa99c8b)]
-    for i in range(88):                                       # брусчатка дороги и плиты тротуара
-        for j in range(11): b.add(g_box(.56, .46, .16, .07, 2), r.choice(st), T(-20 + i * .58 + (j % 2) * .29, -4.6 + j * .5, -.14 + r.uniform(-.012, .012)) @ R('Z', r.uniform(-4, 4)))
-    b.box(90, 40, .1, stone(0x8f8474), 10, 0, -.24); lt = [stone(c) for c in (0xd6c9b2, 0xcdbfa6, 0xdfd3bd)]
-    for i in range(36):
-        for j in range(3): b.box(1.43, 1.42, .14, r.choice(lt), -20 + i * 1.45, 1.75 + j * 1.44, 0, .04, k=1)
-        b.box(1.43, .3, .2, st[i % 4], -20 + i * 1.45, .88, -.05, .05, k=1)
-    if opposite: b.box(60, 4.5, .15, lt[0], 8, -7.2, -.02, .05)
-    b.obj('ground'); S_.gz = .14
-    def shop(cx=1.7):
-        def f(b):
-            T_ = wood(0x5f7f78, 'z'); X = wood(0x5f7f78, 'x'); b.box(4.2, .2, 2.95, T_, -1.35, -.03, .05, .04); b.box(3.7, .1, 1.75, glow(0xffdc9c, 1.), -1.35, -.12, .85, .01); [b.box(.09, .16, 1.75, T_, -3.2 + i * 1.23, -.14, .85, .02) for i in range(4)]; b.box(3.8, .16, .09, X, -1.35, -.14, 2.0, .02); [b.box(1.05, .12, .5, X, -2.6 + i * 1.23, -.12, .2, .04) for i in range(3)]
-            for i in range(5): b.add(g_lathe([(0, 0), (.1, 0), (.13, .16), (0, .16)], 14), enamel([0xf4ead6, 0xd98a6f, 0x7fa0a8][i % 3]), T(-2.9 + i * .75, -.22, .86))
-            cols = [cloth(0xd98a6f, .1), cloth(0xf6ead2, .06)]
-            for i in range(12): b.add(g_box(.36, 1.25, .05, .02, 1), cols[i % 2], T(-3.3 + i * .355, -.72, 3.2) @ R('X', 24)); b.add(g_cyl(.178, .05, None, .015, 18), cols[i % 2], T(-3.3 + i * .355, -1.31, 2.93) @ R('X', 90))
-        return f
-    H = [(-15.5, 5.2, 7.8, 0xe9d3b0, 0xa86a50), (-9.8, 5.6, 6.6, 0xd9b7a4, 0x8f6a5a), (-3.9, 5.4, 8.4, 0xf0dfba, 0xb8694c), (2.6, 6.4, 6.8, 0xf4e3c4, 0x9a5f4a), (9.2, 5.6, 8., 0xc4d0c4, 0xb0705a), (15., 5., 6.6, 0xecc9b0, 0x8f6a5a), (20.6, 5.4, 8.6, 0xe6d8b8, 0xb8694c), (26.5, 5.4, 7.2, 0xd4c4d0, 0xa86a50), (32.5, 5.6, 8.2, 0xf0dcb8, 0x9a5f4a)]
-    for i, (x, w, h, c, rf) in enumerate(H): house(x, 6.2, w, h, c, 11 + i, 0, rf, shop=shop() if i == 3 else None)
-    S_.door = Door(4.55, 6.12, 1.25, 2.95, 0x5f7f78, glassy=True, hinge=1); S_.door.o.location.z = .16; Build().box(1.25, .1, 2.9, glow(0xffdc9c, .8), 4.55, 6.3, .15).obj('inside'); b = Build(); b.box(2., .75, .16, st[2], 4.55, 5.8, .0, .05); b.obj('stoop')
-    b = Build(); b.box(3.6, .14, .62, wood(0x4f6a64, 'x'), 1.6, 5.72, 3.62, .06); b.obj('signboard'); text('Кофейня', .5, metal(0xe6bf6a, .35), (1.6, 5.63, 3.92), depth=.02, font=SERIF); b = Build(); b.tube([(5.6, 5.9, 3.6), (5.6, 5., 3.7)], .03, 0x3a3a3a); b.cyl(.4, .07, wood(0x9a6b3c, 'x'), m=T(5.6, 5.1, 3.1) @ R('Y', 90)); b.tube([(5.6, 5.1, 3.7), (5.6, 5.1, 3.5)], .012, 0x3a3a3a); b.obj('hangsign')
-    if opposite:
-        for i, (x, w, h, c, rf) in enumerate(((-6, 5.4, 7, 0xe6cdb0, 0xa86a50), (.2, 5.8, 8.2, 0xd8c0b8, 0x9a5f4a), (6.6, 5.6, 6.8, 0xf0dfba, 0xb8694c), (12.8, 5.4, 8.4, 0xc9d2c0, 0x8f6a5a), (18.8, 5.6, 7, 0xeccdb4, 0xb0705a), (25, 5.6, 8.2, 0xe6d8b8, 0xa86a50), (31.5, 5.6, 7.4, 0xd4c4d0, 0x9a5f4a))): house(x, -9.6, w, h, c, 41 + i, pi, rf)
-    S_.trees = [tree(x, 1.4, .1, s, 60 + i, up=2.1) for i, (x, s) in enumerate(((-12, 1.15), (-5.6, 1.), (8.2, 1.1), (14.5, 1.2), (21, 1.05), (27, 1.2))) if not (opposite and x in (8.2, 14.5))]
-    if opposite: [tree(x, -5.6, .1, 1.1, 70 + i) for i, x in enumerate((3, 10, 17, 24, 30))]
-    b = Build()                                               # фонари, скамейка, знак, ящики
-    for x in ((-8.6, -1.2, 23.5) if opposite else (-8.6, -1.2, 6.3, 12, 18)): b.cyl(.13, .3, 0x4a5550, x, 1.35, .1, .09); b.cyl(.05, 3.4, 0x4a5550, x, 1.35, .3); b.tube([(x, 1.35, 3.6), (x + .2, 1.35, 3.95), (x + .45, 1.35, 3.9)], .03, 0x4a5550); b.add(g_lathe([(.06, 0), (.15, .1), (.17, .34), (.12, .36), (0, .52)], 8), glow(0xffe2a4, 1.3), T(x + .45, 1.35, 3.4)); b.add(g_lathe([(.2, 0), (0, .2)], 8), _m(0x4a5550), T(x + .45, 1.35, 3.76))
-    for z, y in ((.75, 0), (.75, .2), (1.05, .36), (1.3, .4)): b.box(1.9, .15 if z < 1 else .05, .05 if z < 1 else .15, wood(0xa8743f, 'x'), -7, 5.2 + y, z, .015)
-    [b.box(.08, .5, .7, 0x4a5550, -7 + q, 5.35, .1, .03) for q in (-.8, .8)]; b.cyl(.04, 2.9, metal(0xb9b9b0, .4), -9.9, 1.25, .1); b.add(g_cyl(.34, .04, None, .01, 32), enamel(0x5f86a8), T(-9.9, 1.2, 2.75) @ R('X', 90)); b.add(g_box(.36, .02, .09, .02, 1), _m(0xffffff), T(-9.9, 1.15, 2.78)); b.add(capsule([(-9.8, 1.15, 2.88), (-9.73, 1.15, 2.78), (-9.8, 1.15, 2.68)], .035), _m(0xffffff)); b.obj('furniture')
-    [plant(x, y, .12, s, 80 + i, kind='flower') for i, (x, y, s) in enumerate(((-.7, 5.6, 1.3), (5.75, 5.7, 1.4), (-5.2, 5.6, 1.2), (7.2, 5.6, 1.3), (11.8, 5.6, 1.3)))]
-    # лужа, капли, холмы, облака, солнце
-    S_.pud = V((1.9, 2.7, .15)); S_.puddle = Sheet(44, 44, paint(0x6f8494, .02, .1, 1., coat=1.), 0, name='puddle'); S_.splash = Drops(46, water(), (.018, .045), 2); S_.splash2 = Drops(60, water(), (.02, .05), 9)
-    b = Build(); [b.ball(1, paint(c, .95, .15, .08), x, y, z, sc=(sx, sx * .7, sz), n=36) for x, y, z, sx, sz, c in ((-30, 60, -4, 30, 14, 0x9fb488), (10, 75, -5, 36, 19, 0x8fa9a0), (45, 62, -4, 30, 13, 0xa9ba8a), (75, 10, -5, 28, 12, 0x9fb488), (85, -22, -5, 26, 15, 0x8fa9a0))]; b.obj('hills')
-    cm = paint(0xffffff, 1., .04, .3); S_.clouds = []
-    for i in range(9): b = Build(); [b.ball(r.uniform(1.6, 3.2), cm, k * 2.2 - 5, r.uniform(-1, 1), r.uniform(-.3, .9), sc=(1.2, 1, .7), n=18) for k in range(5)]; o = b.obj('cloud', (-45 + i * 15 + r.uniform(-4, 4), 55 + r.uniform(0, 15), 20 + r.uniform(0, 14))); o.visible_shadow = False; S_.clouds.append((o, o.location.x))
-    S_.leaves = []; [S_.leaves.append((Build().add(g_ball(1, 8), paint(r.choice([0xd9a24a, 0xc97a4a, 0x9fae5a, 0xe0bf6a]), .8), S(.1, .07, .012)).obj('leaf'), r.random() * 16, r.uniform(.3, 4.2), r.uniform(1.2, 5.6), r.random() * 6, r.uniform(4, 7))) for _ in range(34)]
-    S_.smoke = Steam(9, .5, 5); S_.smokep = (4.2, 9., 10.2); S_.car = car(0xd9a05a); S_.car2 = car(0x8fb0b8)
-    S_.sun = sun(0xfff0dc, 1.2, (.3, .75, -.8), 8.); S_.sunball = Build().add(g_ball(1, 32), glow(0xffd890, 9.)).obj('sunball'); S_.sunball.visible_shadow = S_.sunball.visible_diffuse = False; return S_
+def cafe_front():
+    """Фасад кофейни: большая витрина, за ней — зал с лампами, стойкой, полками и гостями. Локальные координаты дома (y = 0 — стена)."""
+    def f(b):
+        c = 0x5f7f78; Z, X = wood(c, 'z'), wood(c, 'x'); W = plaster(0xf4e3c4); L = tw.lit; D = 2.05
+        for x0, x1 in ((-3.2, -3.36 + .1), (.72, 1.2), (2.7, 3.2)): b.box(x1 - x0, .3, 3.15, W, (x0 + x1) / 2, .13, 0, .03) if x1 > x0 else None
+        b.box(.3, .3, 3.15, W, -3.35, .13, 0, .03); b.box(6.4, .3, .5, W, 0, .14, 2.95, .03); b.box(6.5, .1, 3.1, L(0xe6bd86, .6), 0, D, 0, .01); b.box(6.5, D, .1, L(0xa8743f, .4), 0, D / 2, .03, .01); b.box(6.5, D, .08, L(0xf4e2bd, .55), 0, D / 2, 3.08, .01); [b.box(.08, D, 3.1, L(0xe6bd86, .55), q * 3.2, D / 2, 0, .01) for q in (-1, 1)]
+        b.box(4.2, .3, .8, Z, -1.35, -.03, .05, .04); [b.box(1.05, .12, .5, X, -2.6 + i * 1.23, -.16, .2, .04) for i in range(3)]; b.box(4.3, .42, .08, X, -1.35, -.08, .85, .02); [b.box(.12 if i in (0, 3) else .07, .16, 2.1, Z, -3.38 + i * 1.355, -.05, .9, .02) for i in range(4)]; b.box(4.2, .16, .08, X, -1.35, -.05, 2.35, .02); b.box(4.3, .3, .2, X, -1.35, -.03, 2.92, .04); b.box(4.1, .012, 2.05, glass(0xf4fbff, .94), -1.35, .0, .9, .002)
+        for x in (-2.6, -1.35, -.1, 1.95): b.tube([(x, .9, 3.08), (x, .9, 2.55)], .012, 0x3a2a20, n=5); b.add(g_lathe([(.24, 0), (.2, .08), (.05, .2), (0, .22)], 18), enamel(0x7a9a90), T(x, .9, 2.4)); b.ball(.085, glow(0xffdf9e, 7.), x, .9, 2.41, n=12)
+        S_ = L(0x7a4e2c, .3); r = random.Random(8); [b.box(3.6, .3, .05, S_, -1.2, D - .2, z, .01) for z in (1.75, 2.25)]
+        for z in (1.8, 2.3):
+            x = -2.9
+            while x < .5: b.add(g_lathe([(0, 0), (.07, 0), (.095, .16), (.09, .16), (0, .02)] if r.random() < .6 else [(0, 0), (.1, 0), (.11, .22), (.06, .27), (0, .29)], 14), L(r.choice([0xf4ead6, 0xd98a6f, 0x7fa0a8, 0xe8c56a, 0x9fb8a8]), .5), T(x, D - .2, z)); x += r.uniform(.24, .36)
+        b.box(1.5, .5, 1.25, L(0x8a5a34, .35), .1, D - .75, .05, .04); b.box(1.6, .6, .07, L(0xd9b27c, .45), .1, D - .75, 1.3, .02); b.box(.5, .36, .42, L(0xb5654a, .4), .3, D - .75, 1.37, .07); b.box(1.1, .03, .7, L(0x35423c, .2), 1.95, D - .06, 1.6, .01); [b.box(.7 - .1 * (i % 2), .01, .04, L(0xf6ead2, .8), 1.95, D - .085, 2.15 - i * .12, .004) for i in range(4)]
+        for i in range(6): b.add(g_lathe([(0, 0), (.09, 0), (.12, .15), (0, .15)], 14), enamel([0xf4ead6, 0xd98a6f, 0x7fa0a8][i % 3]), T(-3.1 + i * .7, .28, .92)); tw.leaves(b, [(-3.1 + i * .7, .28, 1.2, .12)], 50, .1, i, tw.GREENS)
+        tw.awning(b, -1.35, -.02, 3.2, 4.4, 0xd98a6f, 0xf6ead2, 1.25, .5)
+    return f
+HOUSES = [(-26.9, 'gable', 5.4, 7.2, 0xd9c4a4, 0x9a5f4a, None), (-21.3, 'villa', 5.6, 7.6, 0xd9b7a4, 0x8f6a5a, None), (-15.5, 't', 5.7, 7.8, 0xe9d3b0, 0xa86a50, None), (-9.8, 'villa', 5.7, 7.5, 0xdcb8a6, 0x7f6f74, ('books', 0x7a4a3c)), (-3.9, 't', 5.6, 8.4, 0xf0dfba, 0xb8694c, None), (2.6, 'cafe', 6.4, 6.8, 0xf4e3c4, 0x9a5f4a, None),
+          (9.1, 'gable', 5.7, 7., 0xc4d0c4, 0xb0705a, ('bakery', 0x9a5a3a)), (14.9, 'villa', 5.8, 7.5, 0xecc9b0, 0x7f6f74, ('flowers', 0x5f8f72)), (20.6, 't', 5.4, 8.6, 0xe6d8b8, 0xb8694c, None), (26.3, 'gable', 5.8, 7.2, 0xd4c4d0, 0xa86a50, ('clock', 0x5a5f8a)), (32.1, 'villa', 5.7, 7.5, 0xf0dcb8, 0x9a5f4a, None), (37.8, 't', 5.5, 7.4, 0xd8c0b8, 0x8f6a5a, None)]
+SIGNS = {'books': 'Книги', 'bakery': 'Булочная', 'flowers': 'Цветы', 'clock': 'Часы'}
+def house_mesh(i):
+    x, st, w, h, c, rc, shop = HOUSES[i]
+    if st == 'cafe': return tw.lib(('hc',), lambda: NS2(tw.house_t(w, h, c, 14, rc, cafe_front())))
+    if st == 't': return tw.lib(('ht', i), lambda: NS2(tw.house_t(w, h, c, 11 + i - 2, rc)))
+    return tw.lib(('h' + st, i), lambda: tw.patterns(st, w, h, c, rc, 31 + i, shop))
+class NS2:
+    """Обёртка: готовая сетка с методом mesh, как у Build."""
+    def __init__(s, me): s.me = me
+    def mesh(s, name): return s.me
+def street(opposite=False, detail=True, sunset=False):
+    """Единая улица города для всех сцен: те же дома, вывески, фонари и деревья. sunset — закатные небо, свет и огни."""
+    S_ = NS(); r = random.Random(5); tw.ground().obj('ground'); S_.gz = .14; S_.sunset = sunset; st2 = stone(0xb3a694)
+    if sunset: S_.world = tw.Sky(0xffa03c, 0xff7f6c, 0x4c68c8, (62, 3, 6.5), 0xffc25c, 1., 0xffa070, .85, 1.7)
+    else: S_.world = tw.Sky(0xeef2f0, 0xaed0ea, 0x5f97d0, (-.3, -.75, .62), 0xfff4e0, .35, 0xffffff, .9, 1.)
+    for i, q in enumerate(HOUSES): tw.inst(house_mesh(i), (q[0], 6.2, 0), 0, 1., 'house')
+    b = Build(); b.box(69, .3, 5.2, plaster(0xcdb79a), 5, 7.4, 0, .02); b.box(69, .3, 5.2, plaster(0xcdb79a), 5, -10.9, 0, .02); b.obj('gapwall')
+    for x, k in ((-26, 7), (-20, 2), (-14.2, 9), (-8.4, 3), (-2.6, 1), (3.2, 6), (8.9, 11), (14.8, 10), (20.6, 7), (26.3, 4), (32., 8), (37.8, 6)): tw.inst(house_mesh(k), (x, -9.6, 0), pi, 1., 'house')
+    S_.door = Door(4.55, 6.24, 1.25, 2.95, 0x5f7f78, glassy=True, hinge=1); S_.door.o.location.z = .16; b = Build(); b.box(2., .75, .16, st2, 4.55, 5.8, .0, .05); b.obj('stoop')
+    b = Build(); b.box(3.7, .14, .62, wood(0x3f5f58, 'x'), 1.35, 5.72, 3.5, .06); [b.box(3.78, .17, .05, metal(0xd8ab5a, .35), 1.35, 5.72, z, .015) for z in (3.47, 4.1)]; [b.tube([(1.35 + q * 1.4, 5.68, 4.12), (1.35 + q * 1.4, 5.35, 4.42), (1.35 + q * 1.4, 5.25, 4.3)], .018, tw.IRON(), n=6).add(g_lathe([(.12, 0), (.05, .12), (0, .13)], 14), enamel(0x3f5f58), T(1.35 + q * 1.4, 5.25, 4.18)).ball(.05, glow(0xffdf9e, 5.), 1.35 + q * 1.4, 5.25, 4.2, n=10) for q in (-1, 1)]; b.obj('signboard'); text('Кофейня', .5, metal(0xf0c868, .3), (1.35, 5.63, 3.8), depth=.02, font=SERIF)
+    b = Build(); b.tube([(5.75, 5.95, 3.6), (5.75, 5., 3.7)], .03, tw.IRON()); b.add(g_tube([(5.75, 5.9, 3.2), (5.75, 5.6, 3.35), (5.75, 5.35, 3.66)], .018, 6), tw.IRON()); b.cyl(.38, .07, wood(0x8a5a34, 'x'), m=T(5.71, 5.15, 3.12) @ R('Y', 90)); [b.tube([(5.75, 5.15 + q, 3.68), (5.75, 5.15 + q, 3.42)], .01, tw.IRON(), n=5) for q in (-.15, .15)]; b.add(g_lathe([(0, 0), (.09, 0), (.13, .16), (.12, .16), (0, .02)], 16), enamel(0xf6f0e2), T(5.69, 5.15, 3.04) @ S(.4, 1, 1)); b.obj('hangsign')
+    for i, (x, stl, w, h, c, rc, shop) in enumerate(HOUSES):          # вывески магазинов и навесы
+        if shop: b = Build(); tw.sign(b, x, 6.02, 3.12, w * .62, {'books': 0x5a3328, 'bakery': 0x7a4226, 'flowers': 0x3f6b52, 'clock': 0x3f4570}[shop[0]], .56); tw.awning(b, x - .4, 6.12, 2.98, w * .62, *{'books': (0x9a4a42, 0xf0e2c8), 'bakery': (0xd9a04a, 0xfbf0d8), 'flowers': (0x7fa88a, 0xf6f0e0), 'clock': (0x6f78a8, 0xf0ead8)}[shop[0]], .95, .4); b.obj('sign'); text(SIGNS[shop[0]], .44, metal(0xf0c868, .3), (x, 5.94, 3.4), depth=.02, font=SERIF)
+    S_.trees = [tw.inst(tw.lib(('tree', k), lambda k=k: tw.tree_b(60 + k, 2.65, tw.GREENS if k < 2 else tw.GOLD)), (x, 1.3, .05), a, s_, 'tree') for i, (x, s_, k, a) in enumerate(((-18, 1.1, 0, 0), (-12, 1.1, 1, 2), (-5.6, 1., 2, 1), (8.4, 1., 0, 4), (16.2, 1.05, 2, 3), (22.6, 1., 1, 5)))]
+    [S_.trees.append(tw.inst(tw._lib[('tree', k)], (x, -5.7, .05), a, s_, 'tree')) for x, s_, k, a in ((-15, 1.1, 2, 1), (-4, 1., 0, 3), (4.6, 1.05, 1, 5), (12.6, 1.1, 2, 0), (20, 1., 0, 2), (28, 1.1, 1, 4), (36.6, 1.05, 2, 5))]
+    b = Build()                                               # приствольные решётки, трава у стен, опавшие листья
+    for tr in S_.trees: x, y, _ = tr.location; b.box(1.15, .06, .06, st2, x, y - .5, .12, .02); b.box(1.15, .06, .06, st2, x, y + .5, .12, .02); [b.box(.06, 1.05, .06, st2, x + q * .55, y, .12, .02) for q in (-1, 1)]; b.box(1.04, .94, .05, paint(0x5a4330, .95, .3, 5.), x, y, .1, .01); tw.leaves(b, [(x + r.uniform(-.38, .38), y + r.uniform(-.34, .34), .14, .1) for _ in range(6)], 60, .1, int(x * 7) % 97 + 3, tw.GREENS)
+    lf = [tw.leafmat(c) for c in (0xd9a24a, 0xc97a3a, 0xb8a84a, 0xe0bf5a)]; g = g_ball(1, 6)
+    for _ in range(420):
+        tr = r.choice(S_.trees); x, y = tr.location.x + r.gauss(0, 1.5), tr.location.y + r.gauss(0, 1.1)
+        if (x - 1.9) ** 2 + (y - 2.7) ** 2 > 2: b.add(g, r.choice(lf), T(x, y, .155 if y > .9 or y < -5.1 else .06) @ R('Z', r.random() * 360) @ R('X', r.uniform(-18, 18)) @ S(.085, .052, .008))
+    b.obj('pits'); S_.lamps = [(x, 1.36, .1) for x in (-14.8, -8.8, -3.5, 10.6, 19.4, 27.0, 35.4)] + [(x, -5.3, .1) for x in (-10, .5, 8.6, 16.5, 24, 32.4, 40)]
+    for p in S_.lamps: tw.inst(tw.lib('lamp', tw.lamp_b), p, 0 if p[1] > 0 else 0, 1.04, 'lamp'); tw.inst(tw.lib('basket', tw.basket_b), (p[0] - .22, p[1], p[2] + 2.45), 0, .8, 'basket'); tw.inst(tw.lib('basket'), (p[0] + .22, p[1], p[2] + 2.45), 2, .8, 'basket')
+    [tw.inst(tw.lib('bench', tw.bench_b), (x, y, .13), a, 1., 'bench') for x, y, a in ((-6.9, 5.25, 0), (19.2, 5.3, 0), (30.9, 5.3, 0), (-1.6, -6.4, pi), (10.6, -6.4, pi), (24.4, -6.5, pi))]; [tw.inst(tw.lib('bin', tw.bin_b), (x, y, .13), 0, 1., 'bin') for x, y in ((-5.55, 5.35), (20.6, 5.35), (9.9, 1.5), (9.2, -6.4), (.1, -6.4))]; tw.inst(tw.lib('stop', tw.stop_b), (-12.6, -6.6, .13), pi, 1., 'stop'); tw.inst(tw.lib('stop'), (30.2, -6.6, .13), pi, 1., 'stop')
+    for i, (x, w, k) in enumerate(((-13, 1.6, 0), (-1.35, 1., 1), (5.95, .9, 2), (17.9, 1.1, 1), (22.2, 1.6, 0), (28.2, 1.3, 2), (35, 1.4, 1), (39.9, 1.2, 0))): tw.inst(tw.lib(('bush', k), lambda k=k: tw.bush_b(20 + k, 1., tw.GREENS, ((0xe5788a, 0xf6c9cf), (0xf6ead0, 0xf3c64e), (0xb993d6, 0xf0e2f6))[k])), (x, 5.75, .12), 0, (w, 1.1, 1.15), 'bush')
+    [plant(x, y, .12, s_, 80 + i, kind='flower') for i, (x, y, s_) in enumerate(((-.95, 5.45, 1.15), (3.55, 5.5, 1.15), (5.55, 5.5, 1.1), (12.05, 5.5, 1.2)))]; b = Build(); rf = random.Random(6)
+    for i in range(7):                                        # вёдра с цветами у цветочного
+        x, y = 12.9 + (i % 4) * .52, 5.45 - (i // 4) * .42; b.add(g_lathe([(0, 0), (.13, 0), (.18, .36), (.17, .36), (0, .3)], 16), metal(0xaeb6b4, .4) if i % 2 else enamel(0x9fb8a8), T(x, y, .13)); fc = [0xe5788a, 0xf3c64e, 0xf6ead0, 0xb993d6, 0xd9574a, 0xf0a08a, 0xffffff][i]; tw.leaves(b, [(x, y, .62, .17)], 70, .11, i, tw.GREENS); [b.ball(rf.uniform(.045, .065), paint(fc, .7, .08), x + rf.gauss(0, .1), y + rf.gauss(0, .1), .76 + rf.gauss(0, .05), n=8) for _ in range(13)]
+    b.box(.62, .05, .9, wood(0x7a5232, 'z'), 7.2, 5.15, .14, .02, m=R('X', 0)); b.box(.52, .03, .74, paint(0x2f3b36, .9, .1), 7.2, 5.12, .22, .01); [b.box(.36 - .08 * (i % 2), .01, .03, paint(0xf6ead2), 7.2, 5.1, .82 - i * .11, .004) for i in range(5)]; b.obj('shopthings')
+    S_.tables = [(8.3, 4.75), (10.5, 4.8)]; [tw.inst(tw.lib('ctable', tw.table_b), (x, y, .13), 0, 1., 'ctable') for x, y in S_.tables]; [tw.inst(tw.lib('parasol', tw.parasol_b), (x, y + .5, .13), .2, 1., 'parasol') for x, y in S_.tables]; [tw.inst(tw.lib('cchair', tw.chair_b), (x + k * .92, y, .13), -k * -pi / 2, 1., 'cchair') for x, y in S_.tables for k in (-1, 1)]
+    # гирлянды, флажки
+    S_.gar = [tw.garland((x, 5.9, z), (x + dx, -9.2, z + .2), 1.3, 22, i) for i, (x, dx, z) in enumerate(((-7.2, 1.4, 5.3), (6., -.8, 5.4), (12., 1.6, 5.6), (17.9, -1.2, 5.4), (23.4, 1.4, 5.7), (29.3, -1., 5.5), (35., 1.2, 5.6), (40.6, -.6, 5.6)))]; tw.bunting((-12.7, 5.95, 4.9), (-6.9, 5.95, 4.9), .5); tw.bunting((11.9, 5.92, 5.1), (17.8, 5.92, 5.1), .5)
+    # восточный край: балюстрада и долина с нижним городом; западный — часовая башня
+    b = Build(); W = stone(0xd3c6b0); X1 = 46.; [b.box(.42, 15.6 if False else 1.6, .5, W, X1, 0, 0, .02) for _ in ()]
+    for z, k in ((.0, .28), (1.12, .16)): b.box(.44, 21.6, k, W, X1, -1.6, z, .05)
+    for i in range(64): b.add(g_lathe([(.09, 0), (.09, .05), (.05, .12), (.1, .34), (.05, .62), (.09, .78), (.09, .84)], 10), W, T(X1, -12.2 + i * .335, .28))
+    for i in range(8): y = -12.6 + i * 3.14; b.box(.6, .6, 1.4, W, X1, y, 0, .05); b.ball(.24, W, X1, y, 1.62, n=16)
+    b.obj('balustrade'); [tw.inst(tw.lib('lamp'), (45.2, y, .1), pi / 2, 1.05, 'lamp') for y in (-8.4, -1.6, 5.4)]
+    S_.valley = valley(sunset); clocktower(-33., -1.6)
+    # лужа, капли, листья на ветру, машины
+    S_.pud = V((1.9, 2.7, .15)); S_.puddle = Sheet(44, 44, paint(0x5f7688, .02, .1, 1., coat=1.), 0, name='puddle'); S_.splash = Drops(46, water(), (.018, .045), 2); S_.splash2 = Drops(60, water(), (.02, .05), 9); S_.clouds = []
+    S_.leaves = []; [S_.leaves.append((Build().add(g_ball(1, 8), r.choice(lf), S(.075, .045, .008)).obj('leaf'), r.random() * 16, r.uniform(.3, 4.2), r.uniform(.4, 2.6), r.random() * 6, r.uniform(4, 7))) for _ in range(26)]; [NEAR.append(o) for o, *_ in S_.leaves]
+    S_.smoke = Steam(9, .5, 5); S_.smokep = (4.2, 9., 10.2); S_.car = car(0xd9a05a); S_.car2 = car(0x8fb0b8); S_.parked = car(0xc9705a); drive(S_.parked, 22.8, -3.95, 1); p2 = car(0xe9dcb8); drive(p2, -19.5, -3.95, 1); p3 = car(0x6f9a86); drive(p3, 33.5, -3.95, 1)
+    S_.sun = sun(0xfff0dc, 1.2, (.3, .75, -.8), 8.); S_.sunball = Build().add(g_ball(1, 32), glow(0xffb236, 5.)).obj('sunball'); S_.sunball.visible_shadow = S_.sunball.visible_diffuse = False
+    [tr.__setitem__('rz', tr.rotation_euler.z) for tr in S_.trees]; tw.aerial(*((0xff9e46, .0085, 14., .52, 1.5) if sunset else (0xd3e4f0, .005, 12., .42))); return S_
+def valley(sunset):
+    """Дальний план: нижний город с крышами и огнями, река с мостом, церковь, холмы слоями."""
+    r = random.Random(9); b = Build(); hc = ((0x7f9a56, 0x8f8f5a, 0xa8806a, 0xa88a9a) if sunset else (0x8fae78, 0x86a88a, 0x8fb0b0, 0xa4bccb))
+    for x, y, z, sx, sy, sz, k in ((96, -34, -15, 26, 34, 17, 1), (94, 36, -15, 24, 32, 17, 1), (140, 6, -16, 30, 70, 21, 2), (132, -64, -14, 40, 46, 27, 2), (130, 72, -14, 40, 46, 28, 2), (195, 20, -14, 30, 130, 31, 3), (190, -66, -12, 40, 60, 40, 3)): b.add(g_ball(1., 56), paint(hc[k], .95, .25, .12), T(x, y, z) @ S(sx, sy, sz))
+    b.box(90, 200, .3, paint(hc[0], .95, .3, .3), 92, 0, -8.6); b.obj('hills'); riv = Build(); riv.add(g_tube([(47, 9, 0), (58, 4.5, 0), (68, 7, 0), (80, 2, 0), (96, 5, 0), (118, 0, 0)], [2., 2.2, 2.4, 2.8, 3.4, 4.], 12), paint(0x8fb8cc, .04, .1, coat=1.), T(0, 0, -8.32) @ S(1, 1, .06)); riv.obj('river'); ms = [house_mesh(k) for k in (2, 6, 7, 4, 10)]; pl = []
+    for _ in range(900):
+        x, y = r.uniform(51, 86), r.uniform(-30, 30); ry = np.interp(x, [47, 58, 68, 80, 96], [9, 4.5, 7, 2, 5])
+        if abs(y - ry) < 5.6 or (abs(x - 66) < 5 and -9 < y < 2) or any((x - a) ** 2 + (y - c) ** 2 < 33 for a, c in pl): continue
+        pl.append((x, y)); tw.inst(ms[len(pl) % 5], (x, y, -8.5 + abs(y - ry) * .07), r.choice([pi / 2, -pi / 2, pi / 2, .2]) + r.uniform(-.25, .25), r.uniform(.72, .9), 'far')
+    for i in range(110):
+        x, y = r.uniform(48, 92), r.uniform(-32, 32); ry = np.interp(x, [47, 58, 68, 80, 96], [9, 4.5, 7, 2, 5])
+        if abs(y - ry) > 3: tw.inst(tw._lib[('tree', i % 3)], (x, y, -8.6 + abs(y - ry) * .06), r.random() * 6, r.uniform(.6, .95), 'fartree')
+    b = Build(); W = plaster(0xf0dfc0); st = stone(0xb9ab94); q = paint(0x4f7f7a, .5, .2, 3., coat=.2); dk = paint(0x3a3f4a, .5); b.box(3., 3., 12, W, 0, 0, 0, .1); [b.box(3.3, 3.3, .3, st, 0, 0, z, .06) for z in (4.5, 8.2, 11.8)]; b.box(.7, 3.04, 1.5, dk, 0, 0, 9.2, .02); b.box(3.04, .7, 1.5, dk, 0, 0, 9.2, .02); [b.add(g_cyl(.75, .1, None, .02, 28), paint(0xfbf3df), T(-1.5, 0, 7.) @ R('Y', -90)) for _ in (0,)]; b.box(.04, .07, .5, dk, -1.63, 0, 7., .01); b.box(.04, .4, .07, dk, -1.63, -.2, 6.98, .01); b.add(g_lathe([(2.1, 0), (1.7, .5), (1.1, 1.6), (.8, 3.2), (.25, 6.), (.06, 7.), (0, 7.1)], 8), q, T(0, 0, 12.1) @ R('Z', 22.5)); b.ball(.22, metal(0xf0c868, .25), 0, 0, 19.3); b.box(4.6, 7, 6, W, 0, -4.6, 0, .1); tw.roof(b, 7.2, 5., 6., 2.6, 0xa8583c, r, .3, T(0, -4.6, 0) @ R('Z', 90) @ T(0, -2.5, 0), W, 7); b.obj('church', (66, -1.6, -8.5)); return b
+def clocktower(x, y):
+    """Западный конец улицы: проездная часовая башня."""
+    b = Build(); W = plaster(0xe6d2ae); st = stone(0xb9ab94); r = random.Random(4); [b.box(3.2, 3.4, 5.2, st, 0, k * 4.6, 0, .08) for k in (-1, 1)]; b.box(3.2, 12.6, 3., W, 0, 0, 5., .08); b.add(g_tube([(1.62, 2.9 * math.cos(a), 4.9 + 1.0 * math.sin(a) - .9) for a in np.linspace(0, pi, 15)], .16, 8), st); b.box(3.5, 13., .3, st, 0, 0, 7.9, .06); b.box(3.2, 4., 6.4, W, 0, 0, 8., .08); [b.box(3.5, 4.3, .28, st, 0, 0, z, .06) for z in (10.6, 14.2)]
+    b.add(g_cyl(1.25, .12, None, .03, 40), st, T(1.6, 0, 12.4) @ R('Y', 90)); b.add(g_cyl(1.1, .14, None, .02, 40), paint(0xfbf3df, .5), T(1.62, 0, 12.4) @ R('Y', 90)); I = tw.IRON(); [b.box(.03, .06 if i % 3 else .1, .2, I, 1.78, 0, .82, .01, m=T(0, 0, 12.4) @ R('X', i * 30)) for i in range(12)]; b.box(.04, .09, .62, I, 1.8, 0, 0, .02, m=T(0, 0, 12.4) @ R('X', 125)); b.box(.04, .07, .9, I, 1.8, 0, 0, .02, m=T(0, 0, 12.4) @ R('X', -30)); b.add(g_lathe([(3.05, 0), (2.4, .5), (1.6, 1.9), (.5, 4.2), (.08, 5.4), (0, 5.5)], 4), paint(0x5f7f7a, .5, .2, 3., coat=.2), T(0, 0, 14.4) @ R('Z', 45)); [tw.win(b, 0, 5.9, 0, .7, 1., r, None, True, 0) for _ in ()]; o = b.obj('clocktower', (x, y, 0)); return o
 def car(c):
-    o = empty('car'); b = Build(); m = enamel(c); cr = enamel(0xf6ead2); k = Clay().ell((0, 0, .72), (1.75, .76, .42), .1).ell((.0, 0, .8), (1.3, .74, .36), .15).ell((1.05, 0, .8), (.68, .68, .34), .15).ell((-1.1, 0, .8), (.62, .68, .36), .15)
-    for x in (-1.05, 1.05): [k.cut((x, y, .4), (.44, .3, .44), .04) for y in (-.75, .75)]
-    b.add(k.mesh(.05), m); g = paint(0x9fc0cc, .06, .1, coat=1.); cab = lambda e: Clay().ell((-.12, 0, 1.15), (.92 + e, .64 + e, .62 + e), .02)
-    b.add(cab(0.).mesh(.05), g); b.add(cab(.03).mesh(.045, clip=lambda P: 1.53 - P[:, 2]), cr); b.add(cab(.03).mesh(.045, clip=lambda P: np.abs(P[:, 0] + .15) - .055), cr); [b.add(cab(.025).mesh(.045, clip=lambda P, q=q: np.abs((P[:, 0] + .12) * q - .55 + (P[:, 2] - 1.15) * .35) - .05), cr) for q in (-1, 1)]
-    b.tube([(-1.5, -.74, .78), (0, -.79, .8), (1.5, -.72, .78)], .025, cr); b.box(.16, .04, .035, metal(), .2, -.79, .92, .01); [b.ball(.13, glow(0xffeab8, 1.5), 1.68, y, .82) for y in (-.45, .45)]; b.tube([(1.78, -.6, .5), (1.9, 0, .48), (1.78, .6, .5)], .05, metal()); b.obj('body', parent=o); W = []
-    for x in (-1.05, 1.05):
-        for y in (-.68, .68): w = Build().add(g_torus(.29, .1, 30, 12), paint(0x2c2826, .8), R('X', 90)).cyl(.22, .12, metal(0xe6dcc8, .3), 0, 0, -.06, m=R('X', 90)); [w.cyl(.03, .14, 0xc9705a, .13 * math.cos(a), .13 * math.sin(a), -.07, m=R('X', 90)) for a in np.arange(5) * 1.257]; W.append(w.obj('wheel', (x, y, .4), parent=o))
+    """Округлый ретро-автомобиль: крылья над колёсами, хром, фары, салон с сиденьями и водителем."""
+    o = empty('car'); b = Build(); m = enamel(c); cr = enamel(0xf6ead2); ch = metal(0xe2ded4, .18); K = 1.36
+    k = Clay().ell((0, 0, .66), (1.62, .6, .36), .02).ell((0, 0, .5), (.95, .6, .2), .1).ell((.95, 0, .74), (.74, .5, .32), .16).ell((-1.0, 0, .78), (.72, .54, .36), .16)
+    for x in (-1.0, 1.0): [k.ell((x, y, .54), (.5, .2, .36), .07) for y in (-.57, .57)]
+    [k.ell((0, y, .4), (.75, .1, .1), .06) for y in (-.62, .62)]
+    for x in (-1.0, 1.0): [k.cut((x, y, .34), (.37, .24, .4), .03) for y in (-.74, .74)]
+    b.add(k.mesh(.04), m); g = paint(0x3f5a66, .05, .12, coat=1.); cab = lambda e: Clay().ell((-.2, 0, 1.02), (.86 + e, .56 + e, .58 + e), .02)
+    b.add(cab(0.).mesh(.05), g); b.add(cab(.03).mesh(.026, clip=lambda P: 1.38 - P[:, 2]), m); b.add(cab(.03).mesh(.026, clip=lambda P: np.abs(P[:, 0] + .22) - .05), m); [b.add(cab(.028).mesh(.026, clip=lambda P, q=q: np.abs((P[:, 0] + .2) * q - .56 + (P[:, 2] - 1.05) * .45) - .045), m) for q in (-1, 1)]; b.add(cab(.02).mesh(.026, clip=lambda P: P[:, 2] - .93), m)
+    for y in (-1, 1): b.tube([(-1.5, y * .56, .8), (-.6, y * .635, .82), (.5, y * .62, .82), (1.45, y * .47, .78)], .018, ch); b.box(.17, .035, .035, ch, -.02, y * .655, .88, .012); b.ball(.07, ch, .56, y * .74, 1.02, sc=(.5, 1, .8)); b.tube([(.5, y * .58, .98), (.56, y * .7, 1.02)], .014, ch)
+    for y in (-.4, .4): b.add(g_lathe([(0, .03), (.1, .02), (.13, 0), (.13, -.12), (0, -.14)], 24), ch, T(1.52, y, .74) @ R('Y', 78)); b.ball(.1, glow(0xffeab8, 1.8), 1.535, y, .745, sc=(.4, 1, 1)); b.ball(.055, glow(0xd9402a, .9), -1.67, y, .78, sc=(.5, 1, 1.3))
+    for x, q in ((1.72, 1), (-1.74, -1)): b.tube([(x - q * .2, -.62, .44), (x, -.42, .43), (x + q * .03, 0, .43), (x, .42, .43), (x - q * .2, .62, .44)], .042, ch); b.box(.05, .36, .13, paint(0xf6ead2), x + q * .04, 0, .5, .012)
+    [b.box(.03, .3 - abs(i) * .05, .018, ch, 1.655 - abs(i) * .012, 0, .62 + i * .045, .006) for i in range(-2, 3)]; b.ball(.16, 0x2a1a12, -.12, .24, 1.12); b.ball(.14, 0xe0a883, -.08, .24, 1.09); b.obj('body', parent=o).scale = (K,) * 3; W = []
+    for x in (-1.0, 1.0):
+        for y in (-.6, .6): w = Build().add(g_torus(.225, .085, 30, 12), paint(0x2c2826, .8), R('X', 90)).add(g_torus(.2, .035, 30, 8), cr, T(0, -.055 * (1 if y < 0 else -1), 0) @ R('X', 90)).cyl(.15, .1, ch, 0, 0, -.05, m=R('X', 90)); [w.cyl(.02, .12, 0x5a5450, .09 * math.cos(a), .09 * math.sin(a), -.06, m=R('X', 90)) for a in np.arange(5) * 1.257]; w = w.obj('wheel', (x * K, y * K, .31 * K), parent=o); w.scale = (K,) * 3; W.append(w)
     return o, W
 def drive(cr, x, y, d=1, t=0., vis=True):
     o, W = cr; o.location = (x, y, .0 + math.sin(t * 13) * .012); o.rotation_euler.z = 0 if d > 0 else pi; show(o, vis)
-    for w in W: w.rotation_euler.y = x / .39 * d
+    for w in W: w.rotation_euler.y = x / .42 * d
 def puddle(S_, t, hits=()):
     """Лужа неровной формы; hits: [(время удара, сила)] — расходящиеся круги."""
     def f(u, v):
@@ -244,13 +304,13 @@ def puddle(S_, t, hits=()):
         return X + S_.pud.x, Y + S_.pud.y, S_.pud.z + z + .012 * (1 - v ** 8)
     S_.puddle.set(f, round(t, 3))
 def weather(S_, k, t=0., wind=0., sunpos=None):
-    """k: 0 — пасмурно, 1 — тёплое солнце / закат."""
-    mx = lambda a, b: tuple(lerp(rgb(a), rgb(b), k)); S_.world.set(mx(0xe0e3e2, 0xffbd80), mx(0x9fb0c0, 0xc3b2d2), lerp(.85, .75, k)); S_.sun.data.energy = lerp(.7, 4.6, k); S_.sun.data.color = mx(0xe8eef4, 0xffc27a); S_.sun.data.angle = math.radians(lerp(20, 2.5, k)); show(S_.sunball, k > .3 and sunpos is not None)
-    if sunpos: S_.sunball.location = sunpos; S_.sunball.scale = (3.2,) * 3; S_.sun.rotation_euler = (V((3, -.5, 0)) - V(sunpos)).to_track_quat('-Z', 'Y').to_euler()
-    for o, x in S_.clouds: o.location.x = x + t * .3
-    for i, tr in enumerate(S_.trees): tr.rotation_euler = (math.sin(t * 1.3 + i) * .01, (.05 + .03 * math.sin(t * 5 + i)) * wind + math.sin(t * 1.1 + i) * .008, 0)
+    """k: 0 — пасмурно, 1 — тёплое солнце / закат. На закате свет скользит вдоль улицы и ложится длинными тенями."""
+    mx = lambda a, b: tuple(lerp(rgb(a), rgb(b), k)); S_.sun.data.energy = lerp(.9, 5.2, k); S_.sun.data.color = mx(0xfff4e6, 0xffb566); S_.sun.data.angle = math.radians(lerp(11, 2., k)); show(S_.sunball, k > .3 and sunpos is not None)
+    if sunpos: S_.sunball.location = sunpos; S_.sunball.scale = (1.7,) * 3; S_.sun.rotation_euler = V((-57, 24, -12.5)).to_track_quat('-Z', 'Y').to_euler()
+    for i, tr in enumerate(S_.trees): tr.rotation_euler = (math.sin(t * 1.3 + i) * .008, (.04 + .025 * math.sin(t * 5 + i)) * wind + math.sin(t * 1.1 + i) * .008, tr.get('rz', 0.) or tr.rotation_euler.z)
+    for i, g in enumerate(S_.gar): g.rotation_euler.x = 0; g.location.x = math.sin(t * 1.7 + i) * .05 * (1 + wind)
     for o, x, y, z, ph, sp in S_.leaves:
-        show(o, wind > .03); X = (x + t * sp) % 16 - 7; o.location = (S_.lx + X if hasattr(S_, 'lx') else X, y + math.sin(t * 2 + ph) * .4, z * .8 + math.sin(t * 3 + ph) * .4); o.rotation_euler = (t * 6 + ph, t * 4, t * 5)
+        show(o, wind > .03); X = (x + t * sp * (.25 + wind)) % 16 - 7; o.location = (S_.lx + X if hasattr(S_, 'lx') else X, y + math.sin(t * 2 + ph) * .4, z * .8 + math.sin(t * 3 + ph) * .4); o.rotation_euler = (t * 6 + ph, t * 4, t * 5)
     S_.smoke.at(t, S_.smokep, 3., .8, .16, (1.5 + wind * 2, 0))
 
 # ================================================================= кофейня
