@@ -78,7 +78,7 @@ if __name__ == '__main__':
     if a.stills:
         for s in a.stills.split(','): cv2.imwrite(f'{a.out}/st_{float(s):06.2f}.jpg', frame(round(float(s) * FPS)) * 255)
     elif a.part:                                             # часть k/n без звука (для параллельной сборки)
-        k, n = map(int, a.part.split('/')); r = range(NF * k // n, NF * (k + 1) // n); P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'hqdn3d=1.2:1:3:3', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '1', f'{ROOT}/out/part{k}.mp4'], stdin=subprocess.PIPE)
+        k, n = map(int, a.part.split('/')); r = range(NF * k // n, NF * (k + 1) // n); P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'hqdn3d=1.2:1:3:3', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-threads', '1', f'{ROOT}/out/part{k}.mp4'], stdin=subprocess.PIPE)
         for i in r: P.stdin.write((frame(i) * 255).astype(np.uint8).tobytes())
         P.stdin.close(); raise SystemExit(P.wait())
     else:
