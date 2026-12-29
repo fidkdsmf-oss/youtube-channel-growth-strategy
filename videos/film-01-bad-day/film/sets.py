@@ -142,7 +142,7 @@ def blanket(S_, k, body=1., breath=0., bx=-.95):
     def f(u, v):
         x = cx + (u - .5) * 3.7 + k * 1.15 * (.55 + .45 * v); y = -.05 + v * 3.3 - k * .9 * u; dx = np.abs(x - cx) - 1.42; over = np.maximum(0, dx)
         X = np.where(dx > 0, cx + np.sign(x - cx) * (1.44 + np.minimum(over, .1) + .03 * np.sin(y * 9)), x); fl = np.maximum(0, over - 1.1); X = X + np.sign(x - cx) * fl; Z = 1.22 - np.minimum(over, 1.16) * .99 + .02
-        b_ = body * np.exp(-((x - bx) / .44) ** 2) * (1 / (1 + np.exp((y - 2.75) * 14))) * (.45 + .1 * np.exp(-((y - 1.25) / .3) ** 2) + breath * .02 * np.exp(-((y - 2.3) / .4) ** 2)); fo = .035 * np.sin(x * 7 + y * 5 + np.sin(y * 3) * 2) + .02 * np.sin(y * 13 - x * 4) + .03 * np.sin(x * 3 - y * 8)
+        b_ = body * np.exp(-(np.abs(x - bx) / .5) ** 2.6) * (1 / (1 + np.exp((y - 2.75) * 14))) * (.45 + .1 / (1 + np.exp((y - 2.1) * 9)) + .1 * np.exp(-((y - 1.25) / .4) ** 2) + .1 * np.exp(-((y - .15) / .35) ** 2) + breath * .02 * np.exp(-((y - 2.3) / .4) ** 2)); fo = .035 * np.sin(x * 7 + y * 5 + np.sin(y * 3) * 2) + .02 * np.sin(y * 13 - x * 4) + .03 * np.sin(x * 3 - y * 8)
         Z = Z + np.where(dx < 0, b_, b_ * .3) + fo * (1 + k) * np.where(dx < 0, 1, .4); Z = np.maximum(Z, .05 + .03 * np.sin(x * 9 + y * 7)); y = y + np.where(dx > 0, .05 * np.sin(over * 8 + y * 6), 0); Z = Z + .07 * np.exp(-((v - .97) / .03) ** 2); return X, y, Z
     S_.blanket.set(f, (round(k, 3), round(body, 3), round(breath, 2), round(bx, 3)))
 
