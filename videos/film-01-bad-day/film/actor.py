@@ -468,7 +468,7 @@ class Actor:
         for o, ph, k in s.locks:
             w = s.wind * (.45 if s.L['style'] == 'quiff' else 1.); o.rotation_euler = ((math.sin(t * 13 + ph) * .16 * w + s.mess * math.sin(ph * 3) * .25) * k + math.sin(t * 1.9 + ph) * .012, (s.windir * w * (.5 + .22 * math.sin(t * 17 + ph)) + s.mess * math.cos(ph * 5) * .3) * k, (math.sin(t * 11 + ph * 2) * .12 * w) * k)
         if s.lag is not None:                                 # пряди запаздывают за головой
-            for o, ph, k in s.locks: g = min(1., k * 3.2) * (.8 + .4 * math.sin(ph)); o.rotation_euler = [a + clamp(b_ * g, -.35, .35) for a, b_ in zip(o.rotation_euler, s.lag)]
+            for o, ph, k in s.locks: g = min(1., k * 3.2) * (.8 + .4 * math.sin(ph)); o.rotation_euler = [a + clamp(b_ * g, -.16, .16) for a, b_ in zip(o.rotation_euler, s.lag)]
         s._apply_face(s.face, t)
 
     # ------------------------------------------------ помощники
