@@ -47,7 +47,7 @@ LOOKS = {
     'barista': dict(skin=0xb77c55, hair=0x1f1511, brow=0x1f1511, iris=0x4a2c18, style='quiff', puff=.13, shoe=0x2a1e18, outfits=('suit',), suit=0x4a3a30, shirt=0xf3eadb, apron=0x4f7d63, mustache=True, office=True, eye=.92),
     'p1': dict(skin=0xd99a6c, hair=0x2a1b12, brow=0x2a1b12, iris=0x4a3020, style='quiff', puff=.1, shoe=0x3a2618, outfits=('suit',), suit=0x5b4a3c, shirt=0x9db592, tie=0xb98a3c, office=True, eye=.92),
     'p2': dict(skin=0xf0c09a, hair=0xb98a48, brow=0x8a6430, iris=0x4a6a86, style='waves', shoe=0x5a3826, outfits=('dress',), shirt=0xf6ead2, skirt=0xcf9a3f, belt=0x5a3826, slim=True, lashes=True, office=True, eye=1.0),
-    'p3': dict(skin=0x8a5a3a, hair=0x15110e, brow=0x15110e, iris=0x332211, style='quiff', puff=.05, shoe=0x2a1e18, outfits=('suit',), suit=0x3f4a5c, shirt=0xdf9f7c, office=True, eye=.92),
+    'p3': dict(skin=0x8a5a3a, hair=0x15110e, brow=0x15110e, iris=0x332211, style='quiff', puff=.05, shoe=0x2a1e18, outfits=('suit',), suit=0x3f4a5c, shirt=0x7fa9b5, office=True, eye=.92),
 }
 
 class Actor:
@@ -125,7 +125,7 @@ class Actor:
         for _ in range(26): Y -= np.clip(c.field(np.stack([X.ravel(), Y.ravel(), Z.ravel() + C], 1)).reshape(X.shape), -.05, .2) * .8; Y = np.maximum(Y, -.1)
         s.fy, s.fx0, s.fz0, s.fn = Y, -.34, -.42, n
         m = s.headmat(); s.skinmat = m; M = np.array(W); Pw = P + M[:3, 3]
-        o = s.headobj = s.skin((Pw, geo[1], geo[2]), m, ['head', 'chest'], .05, 'head', {'head': -.0}); zz = P[:, 2] - C; w = np.clip((-.24 - zz + P[:, 1] * .35) / .2, 0, 1); w = w * w * (3 - 2 * w)
+        o = s.headobj = s.skin((Pw, geo[1], geo[2]), m, ['head', 'chest'], .05, 'head', {'head': -.0}); zz = P[:, 2] - C; w = np.clip((-.24 - zz - P[:, 1] * .35) / .2, 0, 1); w = w * w * (3 - 2 * w)
         o.vertex_groups.clear(); a, b = o.vertex_groups.new(name='head'), o.vertex_groups.new(name='chest'); qv = np.round(w, 2)
         for v in np.unique(qv): ix = np.where(qv == v)[0].tolist(); a.add(ix, 1 - float(v), 'REPLACE'); b.add(ix, float(v), 'REPLACE')
         s.H0 = Pw.copy(); x, y, z = P[:, 0], P[:, 1], zz; G = lambda cx, cy, cz, r: np.exp(-((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / (2 * r * r)); fr = 1 / (1 + np.exp(-(y - .1) / .03))
@@ -402,6 +402,7 @@ class Actor:
         for i, (key, (piv, items)) in enumerate(sorted(groups.items(), key=lambda x: str(x[0]))): s.locks.append((tuft(items, piv), i * 1.7, .18 if st == 'waves' and key[0] != 'fr' else (.06 if st == 'waves' else .16 if st == 'quiff' else .55)))
 
     # ------------------------------------------------ поза
+    hq = None
     def reset(s):
         s.hip = V((0, 0, HIP - .03)); s.heading = 0.; s.pitch = 0.; s.roll = 0.; s.spin = 0.; s.spine = [0., 0., 0.]; s.pelv = [0., 0., 0.]; s.head = [0., 0., 0.]; s.gaze = [0., 0.]
         s.hands = {'L': None, 'R': None}; s.poles = {'L': None, 'R': None}; s.hdir = {'L': None, 'R': None}; s.palm = {'L': None, 'R': None}; s.curl = {'L': .35, 'R': .35}
@@ -415,6 +416,7 @@ class Actor:
         x = (-1 if n == 'L' else 1) * (s.sw + .13 + out); return s.b(x, .07 + fw, WAIST + SHOULDER[1] - UARM - FARM + .045 + up)
 
     def apply(s, t):
+        if not hasattr(s, 'hrec'): s.hrec = {}
         B = s.body(); br = math.sin(t * 2.1 + s.seed) * .5 * s.breath; F = s.F
         rot = lambda e: Euler((e[0], e[1], e[2]), 'XYZ').to_matrix().to_4x4()
         F['pelvis'] = B @ rot(s.pelv)
@@ -428,9 +430,12 @@ class Actor:
         for n, sx in (('L', -1), ('R', 1)):
             sh = F['chest'] @ V((sx * s.sw, 0, SHOULDER[1])); tgt = V(s.hands[n]) if s.hands[n] is not None else s.hang(n)
             pole = V(s.poles[n]) if s.poles[n] is not None else F['chest'].to_3x3() @ V((sx * .5, -1, -.45)); el, wr = ik(sh, tgt, UARM, FARM, pole)
-            f1 = -pole.normalized(); F['uarm' + n] = frame_from(sh, el - sh, f1); F['farm' + n] = frame_from(el, wr - el, f1)
+            f1 = -pole.normalized(); F['uarm' + n] = frame_from(sh, el - sh, f1); F['farm' + n] = frame_from(el, wr - el, (el - sh).normalized().rotation_difference((wr - el).normalized()) @ F['uarm' + n].to_3x3().col[1])   # без перекручивания в локте
             hd_ = V(s.hdir[n]) if s.hdir[n] is not None else (wr - el).normalized() + V((0, 0, -.1)); pm = V(s.palm[n]) if s.palm[n] is not None else F['chest'].to_3x3() @ V((-sx, .25, 0))
-            H = F['hand' + n] = frame_from(wr, hd_, pm); q = (F['farm' + n].to_3x3().inverted() @ H.to_3x3()).to_quaternion(); tw = 2 * math.atan2(q.z, q.w); tw = (tw + pi) % (2 * pi) - pi; F['tw' + n] = F['farm' + n] @ Matrix.Rotation(tw, 4, 'Z'); c = s.curl[n]                       # +Y кисти — сторона ладони
+            H = frame_from(wr, hd_, pm)
+            if s.hq is None: s.hrec[n] = H.to_quaternion()
+            elif n in s.hq: H = Matrix.Translation(wr) @ s.hq[n].to_matrix().to_4x4()       # сглаженный поворот кисти
+            F['hand' + n] = H; q = (F['farm' + n].to_3x3().inverted() @ H.to_3x3()).to_quaternion(); tw = 2 * math.atan2(q.z, q.w); tw = clamp((tw + pi) % (2 * pi) - pi, -2.85, 2.85); F['tw' + n] = F['farm' + n] @ Matrix.Rotation(tw, 4, 'Z'); c = s.curl[n]                       # +Y кисти — сторона ладони
             for i in range(4):
                 a = c * 1.4 + (1.5 - i) * .05 * sx; F[f'f{i}a{n}'] = H @ T(FX[i], 0, s.fz(i)) @ Matrix.Rotation(-(i - 1.5) * .07 * (1 - c), 4, 'Y') @ Matrix.Rotation(a, 4, 'X'); F[f'f{i}b{n}'] = F[f'f{i}a{n}'] @ T(0, 0, -.085) @ Matrix.Rotation(a * 1.05, 4, 'X')
             F['tha' + n] = H @ T(-sx * .075, .03, -.05) @ Matrix.Rotation(sx * .5 * (1 - c * .5), 4, 'Y') @ Matrix.Rotation(.25 + c * .75, 4, 'X'); F['thb' + n] = F['tha' + n] @ T(0, 0, -.08) @ Matrix.Rotation(c * .6, 4, 'X')

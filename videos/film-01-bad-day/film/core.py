@@ -421,7 +421,7 @@ class Cam:
         s.d.lens = lens; s.d.dof.focus_distance = max(.2, ((V(focus) if focus is not None else tgt) - p).length); s.d.dof.aperture_fstop = f * .085   # 1 ед. ≈ 0,4 м
     def shots(s, t, shots, **kw):
         """shots: [(начало, [(t, pos, tgt, lens), ...], {опции})]"""
-        cur = [x for x in shots if t >= x[0] - 1e-6][-1]; o = {**(cur[2] if len(cur) > 2 else {}), **kw}
+        cur = [x for x in shots if t >= x[0] - 1e-6][-1]; s.shot = cur[0]; o = {**(cur[2] if len(cur) > 2 else {}), **kw}
         foc = o.pop('focus', None); foc = foc(t) if callable(foc) else foc
         s.set(kf(t, *[(k[0], tuple(k[1])) for k in cur[1]]), kf(t, *[(k[0], tuple(k[2])) for k in cur[1]]), kf(t, *[(k[0], k[3]) for k in cur[1]]), t=t, focus=foc, **o)
 

@@ -150,7 +150,7 @@ class S6(Cafe):
 def napkin(sh, p, t, fwd=V((-1, 0, 0)), k=1.):
     sd = V((-fwd.y, fwd.x, 0))
     def f(u, v): a = (u - .5) * .42; b = (v - .3) * .42; z = .02 - .28 * np.maximum(0, np.abs(b) - .04) * k - .2 * np.maximum(0, np.abs(a) - .07) + .008 * np.sin(u * 14 + t * 3); return p.x + sd.x * a + fwd.x * b, p.y + sd.y * a + fwd.y * b, p.z + .03 + z
-    sh.set(f, round(t, 3))
+    sh.set(f, (round(t, 3), round(k, 3), *(round(c, 4) for c in p), *fwd))
 
 class S7(Cafe):
     """Салфетка, первое касание, разговор, общий смех."""

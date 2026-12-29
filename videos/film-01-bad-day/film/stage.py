@@ -54,6 +54,23 @@ def mat(x, y, z, p):
     m.translation = V(p); return m
 def put(o, m): o.rotation_mode = 'QUATERNION'; o.matrix_world = m
 class Scene:
+    def pose(s, t, dt=1 / FPS, r=3):
+        """Кадр без рывков и без зависимости от порядка рендера: взгляды сходятся за два прохода,
+        поворот кистей усредняется по соседним кадрам внутри одного плана."""
+        who = [a for a in vars(s).values() if hasattr(a, 'hdir')]
+        for a in who: a.hq = None
+        s.at(t); s.at(t); sh = s.c.shot; mid = [dict(a.hrec) for a in who]; acc = [{n: q * 1. for n, q in m.items()} for m in mid]
+        for k in range(1, r + 1):
+            for sg in (-1, 1):
+                if t + sg * k * dt < 0: continue
+                s.at(t + sg * k * dt)
+                if s.c.shot != sh: continue
+                w = math.exp(-(k / 1.6) ** 2)
+                for a, m, c in zip(who, mid, acc):
+                    for n, q in a.hrec.items(): c[n] = c[n] + q * (w if q.dot(m[n]) >= 0 else -w)
+        for a, c in zip(who, acc): a.hq = {n: q.normalized() for n, q in c.items()}
+        s.at(t); s.at(t)
+        for a in who: a.hq = None
     def cam(s, t, shots, **kw): s.c.shots(t, shots, **kw)
     @staticmethod
     def cut(t, *c): """Номер плана по списку времён склеек."""; return sum(t >= x for x in c)

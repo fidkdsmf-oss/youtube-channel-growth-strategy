@@ -14,4 +14,4 @@ fr = [round(float(x) * FPS) for x in a.times.split(',')] if a.times else list(ra
 for f in fr[k::n]:
     fn = f'{out}/{f:05d}.jpg'
     if os.path.exists(fn) and not a.times: continue
-    t0 = time.time(); S_.at(f / FPS); t1 = time.time(); sc.cycles.seed = 7; sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(a.scene, f, 'set', round(t1 - t0, 2), 'render', round(time.time() - t1, 2), flush=True)
+    t0 = time.time(); (S_.pose if hasattr(S_, "pose") else S_.at)(f / FPS); t1 = time.time(); sc.cycles.seed = 7; sc.render.filepath = fn + '.tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(fn + '.tmp.jpg', fn); print(a.scene, f, 'set', round(t1 - t0, 2), 'render', round(time.time() - t1, 2), flush=True)
