@@ -84,6 +84,8 @@ class S5(Cafe):
             A.sit(-3.5, 4.0, -pi / 2, 1.08); A.face = faces(t, (11, 'tired'), (12.6, 'content'), (13.3, 'tired'), trans=.4); dr = pulse(t, 12.0, 13.4, .4); c = lp(S.tb + V((-.25, 0, .06)), A.b(0, .46, 1.12), dr); cup = T(*c) @ R('Y', -28 * pulse(t, 12.3, 13.2, .3)); lvl = 1.; st = 1.; A.spine = [.12, 0, 0]; A.head = [-.1, 0, 0]
             for n, sx in (('L', -1), ('R', 1)): A.hands[n] = c + V((-.14, -sx * .16, .08)); A.hdir[n] = V((.9, sx * .3, .15)); A.palm[n] = V((.15, sx, 0)); A.curl[n] = .42
             k = ease(t, 13.3, 13.9); A.look = lp((-1, 4, 2.4), (-1.5, 9, 3.6), k); A.lookw = .7
+        if t > 11.75:                                         # пьёт: локти опущены вниз и чуть вперёд
+            k = ease(t, 11.9, 12.15) * (1 - ease(t, 13.2, 13.45)); [A.poles.__setitem__(n, A.b(sx * lerp(.5, .45, k), lerp(-1, .1, k), lerp(-.45, -1., k)) - A.b(0, 0, 0)) for n, sx in (('L', -1), ('R', 1))]
         talk(A, 's5', 'hero', t); talk(B, 's5', 'barista', t); A.apply(t); B.apply(t); s.coffee(t, cup, st, lvl); S.sauc.location = S.tb + V((-.25, 0, .012)) if t > 11.75 else (4.7, 1.75, S.cz - 5)
         fa, fb = A.eye_pos(), B.eye_pos()
         s.cam(t, [
