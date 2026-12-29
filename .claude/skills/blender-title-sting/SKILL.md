@@ -39,7 +39,7 @@ Other options: `--kicker`, `--seconds`, `--samples`, `--font`.
 
 ## Notes
 
-- A still takes seconds. A 3 s 1080p video takes many minutes on 4 CPU cores, so run it in the background
+- A still takes seconds. A 3 s 1080p video took about 30 minutes on 4 CPU cores, so run it in the background
   and check one still first. `--samples 8` is faster for drafts.
 - Always open the PNG and check line breaks and contrast before using it.
 - `intro.mp4` has no audio; add music or a whoosh with `tools/mix.py` or ffmpeg.
