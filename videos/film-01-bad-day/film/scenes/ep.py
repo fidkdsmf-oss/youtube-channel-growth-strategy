@@ -34,7 +34,7 @@ class E_BOOK(Scene):
         p = f'{ROOT}/out/frames/s1/00056.jpg'; s.S = sets.book(p if os.path.exists(p) else None, (('Один день.', .4), ('Две истории.', .36), ('Одна', .5), ('встреча', .5))); s.c = Cam()
         s.sheets = [Sheet(24, 6, paint(0xf4e6c8, .9, .05, 1.5), .006, name='page') for _ in range(3)]
     def at(s, t):
-        from .part1 import S0; S0.at(s, t)
+        from .part1 import S0; S0.at(s, t); s.c.shot = 0
     SFX = [(0, 'music_box', .0), (1.6, 'page', .9), (2.3, 'page', .7)]
 
 # ================================================================= завтрак
@@ -298,8 +298,7 @@ class E_CAFE(Scene):
         sets.puddle(S, t, [(-9, .1)]); S.splash.off(); S.splash2.off()
         sets.drive(S.car, -20 + (t - 20) * 5.5, -.55, 1, t, 20 < t < 28); sets.drive(S.car2, 30 - (t - 1) * 4.0, -3., -1, t, 1 < t < 10)
         if s.extras:
-            if t < 20: passer(s.p1, s.pw[0], t, 'smile'); passer(s.p3, s.pw[1], t, 'neutral')
-            else: vis(s.p1, False); vis(s.p3, False)
+            vis(s.p1, False); vis(s.p3, False)
             seated(s.p5, 10.02, 4.8, -pi / 2, t, look=V((11, 4.8, 2.6)), talk_=1., hands='table') if not W else vis(s.p5, False)
             seated(s.p6, -6.6, 5.2, pi, t, seat=.8, look=V((-2, 1, 2.5))); s.bike.ride(s.p7, -6 + t * 3.2, .1, 1, t, on=t < 8); vis(s.p2, False)
         ea, eb = eyes(A), eyes(B); mid = (ea + eb) / 2
@@ -374,6 +373,7 @@ class E_R1(Scene):
     """Ожидание, встреча, цветы, объятие."""
     def __init__(s):
         S = s.S = se.restaurant(); guests(s); s.A = Actor('hero'); s.A.wear('suit'); s.G = Actor('girl'); s.W = Actor('p7'); s.c = Cam(); s.bq = se.bouquet()
+        b = Build(); W_ = wood(0x3f281c, 'z', .6); b.box(.08, 2.1, 4.3, W_, 6.36, -1.0, 0, .02).box(.05, 1.6, 3.7, wood(0x5a3a28, 'z', .5), 6.3, -1.0, .2, .02).ball(.08, metal(0xc99a4a, .3), 6.24, -1.55, 2.0); b.obj('door')
         s.w = Walk([(6.0, -1.0), (2.6, -1.3), (.55, -1.35)], 7.4, 11.3, step=.86, heading_end=pi / 2, ease_out=.6); s.ww = Walk([(-6.2, 1.9), (6.2, 1.9)], 0, 13, step=.9)
     def at(s, t):
         S, A, G, Wt = s.S, s.A, s.G, s.W; A.reset(); G.reset(); Wt.reset(); S.motes.at(t); A.mess = .03; G.mess = .03
@@ -427,8 +427,8 @@ class E_R1(Scene):
         e = eyes(A); eg = eyes(G) if gv and G.F else V((.55, -1.35, 3.4)); mid = V((0, -1.35, 3.0))
         s.cam(t, [
             (0, [(0, (2.8, -7.4, 4.9), (-.2, 1.0, 2.6), 32), (2.9, (.6, -5.6, 3.9), (-.6, .2, 2.6), 40)], dict(f=11)),
-            (2.9, [(2.9, around(e, .95, 3.6, .3), e + V((.1, 0, -.45)), 48), (6.0, around(e, .85, 3.1, .25), e + V((.1, 0, -.38)), 52)], dict(f=6, focus=lambda t: e)),
-            (6.0, [(6.0, (-2.6, -4.2, 3.7), (1.5, -.9, 2.55), 42), (11.4, (-1.9, -5.2, 3.5), (.1, -1.2, 2.55), 42)], dict(f=9)),
+            (2.9, [(2.9, around(e, .95, 3.6, .3), e + V((.1, 0, -.45)), 48), (7.4, around(e, .85, 3.1, .25), e + V((.1, 0, -.38)), 52)], dict(f=6, focus=lambda t: e)),
+            (7.4, [(7.4, (-3.4, -3.2, 3.7), (3.9, -1.05, 2.45), 40), (9.0, (-3.4, -3.2, 3.65), (3.1, -1.15, 2.5), 40), (11.4, (-2.7, -4.6, 3.55), (.6, -1.3, 2.55), 42)], dict(f=9)),
             (11.4, [(11.4, around(eg, -.85, 3.2, .15), eg + V((0, 0, -.28)), 54), (12.9, around(eg, -.8, 3.0, .12), eg + V((0, 0, -.26)), 56)], dict(f=6, focus=lambda t: eg)),
             (12.9, [(12.9, around(e, .85, 3.2, .15), e + V((0, 0, -.28)), 54), (16.0, around(e, .75, 2.9, .12), e + V((0, 0, -.26)), 57)], dict(f=6, focus=lambda t: e)),
             (16.0, [(16.0, (.0, -6.2, 3.3), (0, -1.35, 2.65), 46), (18.7, (.0, -5.6, 3.25), (0, -1.35, 2.7), 48)], dict(f=9)),
