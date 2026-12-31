@@ -1,9 +1,14 @@
-"""Original score and sound design, synthesised sample by sample. 120 BPM, D minor."""
+"""Soundtrack: a music track you supply (88 BPM, 12 bars) plus effects synthesised here."""
+import subprocess
 import wave
 import numpy as np
 
 SR = 48000
-DUR = 39.5
+BEAT = 60 / 88
+OFFSET = .045                       # first downbeat in the track
+SPLICE = OFFSET + 24 * BEAT         # bar line where the track jumps back...
+BACK = 8 * BEAT                     # ...by two bars
+DUR = 56 * BEAT
 rng = np.random.default_rng(7)
 
 
@@ -31,21 +36,6 @@ def noise(dur, lo=None, hi=None):
         X *= 1 / (1 + (f / hi) ** 4)
     y = np.fft.irfft(X, len(x))
     return y / (np.abs(y).max() + 1e-9)
-
-
-def kick():
-    n = int(.45 * SR)
-    t = np.arange(n) / SR
-    f = 45 + 120 * np.exp(-t / .03)
-    return np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .002, .16))
-
-
-def clap():
-    x = noise(.25, 900, 6000) * env(int(.25 * SR), .001, .07)
-    for k in (.012, .024):
-        i = int(k * SR)
-        x[i:] += .6 * x[:-i]
-    return x * .6
 
 
 def impact():
@@ -90,81 +80,38 @@ def midi(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-CHORDS = [(38, [62, 65, 69]), (34, [58, 62, 65]), (41, [60, 65, 69]), (36, [60, 64, 67])]  # Dm Bb F C
+def load(track):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', track, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
 
 
-def build(path, events):
-    n = int(DUR * SR)
-    drums, music, fx = (np.zeros((n, 2)) for _ in range(3))
-    k, cl = kick(), clap()
-    # pads + bass, one chord per bar (2 s)
-    for bar in range(int(DUR // 2) + 1):
-        t = bar * 2.0
-        root, notes = CHORDS[bar % 4]
-        if t >= 35:
-            root, notes = 38, [62, 65, 69, 74]
-        level = .035 if t < 4 else .05 if t < 24.5 else .065
-        length = 4.5 if t >= 36 else 2.25
-        if t >= 37:
-            continue
-        ln = int(length * SR)
-        e = np.minimum(1, np.arange(ln) / (.25 * SR)) * np.minimum(1, (ln - np.arange(ln)) / (.4 * SR))
-        for i, m in enumerate(notes):
-            add(music, tone(midi(m), length, 'saw') * e, t, level, (i - 1) * .5)
-            add(music, tone(midi(m) * 1.006, length, 'saw') * e, t, level * .7, -(i - 1) * .5)
-        add(music, tone(midi(root), length) * e, t, .22)
-        # eighth-note bass pulse once the beat is in
-        if 4 <= t < 35:
-            for j in range(8):
-                add(music, np.tanh(2 * tone(midi(root), .2)) * env(int(.2 * SR), .004, .09), t + j * .25,
-                    .16 if j % 2 else .07)
-        # arpeggio, denser as it builds
-        if 9.5 <= t < 35:
-            step = .25 if t < 24.5 else .125
-            for j in range(int(2 / step)):
-                m = notes[[0, 1, 2, 1][j % 4]] + (12 if t < 24.5 or j % 8 < 4 else 24)
-                add(music, blip(midi(m)), t + j * step, .05, .6 if j % 2 else -.6)
-    # drums
-    beats = []
-    t = 4.0
-    while t < 35.0:
-        if not (32.5 <= t < 33.0):
-            add(drums, k, t, .85)
-            beats.append(t)
-            if t >= 9.5 and int(round((t - 4) * 2)) % 2 == 1:
-                add(drums, cl, t, .4)
-            if t >= 15:
-                add(drums, noise(.05, 7000) * env(int(.05 * SR), .001, .015), t + .25, .16, .3)
-            if t >= 24.5:
-                for q in (.125, .375):
-                    add(drums, noise(.04, 8000) * env(int(.04 * SR), .001, .01), t + q, .09, -.3)
-        t += .5
-    for q in range(16):  # fill into the finale
-        add(drums, cl, 34 + q / 16, .08 + .02 * q)
-    # sidechain: music ducks on every kick
-    duck = np.ones(n)
-    for b in beats:
-        i = int(b * SR)
-        ln = min(int(.3 * SR), n - i)
-        duck[i:i + ln] = np.minimum(duck[i:i + ln], .35 + .65 * np.linspace(0, 1, ln) ** .7)
-    music *= duck[:, None]
+def looped(x):
+    """track[0:SPLICE] then track[SPLICE - BACK:], joined with a short equal-power crossfade."""
+    n, a, b, f = int(DUR * SR), int(SPLICE * SR), int((SPLICE - BACK) * SR), int(.03 * SR)
+    u = np.linspace(0, np.pi / 2, f)[:, None]
+    head, tail = x[:a + f // 2].copy(), x[b - f // 2:].copy()
+    head[-f:] = head[-f:] * np.cos(u) + tail[:f] * np.sin(u)
+    y = np.concatenate([head, tail[f:]])[:n]
+    return np.pad(y, ((0, n - len(y)), (0, 0)))
+
+
+def build(path, events, track):
+    music = looped(load(track))
+    music *= .8 / np.abs(music).max()
+    n = len(music)
+    fx = np.zeros((n, 2))
     for kind, at, *arg in events:
         if kind == 'impact':
-            add(fx, impact(), at, .75)
-        elif kind == 'riser':
-            add(fx, riser(arg[0]), at, .22)
+            add(fx, impact(), at, .3)
         elif kind == 'whoosh':
-            add(fx, whoosh(), at - .22, .3)
+            add(fx, whoosh(), at - .22, .22)
         elif kind == 'click':
-            add(fx, click(), at, .28, rng.uniform(-.3, .3))
+            add(fx, click(), at, .2, rng.uniform(-.3, .3))
         elif kind == 'blip':
-            add(fx, blip(midi(arg[0])), at, .2)
-    mix = drums * .8 + music + fx
-    for d, g in ((.375, .22), (.75, .1)):  # echo
-        i = int(d * SR)
-        mix[i:] += (music + fx)[:-i, ::-1] * g
-    mix = np.tanh(mix * 1.1)
-    mix[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None] ** 1.5
+            add(fx, blip(midi(arg[0])), at, .09)
+    mix = np.tanh((music + fx) * 1.05)
+    mix[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
     mix *= .93 / np.abs(mix).max()
     with wave.open(path, 'wb') as w:
         w.setnchannels(2)

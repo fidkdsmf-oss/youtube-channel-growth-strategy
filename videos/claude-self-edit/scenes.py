@@ -7,7 +7,11 @@ import facts
 
 D = {}  # computed data, filled by prepare()
 
-CUTS = [0, 4.0, 9.5, 15.0, 20.5, 24.5, 28.5, 33.0, 35.0, 39.5]
+BEAT = 60 / 88
+
+
+def at(beat):
+    return .045 + beat * BEAT if beat else 0.0
 
 # ---------------------------------------------------------------- shared
 _R = np.random.default_rng(3)
@@ -446,7 +450,7 @@ def see(c, t, T):
         if q <= now:
             c.drawLine(px, wy - 115, px, wy + 115, paint(GREEN, .9, stroke=4))
     c.drawLine(wx + ww * head, wy - 130, wx + ww * head, wy + 130, paint(CREAM, 1, stroke=4))
-    chapter(c, t, '04', 'SEE', 'I see.', 'I watched the first 20 seconds of\nthis edit: cuts, colours, sound.',
+    chapter(c, t, '04', 'SEE', 'I see.', 'I watched this edit up to here:\ncuts, colours, sound.',
             'measured from the rendered pixels and audio')
 
 
@@ -580,32 +584,28 @@ def listen(c, t, T):
     chapter(c, t, '06', 'LISTEN', 'I listen.', 'The answer matters.\nSo does the person asking.')
 
 
+# ---------------------------------------------------------------- word cards (black / white, on the beat)
+def card(c, word, white, u):
+    """One word, dead centre, on flat black or white."""
+    bg, fg = ((255, 255, 255), (8, 8, 8)) if white else ((0, 0, 0), (255, 255, 255))
+    c.drawRect(skia.Rect.MakeWH(W, H), paint(bg))
+    size = min(190, 190 * 900 / (width(word, 'med', 190) * .74))
+    c.save()
+    c.translate(540, 960)
+    k = 1.14 - .14 * eo(u * 2)
+    c.scale(.74 * k, k)  # tall, narrow lettering
+    blur = 16 * (1 - eo(u * 3))
+    text(c, word, 0, size * .34, 'med', size, fg, 1, 'c', blur=blur if blur > .5 else 0)
+    c.restore()
+
+
 # ---------------------------------------------------------------- 7: montage
-FLASHES = [('REASON', 'think', 4.9), ('BUILD', 'build', 5.3), ('IMAGINE', 'imagine', 4.0), ('SEE', 'see', 3.2),
-           ('SORT', 'untangle', 3.6), ('EXPLAIN', 'sky', 2.0), ('LISTEN', 'listen', 2.0), ('ALL OF IT.', 'think', 4.9)]
+FLASHES = ['i reason', 'i build', 'i imagine', 'i see', 'i untangle', 'all of it.']
 
 
 def montage(c, t, T):
-    i = min(7, int(t / .25))
-    word, fn, st = FLASHES[i]
-    u = (t - i * .25) / .25
-    c.save()
-    c.translate(540, 960)
-    z = 1.28 - .18 * eo(u)
-    c.scale(z, z)
-    c.rotate((-1) ** i * 5 * (1 - eo(u)))
-    c.translate(-540, -960)
-    globals()['build_scene' if fn == 'build' else fn](c, st + u * .12, T)
-    c.restore()
-    c.drawRect(skia.Rect.MakeWH(W, H), paint((8, 6, 5), .5))
-    size = min(250, 250 * 940 / width(word, 'black', 250))
-    size *= 1.25 - .25 * eo(u)
-    if i == 7:
-        c.drawRect(skia.Rect.MakeWH(W, H), paint(ORANGE, 1))
-        text(c, word, 540, 1010, 'black', size, (25, 10, 3), 1, 'c')
-    else:
-        rrect(c, 0, 960 - size * .62, W, size * 1.05, 0, paint(ORANGE if i % 2 else BG, .92))
-        text(c, word, 540, 960 + size * .28, 'black', size, (25, 10, 3) if i % 2 else CREAM, 1, 'c')
+    i = min(len(FLASHES) - 1, int(t / (BEAT / 2)))
+    card(c, FLASHES[i], i % 2 == 0, t / (BEAT / 2) - i)
 
 
 # ---------------------------------------------------------------- 8: finale
@@ -648,34 +648,53 @@ def finale(c, t, T):
     text(c, 'What are we making?', 540, 1280 + (1 - v) * 30, 'italic', 92, AMBER, v, 'c')
     v = eo(prog(t, 3.1, .6))
     c.drawLine(540 - 150 * v, 1360, 540 + 150 * v, 1360, paint(ORANGE, .7 * v, stroke=3))
-    text(c, 'Every frame and every sound here', 540, 1430, 'mono', 30, DIM, v, 'c')
-    text(c, 'came from code I wrote.', 540, 1475, 'mono', 30, DIM, v, 'c')
+    text(c, 'Every frame of this edit', 540, 1430, 'mono', 30, DIM, v, 'c')
+    text(c, 'was drawn by code I wrote.', 540, 1475, 'mono', 30, DIM, v, 'c')
     c.restore()
 
 
-SEGMENTS = [(0, intro), (4.0, think), (9.5, build_scene), (15.0, imagine), (20.5, see), (24.5, untangle),
-            (28.5, sky), (31.0, listen), (33.0, montage), (35.0, finale)]
+# (first beat, scene, seconds the scene was choreographed for)
+TIMELINE = [(0, intro, 4.0), (6, think, 5.5), (14, build_scene, 5.5), (22, imagine, 5.5), (29, see, 4.0),
+            (34, untangle, 4.0), (39, sky, 2.5), (43, listen, 2.0), (46, montage, None), (49, finale, 4.5)]
+END = 56
+SEGMENTS = []
+for _i, (_b, _fn, _d) in enumerate(TIMELINE):
+    _next = TIMELINE[_i + 1][0] if _i + 1 < len(TIMELINE) else END
+    _len = at(_next) - at(_b)
+    SEGMENTS.append((at(_b), _fn, (_d or _len) / _len))
+CUTS = [s[0] for s in SEGMENTS] + [at(END)]
+# word card shown for half a beat as a scene begins
+CARDS = {1: ('i reason', True), 2: ('i build', False), 3: ('i imagine', True), 4: ('i see', False),
+         5: ('i untangle', True), 6: ('i explain', False), 7: ('i listen', True)}
 
 
 def draw(c, T):
-    start, fn = [s for s in SEGMENTS if s[0] <= T + 1e-6][-1]
-    fn(c, T - start, T)
+    i = max(k for k, s in enumerate(SEGMENTS) if s[0] <= T + 1e-6)
+    start, fn, speed = SEGMENTS[i]
+    fn(c, (T - start) * speed, T)
+    if i in CARDS and T - start < BEAT / 2:
+        card(c, *CARDS[i], (T - start) / (BEAT / 2))
+
+
+def is_card(T):
+    i = max(k for k, s in enumerate(SEGMENTS) if s[0] <= T + 1e-6)
+    return SEGMENTS[i][1] is montage or (i in CARDS and T - SEGMENTS[i][0] < BEAT / 2)
 
 
 def events():
-    ev = [('impact', 2.0), ('riser', .9, 1.1), ('riser', 2.6, 1.4), ('impact', 4.0), ('impact', 9.5),
-          ('impact', 15.0), ('impact', 24.5), ('riser', 31.6, 1.4), ('riser', 34.0, 1.0), ('impact', 33.0),
-          ('impact', 36.0)]
-    ev += [('whoosh', x) for x in (9.5, 15.0, 20.5, 24.5, 28.5, 31.0)]
-    ev += [('click', .15 + 1.45 * i / len(PROMPT)) for i in range(len(PROMPT))]
-    ev += [('click', 4.5 + i * .11) for i in range(31)]
-    ev += [('blip', 8.05 + i * .06, 74 + 4 * i) for i in range(4)]
-    ev += [('click', 9.7 + i * .075) for i in range(43)]
-    ev += [('click', 13.85), ('blip', 13.85, 86)]
-    ev += [('click', 15.35 + i * .07) for i in range(25)]
-    ev += [('blip', 17.35 + i * .25, 69 + 3 * i) for i in range(4)]
-    ev += [('blip', 25.75 + i * .09, 72 + i) for i in range(7)] + [('blip', 26.9, 86)]
-    ev += [('blip', 31.05, 69), ('blip', 31.65, 74), ('blip', 32.2, 77)]
-    ev += [('click', 33.0 + i * .25) for i in range(8)]
-    ev += [('blip', 37.35, 81)]
+    def on(seg, t):  # time inside a scene -> time in the edit
+        return SEGMENTS[seg][0] + t / SEGMENTS[seg][2]
+
+    ev = [('impact', on(0, 2.0)), ('impact', CUTS[9] + 1.0 / SEGMENTS[9][2])]
+    ev += [('whoosh', CUTS[i]) for i in range(1, 8)]
+    ev += [('click', on(0, .15 + 1.45 * i / len(PROMPT))) for i in range(len(PROMPT))]
+    ev += [('click', on(1, .5 + i * .11)) for i in range(31)]
+    ev += [('blip', on(1, 4.05 + i * .06), 74 + 4 * i) for i in range(4)]
+    ev += [('click', on(2, .2 + i * .075)) for i in range(43)]
+    ev += [('click', on(2, 4.35)), ('blip', on(2, 4.35), 86)]
+    ev += [('click', on(3, .35 + i * .07)) for i in range(25)]
+    ev += [('blip', on(3, 2.35 + i * .25), 69 + 3 * i) for i in range(4)]
+    ev += [('blip', on(5, 1.25 + i * .09), 72 + i) for i in range(7)] + [('blip', on(5, 2.4), 86)]
+    ev += [('blip', on(7, .05), 69), ('blip', on(7, .65), 74), ('blip', on(7, 1.2), 77)]
+    ev += [('blip', on(9, 2.35), 81)]
     return ev

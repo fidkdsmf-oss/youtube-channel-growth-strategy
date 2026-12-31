@@ -10,7 +10,10 @@ import scenes, facts, audio
 FPS = 30
 OUT = os.path.join(HERE, 'render')
 TOTAL = scenes.CUTS[-1]
-HITS = [2.0, 4.0, 9.5, 15.0, 20.5, 24.5, 28.5, 31.0, 33.0, 36.0]
+HITS = [scenes.SEGMENTS[0][0] + 2.0 / scenes.SEGMENTS[0][2], *scenes.CUTS[1:8], scenes.CUTS[8],
+        scenes.CUTS[9] + 1.0 / scenes.SEGMENTS[9][2]]
+TRACK = f'{OUT}/track.wav'  # the music; pass --track FILE once to set it
+NAME = 'claude-self-edit-v2'
 
 
 def base_prepare():
@@ -26,12 +29,12 @@ def base_prepare():
         scenes.focus.build(shots)
     D['shots'] = {n[:-4]: skia.Image.open(f'{shots}/{n}') for n in os.listdir(shots)}
     if not os.path.exists(f'{OUT}/score.wav'):
-        audio.build(f'{OUT}/score.wav', scenes.events())
+        audio.build(f'{OUT}/score.wav', scenes.events(), TRACK)
 
 
 def analyse():
     """Scene 04: really measure the first 20.5 s of this edit."""
-    span, fps, w, h = 20.5, 15, 390, 693
+    span, fps, w, h = scenes.CUTS[4], 15, 390, 693
     surf = skia.Surface(w, h)
     frames, small, boxes = [], [], []
     for i in range(int(span * fps)):
@@ -92,13 +95,16 @@ def analyse():
         x = np.frombuffer(f.readframes(int(span * audio.SR)), '<i2').reshape(-1, 2).mean(1) / 32768
     wf = np.array([np.sqrt((b ** 2).mean()) for b in np.array_split(x, 190)])
     wf /= wf.max()
-    hop = 480
-    e = np.array([np.sqrt((x[i:i + hop] ** 2).mean()) for i in range(int(4 * audio.SR), len(x) - hop, hop)])
-    on = np.maximum(0, np.diff(e))
+    # tempo: autocorrelation of spectral onsets, refined between samples
+    hop, win = 480, np.hanning(1024)
+    spec = np.log1p(10 * np.array([np.abs(np.fft.rfft(x[i:i + 1024] * win)) for i in range(0, len(x) - 1024, hop)]))
+    on = np.maximum(0, np.diff(spec[:, 1:256], axis=0)).sum(1)
     on -= on.mean()
     ac = np.correlate(on, on, 'full')[len(on) - 1:]
-    lags = np.arange(33, 101)  # 60..180 BPM at 100 frames a second
-    bpm = 6000 / lags[ac[lags].argmax()]
+    lags = np.arange(34, 87)  # 70..176 BPM at 100 frames a second
+    k = lags[ac[lags].argmax()]
+    lo, mid, hi = ac[k - 1], ac[k], ac[k + 1]
+    bpm = 6000 / (k + .5 * (lo - hi) / (lo - 2 * mid + hi))
     return dict(span=span, fps=fps, frames=frames, boxes=boxes, cuts=cuts, palette=palette, wave=wf, bpm=bpm)
 
 
@@ -113,7 +119,7 @@ def finish(dst, src, T, S, f):
     w, h = src.width(), src.height()
     hit = max([np.exp(-(T - x) / .14) for x in HITS if T >= x], default=0)
     pre = max([1 - (x - T) / .2 for x in HITS if 0 < x - T < .2], default=0)
-    beat = np.exp(-((T - 4) % .5) / .09) if 4 <= T < 35 else 0
+    beat = np.exp(-((T - .045) % audio.BEAT) / .09) if scenes.CUTS[1] <= T < scenes.CUTS[8] else 0
     zoom = 1 + .012 * beat + .07 * hit + .12 * pre ** 2
     shake = 13 * hit * S
     dx, dy = shake * np.sin(T * 91), shake * np.cos(T * 77)
@@ -157,8 +163,9 @@ def finish(dst, src, T, S, f):
     dst.scale(S, S)
     vg = skia.GradientShader.MakeRadial((540, 940), 1250, [C((0, 0, 0), 0), C((0, 0, 0), 0), C((0, 0, 0), .62)],
                                         [0, .5, 1])
-    dst.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=vg))
-    flash = max([np.exp(-(T - x) / .07) for x in (2.0, 4.0, 33.0, 36.0) if T >= x], default=0)
+    if not scenes.is_card(T):  # word cards stay flat black or flat white
+        dst.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=vg))
+    flash = max([np.exp(-(T - x) / .07) for x in (HITS[0], HITS[-1]) if T >= x], default=0)
     if flash > .02:
         dst.drawRect(skia.Rect.MakeWH(W, H), paint((255, 214, 180), .55 * flash, blend=skia.BlendMode.kPlus))
     if T < .3:
@@ -211,6 +218,13 @@ def part(job):
 
 
 def main():
+    if '--track' in sys.argv:
+        i = sys.argv.index('--track')
+        os.makedirs(OUT, exist_ok=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', sys.argv[i + 1], '-vn', '-t', '32.773', TRACK], check=True)
+        del sys.argv[i:i + 2]
+        if os.path.exists(f'{OUT}/score.wav'):
+            os.remove(f'{OUT}/score.wav')
     prepare()
     a = scenes.D['analysis']
     print('cuts', [round(x, 2) for x in a['cuts']], 'bpm', a['bpm'], 'sudoku', scenes.D['sudoku']['guesses'])
@@ -227,9 +241,9 @@ def main():
     with open(f'{OUT}/parts/list.txt', 'w') as f:
         f.writelines(f"file '{os.path.abspath(p)}'\n" for p in parts)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/parts/list.txt',
-                    '-i', f'{OUT}/score.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
+                    '-i', f'{OUT}/score.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-11:TP=-1:LRA=11', '-ar', '48000',
                     '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart',
-                    f'{OUT}/claude-self-edit-4k.mp4'], check=True)
+                    f'{OUT}/{NAME}-4k.mp4'], check=True)
     print('done')
 
 
